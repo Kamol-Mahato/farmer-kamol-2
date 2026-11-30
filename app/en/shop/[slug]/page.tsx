@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import ProductGallery from "@/app/components/ProductGallery";
 import ProductCard from "@/app/en/components/ProductCard";
 import ProductActions from "./ProductActions";
 import { safeJsonLd } from "@/lib/jsonLd";
@@ -198,39 +198,13 @@ export default async function ProductDetailPage({
         </nav>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           {/* Image Gallery */}
-          <div>
-            <div className="relative aspect-square w-full rounded-2xl bg-gray-50 overflow-hidden mb-3">
-              <Image
-                src={mainImage}
-                alt={displayName}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-              />
-              {isOutOfStock && (
-                <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                  <span className="bg-red-500 text-white px-4 py-2 rounded-full text-sm font-bold">
-                    Out of Stock
-                  </span>
-                </div>
-              )}
-            </div>
-            {product.images.length > 1 && (
-              <div className="flex gap-2 overflow-x-auto">
-                {product.images.map((img, i) => (
-                  <Image
-                    key={i}
-                    src={img.imageUrl}
-                    alt={`${displayName} ${i + 1}`}
-                    width={64}
-                    height={64}
-                    className="w-16 h-16 rounded-lg object-cover border border-gray-200 flex-shrink-0"
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+          <ProductGallery
+            images={product.images.map((img) => img.imageUrl)}
+            name={displayName}
+            isOutOfStock={isOutOfStock}
+            outOfStockLabel="Out of Stock"
+            locale="en"
+          />
           {/* Product Info */}
           <div>
             {displayCategory && (
