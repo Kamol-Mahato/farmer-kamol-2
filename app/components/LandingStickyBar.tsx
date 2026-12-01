@@ -16,6 +16,7 @@ export default function LandingStickyBar({
   // শুরুতে true ধরা হয়েছে, যাতে লোডের সময় বার ঝলক না দেয়
   const [productsVisible, setProductsVisible] = useState(true);
   const [ctaVisible, setCtaVisible] = useState(true);
+  const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
     const watch = (id: string, set: (v: boolean) => void) => {
@@ -36,14 +37,26 @@ export default function LandingStickyBar({
       mode === "products"
         ? watch("lp-products", setProductsVisible)
         : () => {};
-    const b = watch("lp-cta", setCtaVisible);
-    return () => {
-      a();
-      b();
-    };
+        const b = watch("lp-cta", setCtaVisible);
+        let c: () => void = () => {};
+        const footerEl = document.querySelector("footer");
+        if (footerEl) {
+          const io = new IntersectionObserver(
+            ([entry]) => setFooterVisible(entry.isIntersecting),
+            { rootMargin: "0px 0px -70px 0px" },
+          );
+          io.observe(footerEl);
+          c = () => io.disconnect();
+        }
+        return () => {
+          a();
+          b();
+          c();
+        };
   }, [mode]);
 
-  const show = !(mode === "products" && productsVisible) && !ctaVisible;
+  const show =
+    !(mode === "products" && productsVisible) && !ctaVisible && !footerVisible;
 
   const whatsappBtn = (
     <a

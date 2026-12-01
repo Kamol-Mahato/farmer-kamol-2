@@ -33,6 +33,7 @@ export default function ProductButtons({
   // শুরুতে true ধরা হয়েছে, যাতে লোডের সময় স্টিকি বার ঝলক না দেয়
   const [topVisible, setTopVisible] = useState(true);
   const [bottomVisible, setBottomVisible] = useState(true);
+  const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
     const watch = (
@@ -50,13 +51,15 @@ export default function ProductButtons({
     };
     const a = watch(topRef.current, setTopVisible);
     const b = watch(bottomRef.current, setBottomVisible);
+    const c = watch(document.querySelector("footer"), setFooterVisible);
     return () => {
       a();
       b();
+      c();
     };
   }, []);
 
-  const showSticky = !topVisible && !bottomVisible;
+  const showSticky = !topVisible && !bottomVisible && !footerVisible;
 
   const whatsappBtn = (compact: boolean) => (
     <a
