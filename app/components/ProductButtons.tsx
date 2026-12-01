@@ -1,0 +1,147 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+
+type Props = {
+  locale?: "bn" | "en";
+  isNegotiable: boolean;
+  whatsappHref: string;
+  orderHref: string;
+  isOutOfStock: boolean;
+  added: boolean;
+  onAddToCart: () => void;
+  sizeLabel: string;
+  price: number;
+  children?: React.ReactNode;
+};
+
+export default function ProductButtons({
+  locale = "bn",
+  isNegotiable,
+  whatsappHref,
+  orderHref,
+  isOutOfStock,
+  added,
+  onAddToCart,
+  sizeLabel,
+  price,
+  children,
+}: Props) {
+  const isEn = locale === "en";
+  const topRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  // শুরুতে true ধরা হয়েছে, যাতে লোডের সময় স্টিকি বার ঝলক না দেয়
+  const [topVisible, setTopVisible] = useState(true);
+  const [bottomVisible, setBottomVisible] = useState(true);
+
+  useEffect(() => {
+    const watch = (
+      el: HTMLElement | null,
+      set: (v: boolean) => void,
+    ): (() => void) => {
+      if (!el) return () => {};
+      // নিচের মেনু বারের জায়গা বাদ দিয়ে হিসাব
+      const io = new IntersectionObserver(
+        ([entry]) => set(entry.isIntersecting),
+        { rootMargin: "0px 0px -70px 0px" },
+      );
+      io.observe(el);
+      return () => io.disconnect();
+    };
+    const a = watch(topRef.current, setTopVisible);
+    const b = watch(bottomRef.current, setBottomVisible);
+    return () => {
+      a();
+      b();
+    };
+  }, []);
+
+  const showSticky = !topVisible && !bottomVisible;
+
+  const whatsappBtn = (compact: boolean) => (
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`w-full rounded-xl font-bold flex items-center justify-center gap-2 bg-green-700 text-white hover:bg-green-600 active:scale-95 transition ${
+        compact ? "py-2.5 text-sm" : "py-2.5 text-sm"
+      }`}
+    >
+      {isEn ? "💬 Contact via WhatsApp" : "💬 WhatsApp এ যোগাযোগ করুন"}
+    </a>
+  );
+
+  const row = (compact: boolean) => {
+    if (isNegotiable) return whatsappBtn(compact);
+    const pad = compact ? "py-2 text-sm" : "py-3 text-base";
+    return (
+      <div className="flex gap-3 w-full">
+        <button
+          type="button"
+          onClick={onAddToCart}
+          disabled={isOutOfStock}
+          className={`flex-1 ${pad} rounded-xl font-bold transition border-2 ${
+            isOutOfStock
+              ? "border-gray-100 bg-gray-50 text-gray-300 cursor-not-allowed"
+              : added
+                ? "border-green-500 bg-green-500 text-white scale-95"
+                : "border-green-600 bg-white text-green-700 hover:bg-green-50"
+          }`}
+        >
+          {added
+            ? isEn
+              ? "✓ Added"
+              : "✓ যোগ হয়েছে"
+            : compact
+              ? "🛒 Add"
+              : "🛒 Add to Cart"}
+        </button>
+        <Link
+          href={isOutOfStock ? "#" : orderHref}
+          className={`flex-1 ${pad} rounded-xl font-bold flex items-center justify-center text-center transition ${
+            isOutOfStock
+              ? "bg-gray-100 text-gray-500 cursor-not-allowed pointer-events-none"
+              : "bg-green-700 text-white hover:bg-green-600 active:scale-95"
+          }`}
+        >
+          {isEn ? "Order Now" : "অর্ডার করুন"}
+        </Link>
+      </div>
+    );
+  };
+
+  return (
+    <div>
+      {/* উপরের বাটন */}
+      <div ref={topRef} className="mb-5">
+        {row(false)}
+      </div>
+
+      {/* বিবরণ */}
+      {children}
+
+      {/* নিচের বাটন */}
+      <div ref={bottomRef}>{row(false)}</div>
+
+      {/* মোবাইল স্টিকি বার */}
+      <div
+        aria-hidden={!showSticky}
+        className={`md:hidden fixed left-0 right-0 bottom-[65px] z-[55] bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] pl-3 pr-[68px] py-2 transition-transform duration-200 ${
+          showSticky ? "translate-y-0" : "translate-y-[250%] pointer-events-none"
+        }`}
+      >
+        <div className="flex items-center gap-3">
+          {!isNegotiable && (
+            <div className="leading-tight flex-shrink-0">
+              <div className="text-[11px] text-gray-500">{sizeLabel}</div>
+              <div className="text-base font-extrabold text-black">
+                ৳ {price}
+              </div>
+            </div>
+          )}
+          {row(true)}
+        </div>
+      </div>
+    </div>
+  );
+}

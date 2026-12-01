@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import ProductButtons from "@/app/components/ProductButtons";
 import { useState } from "react";
 import { getSavePercent } from "@/lib/pricing";
 import { buildSizeChoices, type PublicSize } from "@/lib/sizeChoices";
@@ -126,22 +126,11 @@ export default function ProductActions({
     showCartToast(product.name);
   }
 
-  if (product.priceType === "NEGOTIABLE") {
-    return (
-      <a
-        href={buildWhatsAppLink(product.name)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="w-full py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 bg-green-700 text-white hover:bg-green-600 active:scale-95 transition"
-      >
-        💬 WhatsApp এ যোগাযোগ করুন
-      </a>
-    );
-  }
+  const orderHref = `/order?productId=${product.id}${choice.sizeId ? `&sizeId=${choice.sizeId}` : ""}`;
 
   return (
     <div>
-      {hasSizes && (
+      {hasSizes && product.priceType !== "NEGOTIABLE" && (
         <>
           <div className="mb-4 flex items-baseline gap-2 flex-wrap">
             <span className="text-3xl font-extrabold text-black">
@@ -170,38 +159,21 @@ export default function ProductActions({
               ariaLabel="প্যাক সাইজ"
             />
           </div>
-          {children}
-        </>
+          </>
       )}
-    <div className="flex gap-3">
-      <button
-        onClick={handleAddToCart}
-        disabled={isOutOfStock}
-        className={`flex-1 py-3 rounded-xl font-bold text-base transition border-2 ${
-          isOutOfStock
-            ? "border-gray-100 bg-gray-50 text-gray-300 cursor-not-allowed"
-            : added
-              ? "border-green-500 bg-green-500 text-white scale-95"
-              : "border-green-600 bg-white text-green-700 hover:bg-green-50"
-        }`}
+      <ProductButtons
+        locale="bn"
+        isNegotiable={product.priceType === "NEGOTIABLE"}
+        whatsappHref={buildWhatsAppLink(product.name)}
+        orderHref={orderHref}
+        isOutOfStock={isOutOfStock}
+        added={added}
+        onAddToCart={handleAddToCart}
+        sizeLabel={choice.label}
+        price={shownPrice}
       >
-        {added ? "✓ যোগ হয়েছে" : "🛒 Add to Cart"}
-      </button>
-      <Link
-        href={
-          isOutOfStock
-            ? "#"
-            : `/order?productId=${product.id}${choice.sizeId ? `&sizeId=${choice.sizeId}` : ""}`
-        }
-        className={`flex-1 py-3 rounded-xl font-bold text-base flex items-center justify-center text-center transition ${
-          isOutOfStock
-            ? "bg-gray-100 text-gray-500 cursor-not-allowed pointer-events-none"
-            : "bg-green-700 text-white hover:bg-green-600 active:scale-95"
-        }`}
-      >
-        অর্ডার করুন
-        </Link>
-    </div>
+        {children}
+      </ProductButtons>
     </div>
   );
 }

@@ -270,11 +270,7 @@ export default async function ProductDetailPage({
               )}
               </div>
               )}
-              {!sizeUi && product.description && (
-              <p className="text-gray-600 leading-relaxed mb-6 whitespace-pre-line">
-                {product.description}
-              </p>
-            )}
+
             <ProductActions
               product={{
                 id: product.id,
@@ -295,7 +291,7 @@ export default async function ProductDetailPage({
                   }}
                   mainImage={mainImage}
                 >
-                  {sizeUi && product.description && (
+                  {product.description && (
                     <p className="text-gray-600 leading-relaxed mb-6 whitespace-pre-line">
                       {product.description}
                     </p>

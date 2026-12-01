@@ -8,7 +8,8 @@ import { siteConfig } from "@/lib/siteConfig";
 import type { SeoLanding } from "@/lib/seoLandings";
 import ProductCardEn from "@/app/en/components/ProductCard";
 import { localizeHref, type Locale } from "@/lib/i18n";
-import Image from "next/image";
+import LandingGallery from "@/app/components/LandingGallery";
+import LandingStickyBar from "@/app/components/LandingStickyBar";
 import { parseDuckPrices, DUCK_BREEDS, DUCK_AGE_TIERS } from "@/lib/duckPrices";
 
 async function getData(terms: string[]) {
@@ -166,6 +167,16 @@ export default async function LandingPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
+      <LandingStickyBar
+        locale={locale}
+        mode={
+          products.length > 0 && !landing.showDuckPrices
+            ? "products"
+            : "contact"
+        }
+        whatsappHref={`https://wa.me/${siteConfig.contact.whatsapp}`}
+        phoneHref={`tel:${siteConfig.contact.phone}`}
+      />
       <Breadcrumb
         items={[
           { label: isEn ? "Home" : "হোম", href: isEn ? "/en" : "/" },
@@ -180,7 +191,7 @@ export default async function LandingPage({
         <p className="text-gray-700 leading-relaxed mb-6">{landing.intro}</p>
 
         {products.length > 0 && (
-          <section className="mb-8">
+          <section id="lp-products" className="mb-8 scroll-mt-20">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
               {products.map((product) =>
                 isEn ? (
@@ -303,28 +314,12 @@ export default async function LandingPage({
           </section>
         ))}
 
-{landing.gallery && landing.gallery.length > 0 && (
+{galleryItems.length > 0 && (
           <section className="mb-8">
             <h2 className="text-xl font-bold text-green-800 mb-3">
             {isEn ? "Photos" : "ছবি"}
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-            {galleryItems.map((g) => (
-                <div
-                  key={g.src}
-                  className="relative aspect-[4/3] overflow-hidden rounded-lg"
-                >
-                  <Image
-                    src={g.src}
-                    alt={g.alt}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 33vw"
-                    className="object-cover"
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
+            <LandingGallery items={galleryItems} locale={locale} />
           </section>
         )}
 
@@ -363,7 +358,7 @@ export default async function LandingPage({
           </p>
         </section>
 
-        <section className="mb-4 flex flex-wrap gap-2">
+        <section id="lp-cta" className="mb-4 flex flex-wrap gap-2">
           <a
             href={`https://wa.me/${siteConfig.contact.whatsapp}`}
             target="_blank"
