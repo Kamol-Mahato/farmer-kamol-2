@@ -46,6 +46,8 @@ model SystemControlCenter {
   enableInvestmentProgram   Boolean @default(false)
   // সব অর্ডারে (COD সহ) Telegram নোটিফিকেশন — /admin/settings থেকে অন/অফ
   notifyAllOrdersTelegram   Boolean @default(true)
+  // অর্ডার নেওয়া চালু/বন্ধ (মাস্টার সুইচ) — ফেক অর্ডারের আক্রমণে /admin/settings থেকে বন্ধ করা যাবে
+  ordersEnabled             Boolean @default(true)
   // হাঁসের বাচ্চার দাম (JSON টেক্সট) — /admin/duck-prices থেকে বদলায়
   duckChickPrices           String?
 }

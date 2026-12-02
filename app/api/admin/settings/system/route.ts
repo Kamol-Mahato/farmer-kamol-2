@@ -56,6 +56,7 @@ export async function PUT(request: Request) {
       "enablePaymentGateway",
       "enableInvestmentProgram",
       "notifyAllOrdersTelegram",
+      "ordersEnabled",
       "farmCowCount",
       "farmDuckCount",
       "farmGoatCount",

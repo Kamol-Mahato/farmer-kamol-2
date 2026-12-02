@@ -9,6 +9,7 @@ import Footer from "./Footer";
 import { MobileMenuProvider } from "./MobileMenuContext";
 import MobileBottomNav from "./MobileBottomNav";
 import AgentModeBanner from "./AgentModeBanner";
+import OrdersClosedGuard from "./OrdersClosedGuard";
 
 // 🚀 প্রথম রেন্ডারে জরুরি না — আলাদা chunk + ssr:false → LCP/TBT ভালো হয়
 const FloatingWhatsAppButton = dynamic(
@@ -74,6 +75,7 @@ export default function ConditionalLayout({
     <MobileMenuProvider>
       <AgentModeBanner />
       <Navbar />
+      <OrdersClosedGuard />
       <NotificationPermissionBanner />
       {!hideFloatingCart && !isInvestPage && <FloatingCartButton />}
       {!hideContactButtons && <FloatingWhatsAppButton />}

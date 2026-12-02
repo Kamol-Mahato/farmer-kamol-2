@@ -13,6 +13,7 @@ import { checkRateLimit, recordFailedAttempt } from "@/lib/rateLimiter";
 import { signOrderPhoneToken } from "@/lib/orderPhoneToken";
 import { getApiLocale, tr } from "@/lib/apiLocale";
 import { generateCustomId } from "@/lib/orderIdUtils";
+import { isOrdersEnabled, ordersClosedResponse } from "@/lib/orderGate";
 
 // ✅ agent_session কুকি থাকলে (এবং valid AGENT হলে) সেই agent-এর ID রিটার্ন করে
 async function resolveAgentId(): Promise<number | null> {
@@ -31,6 +32,9 @@ async function resolveAgentId(): Promise<number | null> {
 export async function POST(request: Request) {
   const locale = getApiLocale(request);
   try {
+    if (!(await isOrdersEnabled()) && !(await resolveAgentId())) {
+      return ordersClosedResponse(locale);
+    }
     const body = await request.json();
     const {
       name,

@@ -467,3 +467,19 @@ div.overflow-x-auto > table {
   }
 }
 /* <<< pill-capsules (auto) <<< */
+
+/* >>> orders-closed >>> */
+html[data-orders-closed] a[href="/order"],
+html[data-orders-closed] a[href^="/order?"],
+html[data-orders-closed] a[href="/cart"],
+html[data-orders-closed] a[href^="/cart?"],
+html[data-orders-closed] a[href="/en/order"],
+html[data-orders-closed] a[href^="/en/order?"],
+html[data-orders-closed] a[href="/en/cart"],
+html[data-orders-closed] a[href^="/en/cart?"],
+html[data-orders-closed] [data-orders-blocked] {
+  opacity: 0.45;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+/* <<< orders-closed <<< */

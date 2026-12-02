@@ -8,6 +8,7 @@ import {
 } from "@/lib/orderUtils";
 import { sendTelegramAlert, escapeHtml } from "@/lib/telegram";
 import { generateCustomId } from "@/lib/orderIdUtils";
+import { isOrdersEnabled, ordersClosedResponse } from "@/lib/orderGate";
 import { sendPushToAdmin } from "@/lib/webpush";
 import { checkRateLimit, recordFailedAttempt } from "@/lib/rateLimiter";
 import { signOrderPhoneToken } from "@/lib/orderPhoneToken";
@@ -16,6 +17,9 @@ import { getApiLocale, tr } from "@/lib/apiLocale";
 export async function POST(request: Request) {
   const locale = getApiLocale(request);
   try {
+    if (!(await isOrdersEnabled())) {
+      return ordersClosedResponse(locale);
+    }
     const body = await request.json();
     const {
       name,

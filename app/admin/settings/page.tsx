@@ -23,6 +23,7 @@ type Settings = {
   enablePaymentGateway: boolean;
   enableInvestmentProgram: boolean;
   notifyAllOrdersTelegram: boolean;
+  ordersEnabled: boolean;
   farmCowCount: number | null;
   farmDuckCount: number | null;
   farmGoatCount: number | null;
@@ -219,6 +220,13 @@ export default function AdminSystemSettingsPage() {
       {/* গ্রুপ ২ — অপারেশনাল সেটিংস */}
       <div className="bg-white rounded-xl shadow p-6 mb-6">
       <h2 className="text-lg font-bold text-green-700 mb-3">সাধারণ সেটিংস</h2>
+        <ToggleRow
+          label="অর্ডার নেওয়া চালু"
+          description="ফেক অর্ডারের আক্রমণ হলে অফ করুন। অফ থাকলে সাইট খোলা থাকবে, কিন্তু কার্ট ও অর্ডার বাটন বন্ধ হবে এবং সার্ভারও নতুন অর্ডার নেবে না"
+          checked={settings.ordersEnabled}
+          onChange={(v) => updateField("ordersEnabled", v)}
+          disabled={savingField === "ordersEnabled"}
+        />
         <ToggleRow
           label="সব অর্ডারের Telegram নোটিফিকেশন"
           description="অন থাকলে COD সহ প্রতিটি নতুন অর্ডারের তথ্য Telegram-এ আসবে। অফ করলে শুধু বিকাশ/নগদ পেমেন্টের অ্যালার্ট আসবে"

@@ -70,7 +70,7 @@ export default function Navbar() {
   const [openMenu, setOpenMenu] = useState<number | null>(null);
   const [openSubMenu, setOpenSubMenu] = useState<number | null>(null);
   const [mobileOpenMenus, setMobileOpenMenus] = useState<number[]>([]);
-  const isInvestMenu = (m: Menu) => /^\/(en\/)?invest/.test(m.url);
+  const isShopMenu = (m: Menu) => /^\/(en\/)?shop\/?$/.test(m.url);
   const toggleMobileMenu = (id: number) =>
     setMobileOpenMenus((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
@@ -253,12 +253,19 @@ export default function Navbar() {
             <div key={menu.id} className="relative">
               <Link
                 href={menu.url}
-                onClick={() => closeSidebarForNav()}
+                onClick={(e) => {
+                  if (!isShopMenu(menu) && menu.subMenus.length > 0) {
+                    e.preventDefault();
+                    toggleMobileMenu(menu.id);
+                  } else {
+                    closeSidebarForNav();
+                  }
+                }}
                 className="block px-4 py-1.5 rounded-full bg-green-800 text-white text-sm font-medium hover:bg-yellow-400 hover:text-green-900 transition"
               >
                 {translateTitle(menu)} {menu.subMenus.length > 0 && "▾"}
               </Link>
-              {isInvestMenu(menu) && menu.subMenus.length > 0 && (
+              {!isShopMenu(menu) && menu.subMenus.length > 0 && (
                 <button
                   type="button"
                   onClick={() => toggleMobileMenu(menu.id)}
@@ -278,7 +285,7 @@ export default function Navbar() {
                 </button>
               )}
               {menu.subMenus.length > 0 &&
-                (!isInvestMenu(menu) || mobileOpenMenus.includes(menu.id)) && (
+                (isShopMenu(menu) || mobileOpenMenus.includes(menu.id)) && (
                   <div className="ml-4 mt-1.5 flex flex-col gap-1.5">
                     {menu.subMenus.map((sub) => (
                       <Link
