@@ -13,7 +13,11 @@ import { checkRateLimit, recordFailedAttempt } from "@/lib/rateLimiter";
 import { signOrderPhoneToken } from "@/lib/orderPhoneToken";
 import { getApiLocale, tr } from "@/lib/apiLocale";
 import { generateCustomId } from "@/lib/orderIdUtils";
-import { isOrdersEnabled, ordersClosedResponse } from "@/lib/orderGate";
+import {
+  isOrdersEnabled,
+  ordersClosedResponse,
+  trackOrderSpike,
+} from "@/lib/orderGate";
 
 // ✅ agent_session কুকি থাকলে (এবং valid AGENT হলে) সেই agent-এর ID রিটার্ন করে
 async function resolveAgentId(): Promise<number | null> {
@@ -302,6 +306,7 @@ export async function POST(request: Request) {
       );
     }
 
+    await trackOrderSpike();
     // ✅ COD অর্ডারেও Telegram অ্যালার্ট — /admin/settings-এর টগল অন থাকলে
     if (paymentMethod !== "GATEWAY") {
       const tgSettings = await prisma.systemControlCenter.findUnique({

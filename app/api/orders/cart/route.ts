@@ -8,7 +8,11 @@ import {
 } from "@/lib/orderUtils";
 import { sendTelegramAlert, escapeHtml } from "@/lib/telegram";
 import { generateCustomId } from "@/lib/orderIdUtils";
-import { isOrdersEnabled, ordersClosedResponse } from "@/lib/orderGate";
+import {
+  isOrdersEnabled,
+  ordersClosedResponse,
+  trackOrderSpike,
+} from "@/lib/orderGate";
 import { sendPushToAdmin } from "@/lib/webpush";
 import { checkRateLimit, recordFailedAttempt } from "@/lib/rateLimiter";
 import { signOrderPhoneToken } from "@/lib/orderPhoneToken";
@@ -295,6 +299,7 @@ export async function POST(request: Request) {
           `অর্ডার ${generateCustomId(result.createdAt, result.dailySeq)} — পেমেন্ট কনফার্ম করতে অ্যাডমিন প্যানেলে যান।`,
       );
     }
+    await trackOrderSpike();
     // ✅ COD অর্ডারেও Telegram অ্যালার্ট — /admin/settings-এর টগল অন থাকলে
     if (paymentMethod !== "GATEWAY") {
       const tgSettings = await prisma.systemControlCenter.findUnique({

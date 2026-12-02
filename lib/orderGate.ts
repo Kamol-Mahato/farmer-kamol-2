@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { tr, type ApiLocale } from "@/lib/apiLocale";
+import { getRedis } from "@/lib/rateLimiter";
+import { sendTelegramAlert } from "@/lib/telegram";
 
 // অর্ডার নেওয়া চালু আছে কিনা (/admin/settings-এর মাস্টার সুইচ)
 // ডাটাবেসে সমস্যা হলে true ধরা হয়, কারণ তখন অর্ডার নিজেও সেভ হবে না
@@ -28,4 +30,27 @@ export function ordersClosedResponse(locale: ApiLocale) {
     },
     { status: 503 },
   );
+}
+// ১০ মিনিটে এই সংখ্যক অর্ডার এলে Telegram সতর্কবার্তা (সংখ্যা বদলাতে চাইলে এখানে)
+const SPIKE_LIMIT = 10;
+const SPIKE_WINDOW_SECONDS = 10 * 60;
+
+// প্রতিটি নতুন অর্ডারের পর কল হয়; কাউকে আটকায় না, শুধু সতর্ক করে
+export async function trackOrderSpike() {
+  try {
+    const redis = getRedis();
+    const bucket = Math.floor(Date.now() / (SPIKE_WINDOW_SECONDS * 1000));
+    const key = `orderspike:${bucket}`;
+    const count = await redis.incr(key);
+    if (count === 1) await redis.expire(key, SPIKE_WINDOW_SECONDS * 2);
+    if (count === SPIKE_LIMIT) {
+      await sendTelegramAlert(
+        `🚨 <b>অস্বাভাবিক অর্ডার!</b>\n\n` +
+          `গত ১০ মিনিটে ${SPIKE_LIMIT}টির বেশি অর্ডার এসেছে। ফেক অর্ডার হতে পারে।\n` +
+          `সন্দেহ হলে /admin/settings থেকে "অর্ডার নেওয়া চালু" অফ করে দিন।`,
+      );
+    }
+  } catch {
+    // সতর্কবার্তা ফেইল হলেও অর্ডার আটকাবে না
+  }
 }
