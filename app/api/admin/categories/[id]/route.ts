@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
+import { cleanBannerInput } from "@/lib/shopGroups";
 import { verifyAdminOrAgent } from "@/lib/adminAuth";
 
 export async function PUT(
@@ -21,8 +23,11 @@ export async function PUT(
         slug: body.slug,
         displayOrder: body.displayOrder ? parseInt(body.displayOrder) : 0,
         isVisible: body.isVisible,
+        ...cleanBannerInput(body),
       },
     });
+    revalidatePath("/shop");
+    revalidatePath("/en/shop");
     return NextResponse.json(category);
   } catch (error: any) {
     if (error.code === "P2002") {

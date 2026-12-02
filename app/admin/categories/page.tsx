@@ -8,6 +8,10 @@ type Category = {
   slug: string;
   displayOrder: number;
   isVisible: boolean;
+  bannerImages?: string[];
+  bannerText?: string | null;
+  bannerTextEn?: string | null;
+  bannerLink?: string | null;
   _count?: { products: number };
 };
 
@@ -20,7 +24,12 @@ export default function AdminCategoriesPage() {
     nameEn: "",
     slug: "",
     displayOrder: "0",
+    bannerImages: [] as string[],
+    bannerText: "",
+    bannerTextEn: "",
+    bannerLink: "",
   });
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -53,7 +62,16 @@ export default function AdminCategoriesPage() {
   }
 
   function resetForm() {
-    setForm({ name: "", nameEn: "", slug: "", displayOrder: "0" });
+    setForm({
+      name: "",
+      nameEn: "",
+      slug: "",
+      displayOrder: "0",
+      bannerImages: [],
+      bannerText: "",
+      bannerTextEn: "",
+      bannerLink: "",
+    });
     setEditingId(null);
     setError("");
   }
@@ -65,8 +83,57 @@ export default function AdminCategoriesPage() {
       nameEn: cat.nameEn || "",
       slug: cat.slug,
       displayOrder: String(cat.displayOrder),
+      bannerImages: cat.bannerImages ?? [],
+      bannerText: cat.bannerText || "",
+      bannerTextEn: cat.bannerTextEn || "",
+      bannerLink: cat.bannerLink || "",
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function handleBannerUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (files.length === 0) return;
+    const room = 3 - form.bannerImages.length;
+    if (room <= 0) {
+      setError("সর্বোচ্চ ৩টা ব্যানার ছবি দেওয়া যাবে");
+      return;
+    }
+    setUploading(true);
+    setError("");
+    try {
+      const urls: string[] = [];
+      for (const file of files.slice(0, room)) {
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("name", form.slug ? `banner-${form.slug}` : "category-banner");
+        const res = await fetch("/api/upload", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          setError(data.error || "ছবি আপলোড হয়নি");
+          break;
+        }
+        urls.push(data.imageUrl);
+      }
+      if (urls.length) {
+        setForm((prev) => ({
+          ...prev,
+          bannerImages: [...prev.bannerImages, ...urls],
+        }));
+      }
+    } catch {
+      setError("ছবি আপলোড হয়নি, আবার চেষ্টা করুন");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function removeBannerImage(i: number) {
+    setForm((prev) => ({
+      ...prev,
+      bannerImages: prev.bannerImages.filter((_, idx) => idx !== i),
+    }));
   }
 
   async function handleSubmit() {
@@ -180,6 +247,96 @@ export default function AdminCategoriesPage() {
               }
               className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
             />
+          </div>
+        </div>
+
+        {/* শপ পেজের ক্যাটাগরি ব্যানার */}
+        <div className="mt-6 border-t border-gray-100 pt-5">
+          <h3 className="text-sm font-bold text-green-700 mb-1">
+            শপ পেজের ব্যানার (ঐচ্ছিক)
+          </h3>
+          <p className="text-xs text-gray-400 mb-3">
+            ১-৩টা আড়াআড়ি (landscape) ছবি, প্রস্তাবিত মাপ প্রায় ১২০০×৪০০। ছবি
+            একাধিক হলে নিজে নিজে বদলাবে। ছবি ও লেখা কিছু না দিলে ব্যানার
+            দেখাবে না।
+          </p>
+          <div className="flex flex-wrap gap-3 mb-4">
+            {form.bannerImages.map((url, i) => (
+              <div key={url} className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={url}
+                  alt=""
+                  className="h-20 w-40 object-cover rounded-lg border border-gray-200"
+                />
+                <button
+                  type="button"
+                  onClick={() => removeBannerImage(i)}
+                  className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 text-xs font-bold"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+            {form.bannerImages.length < 3 && (
+              <label className="h-20 w-40 flex items-center justify-center rounded-lg border-2 border-dashed border-green-300 text-green-700 text-sm font-bold cursor-pointer hover:bg-green-50">
+                {uploading ? "আপলোড হচ্ছে..." : "+ ছবি যোগ করুন"}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  className="hidden"
+                  onChange={handleBannerUpload}
+                  disabled={uploading}
+                />
+              </label>
+            )}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-500 mb-1">
+                ব্যানারের লেখা (বাংলা)
+              </label>
+              <input
+                type="text"
+                value={form.bannerText}
+                maxLength={200}
+                onChange={(e) =>
+                  setForm((prev) => ({ ...prev, bannerText: e.target.value }))
+                }
+                placeholder="যেমন: নিজ জমির সরিষা, মিলে ভাঙা, কিছু মেশানো নেই"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-500 mb-1">
+                Banner text (English)
+              </label>
+              <input
+                type="text"
+                value={form.bannerTextEn}
+                maxLength={200}
+                onChange={(e) =>
+                  setForm((prev) => ({ ...prev, bannerTextEn: e.target.value }))
+                }
+                placeholder="e.g. Our own mustard, mill-pressed, nothing added"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-xs font-semibold text-gray-500 mb-1">
+                ব্যানারের লিংক (ঐচ্ছিক, "/" দিয়ে শুরু)
+              </label>
+              <input
+                type="text"
+                value={form.bannerLink}
+                onChange={(e) =>
+                  setForm((prev) => ({ ...prev, bannerLink: e.target.value }))
+                }
+                placeholder="/khati-sorisha-tel (ইংরেজি পেজে নিজে /en বসবে)"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500 bg-gray-50"
+              />
+            </div>
           </div>
         </div>
 

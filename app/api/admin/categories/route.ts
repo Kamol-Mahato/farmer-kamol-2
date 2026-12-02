@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { verifyAdminOrAgent } from "@/lib/adminAuth";
+import { cleanBannerInput } from "@/lib/shopGroups";
 
 // ✅ সব ক্যাটাগরির লিস্ট (Admin panel-এর জন্য)
 export async function GET() {
@@ -42,6 +43,7 @@ export async function POST(req: Request) {
         slug,
         displayOrder: displayOrder ? parseInt(displayOrder) : 0,
         isVisible: true,
+        ...cleanBannerInput(body),
       },
     });
     revalidatePath("/shop");

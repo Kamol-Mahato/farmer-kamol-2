@@ -90,6 +90,10 @@ model Category {
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
   nameEn        String?
+  bannerImages  String[]   @default([])
+  bannerText    String?
+  bannerTextEn  String?
+  bannerLink    String?
   parent        Category?  @relation("CategoryToSub", fields: [parentId], references: [id], onDelete: Cascade)
   subCategories Category[] @relation("CategoryToSub")
   products      Product[]

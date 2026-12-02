@@ -1,8 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/app/en/components/ProductCard";
 import type { Metadata } from "next";
-import Breadcrumb from "@/app/components/Breadcrumb";
 import { siteConfig } from "@/lib/siteConfig";
+import ShopCategoryNav, { CategoryBanner } from "@/app/components/ShopCategoryNav";
+import { groupProductsByCategory } from "@/lib/shopGroups";
+
 
 export const revalidate = 86400;
 
@@ -28,18 +30,27 @@ export default async function ShopPage() {
     where: { id: 1 },
   });
   const deliveryMode = (systemSettings?.deliveryChargeMode ?? "NORMAL") as
-    "NORMAL" | "FREE" | "HALF";
+  "NORMAL" | "FREE" | "HALF";
+  const groups = groupProductsByCategory(products, "en");
   return (
     <div>
-      <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Shop" }]} />
+      <ShopCategoryNav
+        crumbs={[{ label: "Home", href: "/en" }, { label: "Shop" }]}
+        items={groups.map((g) => ({ id: g.id, label: g.title }))}
+      />
       <div className="max-w-7xl mx-auto px-2 py-1">
-        <div className="text-center mb-4">
-          <h1 className="text-2xl font-bold text-green-800">
+      <div className="text-center mb-3">
+          <h1 className="text-2xl md:text-3xl font-extrabold text-green-800">
             All Our Products
           </h1>
-          <p className="text-sm text-gray-500 mt-2">
+          <p className="text-sm text-gray-500 mt-1">
             Straight from the farm to you
           </p>
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3 mt-3">
+            <span className="pill-badge">✅ 100% Pure</span>
+            <span className="pill-badge">🚚 Fast Delivery</span>
+            <span className="pill-badge">💳 Cash on Delivery</span>
+          </div>
         </div>
         {products.length === 0 ? (
           <div className="text-center py-20">
@@ -49,15 +60,31 @@ export default async function ShopPage() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2">
-            {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                deliveryMode={deliveryMode}
-              />
+          <>
+            {groups.map((g) => (
+              <section key={g.id} id={g.id} className="scroll-mt-32 mb-6">
+                <div className="text-center mb-3">
+                <h2 className="pill-title">{g.title}</h2>
+                </div>
+                <CategoryBanner
+                  images={g.banner.images}
+                  text={g.banner.text}
+                  link={g.banner.link}
+                  linkLabel="View details →"
+                  alt={g.title}
+                />
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                  {g.products.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      deliveryMode={deliveryMode}
+                    />
+                  ))}
+                </div>
+              </section>
             ))}
-          </div>
+          </>
         )}
       </div>
     </div>
