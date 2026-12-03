@@ -5,6 +5,13 @@
   --foreground: #171717;
 }
 
+/* হালকা ধূসর লেখা আরও গাঢ় করা, যাতে পুরো সাইটে স্পষ্ট পড়া যায় */
+@theme {
+  --color-gray-400: #6f7889;
+  --color-gray-500: #566072;
+  --color-gray-600: #3e4959;
+}
+
 html {
   scroll-behavior: smooth;
   max-width: 100%;
@@ -16,8 +23,6 @@ body {
   color: var(--foreground);
   font-family:
     var(--font-hind-siliguri), Arial, Helvetica, sans-serif !important;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   max-width: 100%;
   overflow-x: clip;
 }
