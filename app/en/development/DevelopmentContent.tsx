@@ -1,0 +1,515 @@
+"use client";
+import { useState } from "react";
+import {
+  Check,
+  Minus,
+  Crown,
+  Rocket,
+  MessageCircle,
+  Phone,
+  Smartphone,
+  Zap,
+  LayoutDashboard,
+  BarChart3,
+  ArrowRight,
+  ExternalLink,
+} from "lucide-react";
+import Reveal from "../../invest/Reveal";
+
+/* ───────────── Theme ───────────── */
+const THEME = {
+  hero: "from-emerald-950 via-emerald-900 to-teal-900",
+  proHeader: "bg-emerald-950",
+  premiumHeader: "from-emerald-600 to-teal-500",
+  cta: "bg-emerald-900",
+};
+
+/* ───────────── Data ───────────── */
+
+type Feature = { text: string; included: boolean; highlight?: boolean };
+type Plan = {
+  name: string;
+  tagline: string;
+  badge: string;
+  price: number;
+  featured: boolean;
+  features: Feature[];
+};
+type TabKey = "landing" | "ecommerce";
+
+const TABS: { key: TabKey; label: string }[] = [
+  { key: "landing", label: "Landing Page" },
+  { key: "ecommerce", label: "Ecommerce Website" },
+];
+
+type Extra = { text: string; highlight?: boolean };
+
+function buildPlans(
+  base: Feature[],
+  extras: Extra[],
+  pro: Omit<Plan, "features" | "featured">,
+  premium: Omit<Plan, "features" | "featured">,
+): Plan[] {
+  return [
+    {
+      ...pro,
+      featured: false,
+      features: [
+        ...base,
+        ...extras.map((e) => ({ text: e.text, included: false })),
+      ],
+    },
+    {
+      ...premium,
+      featured: true,
+      features: [
+        ...base.map((f) => ({ ...f, highlight: false })),
+        ...extras.map((e) => ({
+          text: e.text,
+          included: true,
+          highlight: e.highlight,
+        })),
+      ],
+    },
+  ];
+}
+
+const PLANS: Record<TabKey, Plan[]> = {
+  landing: buildPlans(
+    [
+      { text: "Mobile-first responsive landing page", included: true },
+      {
+        text: "Professional design (in your brand colors)",
+        included: true,
+        highlight: true,
+      },
+      { text: "Clear call-to-action & order form", included: true },
+      { text: "Delivery charge setup", included: true },
+      { text: "Facebook Pixel & GTM setup (free)", included: true },
+    ],
+    [
+      { text: "Conversion optimization", highlight: true },
+      { text: "Auto courier integration" },
+      { text: "Fake customer & IP block" },
+    ],
+    {
+      name: "Professional Package",
+      tagline: "Best start for new & small businesses",
+      badge: "For startups",
+      price: 2000,
+    },
+    {
+      name: "Premium Package",
+      tagline: "Everything in Professional, plus more",
+      badge: "Most popular",
+      price: 3000,
+    },
+  ),
+  ecommerce: buildPlans(
+    [
+      {
+        text: "Full ecommerce website (shop, cart, checkout)",
+        included: true,
+        highlight: true,
+      },
+      {
+        text: "Admin dashboard: products, orders & customer management",
+        included: true,
+      },
+      {
+        text: "Order status tracking & customer track page",
+        included: true,
+      },
+      { text: "Cash on delivery & delivery charge setup", included: true },
+      { text: "Mobile-first design & SEO-friendly structure", included: true },
+      {
+        text: "Facebook Pixel, GTM & Google Analytics setup",
+        included: true,
+      },
+    ],
+    [
+      { text: "Online payment gateway (bKash, Nagad, card)", highlight: true },
+      { text: "Auto courier integration", highlight: true },
+      { text: "Live chat & push notifications" },
+      { text: "Coupons, invoices & order CSV export" },
+      { text: "Bilingual site (Bangla & English)" },
+      { text: "Agent accounts & role-based access" },
+    ],
+    {
+      name: "Professional Ecommerce",
+      tagline: "For small to mid-size online shops",
+      badge: "To start a business",
+      price: 30000,
+    },
+    {
+      name: "Premium Ecommerce",
+      tagline: "Everything in Professional, plus more",
+      badge: "Most popular",
+      price: 40000,
+    },
+  ),
+};
+
+const WHY = [
+  {
+    icon: Smartphone,
+    title: "Mobile-first design",
+    text: "Most of your buyers come from mobile. Every page is designed mobile-first.",
+  },
+  {
+    icon: Zap,
+    title: "Light & fast loading",
+    text: "Heavy scripts and unnecessary animations are removed so buyers don’t wait.",
+  },
+  {
+    icon: LayoutDashboard,
+    title: "Easy management",
+    text: "A clean admin panel to manage orders, products and customers from one place.",
+  },
+  {
+    icon: BarChart3,
+    title: "Marketing-ready",
+    text: "Pixel, GTM and Analytics are set up so ad performance can be measured accurately.",
+  },
+];
+
+const STEPS = [
+  {
+    title: "Contact & package selection",
+    text: "We listen to your business needs and choose the right package.",
+  },
+  {
+    title: "Design & content",
+    text: "Design is prepared according to your brand colors and products.",
+  },
+  {
+    title: "Development & testing",
+    text: "Everything is checked on mobile and desktop, and the order flow is tested.",
+  },
+  {
+    title: "Go live & handover",
+    text: "The site is launched and you are guided on how to use the admin panel.",
+  },
+];
+
+const FAQS = [
+  {
+    q: "What is the difference between a landing page and an ecommerce website?",
+    a: "A landing page is a one-page (or few-page) site for selling one or a few products, with a direct order form. An ecommerce website has many products, cart, checkout, customer accounts and a full admin panel.",
+  },
+  {
+    q: "Which one is right for me?",
+    a: "If you sell one or two products or run a single offer, a landing page is enough. If you want to sell many products regularly, take an ecommerce website. If you are unsure, contact us — we will advise after hearing about your business.",
+  },
+  {
+    q: "Are domain and hosting included in the package price?",
+    a: "The package price is for development. Domain and hosting costs are separate and will be explained when you contact us.",
+  },
+  {
+    q: "How do I take a package?",
+    a: "Click the button under any package to talk on WhatsApp. You can also call us.",
+  },
+];
+
+/* ───────────── Plan card ───────────── */
+
+function PlanCard({
+  plan,
+  tabLabel,
+  whatsapp,
+}: {
+  plan: Plan;
+  tabLabel: string;
+  whatsapp: string;
+}) {
+  const message = `Assalamu Alaikum, I want to know about "${tabLabel} — ${plan.name}".`;
+  const waHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+
+  return (
+    <article
+      className={`relative flex flex-col h-full rounded-3xl overflow-hidden bg-white shadow-xl animate-fadeIn transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${
+        plan.featured ? "ring-2 ring-yellow-400" : "ring-1 ring-green-900/10"
+      }`}
+    >
+      <div
+        className={`px-6 pt-8 pb-6 text-center text-white ${
+          plan.featured
+            ? `bg-gradient-to-br ${THEME.premiumHeader}`
+            : THEME.proHeader
+        }`}
+      >
+        <span
+          className={`inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
+            plan.featured
+              ? "bg-yellow-400 text-green-950"
+              : "bg-white/15 text-green-100"
+          }`}
+        >
+          {plan.badge}
+        </span>
+        <div className="mt-4 flex justify-center">
+          <span
+            className={`w-11 h-11 rounded-full flex items-center justify-center ${
+              plan.featured ? "bg-white/20" : "bg-white/10"
+            }`}
+          >
+            {plan.featured ? (
+              <Crown className="w-5 h-5 text-yellow-300" />
+            ) : (
+              <Rocket className="w-5 h-5 text-green-200" />
+            )}
+          </span>
+        </div>
+        <h3 className="mt-3 text-2xl font-bold">{plan.name}</h3>
+        <p className="mt-1 text-sm text-green-100/90 min-h-5">{plan.tagline}</p>
+      </div>
+
+      <ul className="flex-1 px-6 py-6 space-y-3">
+        {plan.features.map((f) => (
+          <li
+            key={f.text}
+            className={`flex items-start gap-2.5 text-[15px] leading-snug ${
+              f.included ? "text-gray-800" : "text-gray-400 line-through"
+            }`}
+          >
+            {f.included ? (
+              <Check className="w-4 h-4 mt-0.5 shrink-0 text-green-600" />
+            ) : (
+              <Minus className="w-4 h-4 mt-0.5 shrink-0 text-gray-300" />
+            )}
+            <span
+              className={
+                f.highlight && f.included
+                  ? "bg-green-50 text-green-800 font-semibold px-2 py-0.5 -my-0.5 rounded-md"
+                  : ""
+              }
+            >
+              {f.text}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="px-6 pb-6 pt-4 border-t border-gray-100 bg-gray-50/60">
+        <p className="text-center text-2xl font-extrabold text-green-900">
+          Price: negotiable
+        </p>
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`mt-4 flex items-center justify-center gap-2 w-full rounded-xl py-3 font-bold transition ${
+            plan.featured
+              ? "bg-yellow-400 hover:bg-yellow-300 text-green-950"
+              : "bg-green-800 hover:bg-green-700 text-white"
+          }`}
+        >
+          <MessageCircle className="w-5 h-5" />
+          Take this package
+        </a>
+      </div>
+    </article>
+  );
+}
+
+/* ───────────── Main page ───────────── */
+
+export default function DevelopmentContent({
+  whatsapp,
+  phone,
+  phoneDisplay,
+}: {
+  whatsapp: string;
+  phone: string;
+  phoneDisplay: string;
+}) {
+  const [tab, setTab] = useState<TabKey>("landing");
+  const tabLabel = TABS.find((t) => t.key === tab)!.label;
+
+  return (
+    <div>
+      {/* Hero + packages */}
+      <section className={`bg-gradient-to-b ${THEME.hero} text-white`}>
+        <div className="max-w-5xl mx-auto px-4 pt-12 pb-16 md:pt-16 md:pb-20">
+          <div className="text-center max-w-3xl mx-auto animate-fadeIn">
+            <span className="inline-block text-xs font-bold tracking-wider bg-white/10 text-green-100 px-4 py-1.5 rounded-full">
+              Web Development Service
+            </span>
+            <h1 className="mt-5 text-3xl md:text-5xl font-bold leading-tight">
+              Professional{" "}
+              <span className="text-yellow-300">landing page & ecommerce</span>{" "}
+              websites for your business
+            </h1>
+            <p className="mt-4 text-green-100/90 text-base md:text-lg leading-relaxed">
+              From design to order management — fast, reliable and easy-to-use
+              solutions. See proof of my work at{" "}
+              <a
+                href="/en"
+                className="inline-flex items-center gap-1 font-semibold text-yellow-300 hover:text-yellow-200 underline underline-offset-4"
+              >
+                farmerkamol.com
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              , built and managed entirely by hand.
+            </p>
+          </div>
+
+          {/* Tabs */}
+          <div
+            role="tablist"
+            aria-label="Package type"
+            className="mt-10 mx-auto w-fit flex gap-1 bg-white/10 backdrop-blur rounded-2xl p-1.5"
+          >
+            {TABS.map((t) => (
+              <button
+                key={t.key}
+                role="tab"
+                aria-selected={tab === t.key}
+                onClick={() => setTab(t.key)}
+                className={`px-4 md:px-6 py-2.5 rounded-xl text-sm md:text-base font-bold transition ${
+                  tab === t.key
+                    ? "bg-yellow-400 text-green-950 shadow"
+                    : "text-green-100 hover:bg-white/10"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Cards */}
+          <div
+            className={`mt-10 grid gap-6 md:gap-8 items-stretch mx-auto ${
+              PLANS[tab].length > 1 ? "md:grid-cols-2 max-w-4xl" : "max-w-md"
+            }`}
+          >
+            {PLANS[tab].map((plan) => (
+              <PlanCard
+                key={`${tab}-${plan.name}`}
+                plan={plan}
+                tabLabel={tabLabel}
+                whatsapp={whatsapp}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What you get */}
+      <section className="bg-green-50 py-14 md:py-20">
+        <div className="max-w-6xl mx-auto px-4">
+          <Reveal className="text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-green-900">
+              What you get in every package
+            </h2>
+          </Reveal>
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {WHY.map(({ icon: Icon, title, text }, i) => (
+              <Reveal key={title} delay={i * 80} className="h-full">
+                <div className="group h-full bg-white rounded-2xl p-6 shadow-sm border border-green-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+                  <div className="w-11 h-11 rounded-xl bg-green-100 text-green-700 flex items-center justify-center mb-4 group-hover:bg-green-600 group-hover:text-white transition">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-green-900 text-lg">{title}</h3>
+                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+                    {text}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-14 md:py-20">
+        <div className="max-w-4xl mx-auto px-4">
+          <Reveal className="text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-green-900">
+              How the work is done
+            </h2>
+          </Reveal>
+          <div className="mt-10 space-y-6">
+            {STEPS.map((s, i) => (
+              <Reveal key={s.title} delay={i * 60}>
+                <div className="flex gap-4 items-start">
+                  <div className="shrink-0 w-10 h-10 rounded-full bg-green-900 text-white font-bold flex items-center justify-center">
+                    {i + 1}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-green-900 text-lg">
+                      {s.title}
+                    </h3>
+                    <p className="mt-1 text-gray-600">{s.text}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-green-50 py-14 md:py-20">
+        <div className="max-w-3xl mx-auto px-4">
+          <Reveal className="text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-green-900">
+              Frequently asked questions
+            </h2>
+          </Reveal>
+          <div className="mt-8 space-y-3">
+            {FAQS.map((faq, i) => (
+              <Reveal key={faq.q} delay={i * 50}>
+                <details className="group bg-white rounded-xl border border-green-100 open:shadow-sm">
+                  <summary className="cursor-pointer list-none flex items-center justify-between gap-3 px-5 py-4 font-semibold text-green-900">
+                    {faq.q}
+                    <span className="text-green-600 group-open:rotate-45 transition text-xl leading-none">
+                      +
+                    </span>
+                  </summary>
+                  <p className="px-5 pb-4 text-gray-600 leading-relaxed">
+                    {faq.a}
+                  </p>
+                </details>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section
+        className={`bg-gradient-to-b ${THEME.cta} text-white py-14 md:py-16`}
+      >
+        <Reveal className="max-w-2xl mx-auto px-4 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold">
+            Which package is right for your business?
+          </h2>
+          <p className="mt-3 text-green-100/90">
+            Talk to us — we will recommend the right package after hearing your
+            needs.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href={`https://wa.me/${whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-green-950 font-bold px-6 py-3 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <MessageCircle className="w-5 h-5" />
+              Talk on WhatsApp
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href={`tel:${phone}`}
+              className="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 font-bold px-6 py-3 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <Phone className="w-5 h-5" />
+              {phoneDisplay}
+            </a>
+          </div>
+        </Reveal>
+      </section>
+    </div>
+  );
+}

@@ -6,7 +6,7 @@ import { getLandingEn, seoLandingsEn } from "@/lib/seoLandingsEn";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const revalidate = 3600;
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return seoLandingsEn.map((l) => ({ landing: l.slug }));

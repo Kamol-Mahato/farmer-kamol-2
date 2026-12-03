@@ -93,6 +93,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
     {
+      url: `${BASE_URL}/development`,
+      lastModified: new Date("2026-11-10"),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/media/video`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
@@ -212,6 +218,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "yearly" as const,
       priority: 0.3,
+    },
+    {
+      url: `${BASE_URL}/en/development`,
+      lastModified: new Date("2026-11-10"),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     },
     {
       url: `${BASE_URL}/en/media/video`,
