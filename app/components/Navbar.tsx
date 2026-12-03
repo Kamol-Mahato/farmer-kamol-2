@@ -10,6 +10,25 @@ import { useMobileMenu } from "./MobileMenuContext";
 import { getLocaleFromPath, localizeHref, switchLocalePath } from "@/lib/i18n";
 import { siteConfig } from "@/lib/siteConfig";
 import GlobalSearch from "./GlobalSearch";
+import {
+  House,
+  ShoppingBag,
+  Newspaper,
+  CirclePlay,
+  Info,
+  Phone,
+  Sprout,
+  TrendingUp,
+  Leaf,
+  Box,
+  Droplet,
+  Droplets,
+  Bird,
+  ChevronDown,
+  ChevronRight,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 
 type Menu = {
   id: number;
@@ -75,8 +94,52 @@ export default function Navbar() {
     setMobileOpenMenus((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
-  const { mobileOpen, openSidebar, closeSidebar, closeSidebarForNav } =
+    const { mobileOpen, openSidebar, closeSidebar, closeSidebarForNav } =
     useMobileMenu();
+
+  // মোবাইল ড্রয়ারের হেল্পার: বর্তমান পেজ চেনা + আইকন বাছাই
+  const stripLocale = (p: string) =>
+    p.replace(/^\/en(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+  const isActiveUrl = (url: string) => {
+    const cur = stripLocale(pathname || "/");
+    const raw = url.split("?")[0].split("#")[0];
+    if (!raw) return false;
+    const u = stripLocale(raw);
+    if (u === "/") return cur === "/";
+    return cur === u || cur.startsWith(u + "/");
+  };
+  const menuKey = (m: Menu) =>
+    `${m.url} ${m.title} ${m.titleEn ?? ""}`.toLowerCase();
+  const menuIcon = (m: Menu): LucideIcon => {
+    const k = menuKey(m);
+    if (/shop|শপ/.test(k)) return ShoppingBag;
+    if (/blog|ব্লগ/.test(k)) return Newspaper;
+    if (/media|মিডিয়া/.test(k)) return CirclePlay;
+    if (/about|সম্পর্কে/.test(k)) return Info;
+    if (/contact|যোগাযোগ/.test(k)) return Phone;
+    if (/banglar|ফসল/.test(k)) return Sprout;
+    if (/invest|বিনিয়োগ|ইনভেস্ট/.test(k)) return TrendingUp;
+    return Leaf;
+  };
+  const categoryIcon = (m: Menu): LucideIcon => {
+    const k = menuKey(m);
+    if (/গুড|gur|jagg/.test(k)) return Box;
+    if (/মধু|honey/.test(k)) return Droplet;
+    if (/ঘী|ঘি|ghee/.test(k)) return Droplets;
+    if (/তেল|oil/.test(k)) return Droplets;
+    if (/হাঁস|মুরগি|poultry|duck|chick/.test(k)) return Bird;
+    return Leaf;
+  };
+  const rowClass = (active: boolean) =>
+    `flex items-center gap-3 mx-2.5 px-2.5 py-2 rounded-xl text-[16px] font-bold transition ${
+      active
+        ? "bg-green-100 border-l-4 border-green-800 text-green-900"
+        : "text-gray-900 active:bg-green-50"
+    }`;
+  const iconClass = (active: boolean) =>
+    `w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 ${
+      active ? "bg-green-800 text-white" : "bg-green-100 text-green-800"
+    }`;
   const [cartCount, setCartCount] = useState<number>(0);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [authMenuOpen, setAuthMenuOpen] = useState(false);
@@ -208,9 +271,9 @@ export default function Navbar() {
         />
       )}
       <div
-        className={`fixed top-0 left-0 h-auto max-h-[85vh] overflow-y-auto w-56 bg-green-800 rounded-br-2xl z-[80] transform transition-transform duration-300 lg:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed top-0 left-0 h-auto max-h-[85vh] overflow-y-auto w-72 max-w-[85vw] bg-[#faf6ea] shadow-2xl rounded-br-2xl z-[80] transform transition-transform duration-300 lg:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <div className="flex items-center justify-between p-3 border-b border-green-700">
+        <div className="flex items-center justify-between p-3 bg-green-800 rounded-br-[22px]">
           <Link
             href={href("/")}
             className="flex items-center gap-2"
@@ -222,7 +285,7 @@ export default function Navbar() {
               width={44}
               height={44}
               priority
-              className="w-11 h-11 rounded-full object-cover border-2 border-white-400 shrink-0"
+              className="w-11 h-11 rounded-full object-cover border-2 border-green-400 shrink-0"
             />
             <div className="flex flex-col leading-tight">
               <span className="text-white font-bold text-sm whitespace-nowrap">
@@ -235,73 +298,138 @@ export default function Navbar() {
           </Link>
           <button
             onClick={() => closeSidebar()}
-            className="text-white text-2xl shrink-0"
+            aria-label={locale === "bn" ? "বন্ধ করুন" : "Close"}
+            className="w-8 h-8 rounded-full bg-white/20 text-white flex items-center justify-center shrink-0"
           >
-            ✕
+            <X size={18} />
           </button>
         </div>
-        <div className="p-3 flex flex-col gap-3">
+        <div className="py-2 flex flex-col">
           <Link
             href={href("/")}
             onClick={() => closeSidebarForNav()}
-            className="block px-4 py-1.5 rounded-full bg-green-800 text-white text-sm font-bold hover:bg-yellow-400 hover:text-green-900 transition"
+            className={rowClass(isActiveUrl(href("/")))}
           >
-            {locale === "bn" ? "হোম" : "Home"}
+            <span className={iconClass(isActiveUrl(href("/")))}>
+              <House size={18} />
+            </span>
+            <span className="flex-1">{locale === "bn" ? "হোম" : "Home"}</span>
           </Link>
 
-          {menus.map((menu) => (
-            <div key={menu.id} className="relative">
-              <Link
-                href={menu.url}
-                onClick={(e) => {
-                  if (!isShopMenu(menu) && menu.subMenus.length > 0) {
-                    e.preventDefault();
-                    toggleMobileMenu(menu.id);
-                  } else {
-                    closeSidebarForNav();
-                  }
-                }}
-                className="block px-4 py-1.5 rounded-full bg-green-800 text-white text-sm font-medium hover:bg-yellow-400 hover:text-green-900 transition"
-              >
-                {translateTitle(menu)} {menu.subMenus.length > 0 && "▾"}
-              </Link>
-              {!isShopMenu(menu) && menu.subMenus.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => toggleMobileMenu(menu.id)}
-                  aria-expanded={mobileOpenMenus.includes(menu.id)}
-                  aria-label={
-                    locale === "bn" ? "সাব-মেনু খুলুন" : "Toggle submenu"
-                  }
-                  className="absolute right-1 top-0.5 w-7 h-7 flex items-center justify-center rounded-full bg-green-900 text-white text-xs"
+          {menus.map((menu) => {
+            const Icon = menuIcon(menu);
+            const hasSub = menu.subMenus.length > 0;
+            const shop = isShopMenu(menu);
+            const expanded = shop || mobileOpenMenus.includes(menu.id);
+            const active =
+              (shop || !hasSub ? isActiveUrl(menu.url) : false) ||
+              menu.subMenus.some((sub) => isActiveUrl(sub.url));
+            return (
+              <div key={menu.id}>
+                <Link
+                  href={menu.url}
+                  aria-expanded={hasSub && !shop ? expanded : undefined}
+                  onClick={(e) => {
+                    if (!shop && hasSub) {
+                      e.preventDefault();
+                      toggleMobileMenu(menu.id);
+                    } else {
+                      closeSidebarForNav();
+                    }
+                  }}
+                  className={rowClass(active)}
                 >
-                  <span
-                    className={`transition-transform ${
-                      mobileOpenMenus.includes(menu.id) ? "rotate-180" : ""
+                  <span className={iconClass(active)}>
+                    <Icon size={18} />
+                  </span>
+                  <span className="flex-1">{translateTitle(menu)}</span>
+                  {hasSub &&
+                    (shop ? (
+                      <ChevronDown size={18} className="text-gray-700" />
+                    ) : (
+                      <ChevronRight
+                        size={16}
+                        className={`text-gray-700 transition-transform duration-300 ${
+                          expanded ? "rotate-90" : ""
+                        }`}
+                      />
+                    ))}
+                </Link>
+                {hasSub && (
+                  <div
+                    className={`grid transition-[grid-template-rows] duration-300 ${
+                      expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                     }`}
                   >
-                    ▾
-                  </span>
-                </button>
-              )}
-              {menu.subMenus.length > 0 &&
-                (isShopMenu(menu) || mobileOpenMenus.includes(menu.id)) && (
-                  <div className="ml-4 mt-1.5 flex flex-col gap-1.5">
-                    {menu.subMenus.map((sub) => (
-                      <Link
-                        key={sub.id}
-                        href={sub.url}
-                        className="block px-3 py-1.5 text-white font-bold text-sm hover:text-yellow-400 transition"
-                        onClick={() => closeSidebarForNav()}
-                      >
-                        ▸ {translateTitle(sub)}
-                      </Link>
-                    ))}
+                    <div className="min-h-0 overflow-hidden" inert={!expanded}>
+                      {shop ? (
+                        <div className="flex flex-wrap gap-2 ml-[46px] mr-2.5 mt-1.5 mb-2.5 pl-2.5 border-l-2 border-green-200">
+                          {menu.subMenus.map((sub) => {
+                            const SubIcon = categoryIcon(sub);
+                            return (
+                              <Link
+                                key={sub.id}
+                                href={sub.url}
+                                onClick={() => closeSidebarForNav()}
+                                className={`flex items-center gap-2 px-3.5 py-2 rounded-full border text-[15px] font-bold leading-snug transition ${
+                                  isActiveUrl(sub.url)
+                                    ? "bg-green-800 border-green-800 text-white"
+                                    : "bg-white border-green-600 text-green-900 active:bg-green-50"
+                                }`}
+                              >
+                                <SubIcon size={17} />
+                                {translateTitle(sub)}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="flex flex-col ml-[52px] mr-3 mt-0.5 mb-1.5 pl-2.5 border-l-2 border-green-200">
+                          {menu.subMenus.map((sub) => (
+                            <Link
+                              key={sub.id}
+                              href={sub.url}
+                              onClick={() => closeSidebarForNav()}
+                              className={`py-2 text-[15px] transition ${
+                                isActiveUrl(sub.url)
+                                  ? "text-green-800 font-bold"
+                                  : "text-gray-900 font-bold active:text-green-800"
+                              }`}
+                            >
+                              {translateTitle(sub)}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )}
-            </div>
-          ))}
+                {shop && <div className="h-px bg-[#e7e0c8] mx-4 my-1" />}
+              </div>
+            );
+          })}
         </div>
+
+        <a
+          href={`https://wa.me/${siteConfig.contact.whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => closeSidebarForNav()}
+          className="mx-3 mt-1 mb-3 flex items-center justify-center gap-2 rounded-2xl bg-green-600 py-2.5 text-[15px] font-medium text-white active:bg-green-700"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="white"
+            aria-hidden="true"
+          >
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.535 5.845L.057 23.428a.5.5 0 0 0 .609.63l5.703-1.476A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.523-5.168-1.432l-.361-.214-3.807.985.999-3.715-.235-.374A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+          </svg>
+          {locale === "bn" ? "হোয়াটসঅ্যাপে অর্ডার" : "Order on WhatsApp"}
+        </a>
       </div>
 
       <nav className="fixed top-8 left-0 w-full bg-green-800 text-white py-1 px-3 md:px-6 shadow-md z-50 transition-all duration-300">
