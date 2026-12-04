@@ -19,7 +19,7 @@
         align-items: center;
         justify-content: center;
         padding: 24px;
-        background: #f0fdf4;
+        background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
         color: #14532d;
         font-family: "Hind Siliguri", system-ui, -apple-system, "Segoe UI",
           sans-serif;
@@ -34,10 +34,42 @@
         padding: 32px 24px;
         box-shadow: 0 4px 20px rgba(22, 163, 74, 0.12);
       }
-      .icon {
-        font-size: 56px;
-        line-height: 1;
-        margin-bottom: 12px;
+      .card {
+        position: relative;
+        margin-top: 44px;
+      }
+      .logo {
+        display: block;
+        width: 88px;
+        height: 88px;
+        margin: -76px auto 14px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #ffffff;
+        border: 3px solid #16a34a;
+        box-shadow: 0 6px 18px rgba(22, 163, 74, 0.25);
+      }
+      .wifi {
+        display: block;
+        margin: 0 auto 10px;
+        padding: 10px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #f0fdf4;
+      }
+      .hint {
+        font-size: 14px;
+        margin: 14px 0 0;
+        color: #4d7c5f;
+      }
+      .tag {
+        font-size: 13px;
+        margin: 18px 0 0;
+        padding-top: 14px;
+        border-top: 1px dashed #bbf7d0;
+        color: #16a34a;
+        font-weight: 600;
       }
       .brand {
         font-size: 18px;
@@ -74,14 +106,33 @@
   </head>
   <body>
     <div class="card">
-      <div class="icon"></div>
+      <img class="logo" src="/icons/icon-192.png" alt="Farmer Kamol" />
       <p class="brand">Farmer Kamol</p>
+      <svg
+        class="wifi"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#16a34a"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 20h.01" />
+        <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+        <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+        <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+        <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+        <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+        <path d="m2 2 20 20" />
+      </svg>
       <h1>ইন্টারনেট সংযোগ নেই</h1>
       <p>
         অর্ডার করতে বা পণ্য দেখতে ইন্টারনেট দরকার। সংযোগ চালু করে আবার চেষ্টা
         করুন।
       </p>
       <button type="button" onclick="location.reload()">আবার চেষ্টা করুন</button>
+      <p class="hint">নেট ফিরলে পেজ নিজে থেকেই খুলে যাবে</p>
+      <p class="tag">প্রকৃতির খাঁটি উপহার, সরাসরি কৃষকের কাছ থেকে</p>
     </div>
     <script>
       // নেট ফিরে এলে নিজে থেকেই পেজ রিলোড হবে

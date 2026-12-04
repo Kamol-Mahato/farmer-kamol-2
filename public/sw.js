@@ -1,14 +1,15 @@
 // ✅ এই ফাইলটি সাধারণ কাস্টমার, এজেন্ট এবং অ্যাডমিন — সবার জন্যই কাজ করবে
 
 // ০. Offline ফলব্যাক — শুধু নেট না থাকলে পেজ খোলার সময় কাজ করবে, আর কিছুই ক্যাশ হয় না
-const OFFLINE_CACHE = "fk-offline-v1";
+const OFFLINE_CACHE = "fk-offline-v2";
 const OFFLINE_URL = "/offline.html";
+const LOGO_URL = "/icons/icon-192.png";
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches
       .open(OFFLINE_CACHE)
-      .then((cache) => cache.add(OFFLINE_URL))
+      .then((cache) => cache.addAll([OFFLINE_URL, LOGO_URL]))
       .then(() => self.skipWaiting()),
   );
 });
@@ -30,6 +31,11 @@ self.addEventListener("activate", function (event) {
 
 self.addEventListener("fetch", function (event) {
   const req = event.request;
+  // অফলাইন পেজের লোগো — ক্যাশ থেকে দেবে, না থাকলে নেট থেকে
+  if (req.method === "GET" && new URL(req.url).pathname === LOGO_URL) {
+    event.respondWith(caches.match(LOGO_URL).then((r) => r || fetch(req)));
+    return;
+  }
   // শুধু GET পেজ-নেভিগেশন; API, পেমেন্ট POST, চ্যাট, ছবি — কিছুতেই হাত দেবে না
   if (req.mode !== "navigate" || req.method !== "GET") return;
 

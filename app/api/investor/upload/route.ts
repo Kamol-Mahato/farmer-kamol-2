@@ -3,7 +3,8 @@ import { createClient } from "@supabase/supabase-js";
 import { prisma } from "@/lib/prisma";
 import { getCustomerId } from "@/lib/customerAuth";
 import { getApiLocale, tr } from "@/lib/apiLocale";
-import sharp from "sharp";
+import { compressToWebp } from "@/lib/imageCompress";
+import { checkAndIncrementRate } from "@/lib/rateLimiter";
 
 let supabase: ReturnType<typeof createClient> | null = null;
 function getSupabase() {
@@ -16,7 +17,7 @@ function getSupabase() {
   return supabase;
 }
 
-const MAX_UPLOAD_SIZE = 10 * 1024 * 1024;
+const MAX_UPLOAD_SIZE = 20 * 1024 * 1024; // সেভ হবে ছোট করে, ২০০ KB লক্ষ্যে
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
 
 // ধরন অনুযায়ী কোন resize আর কোন DB ফিল্ডে বসবে
@@ -67,6 +68,24 @@ export async function POST(request: Request) {
     );
   }
 
+  const rate = await checkAndIncrementRate(
+    `investor-upload:${customerId}`,
+    30,
+    60 * 60,
+  );
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error: tr(
+          locale,
+          "অনেকবার আপলোড করা হয়েছে, কিছুক্ষণ পরে আবার চেষ্টা করুন",
+          "Too many uploads, please try again later",
+        ),
+      },
+      { status: 429 },
+    );
+  }
+
   try {
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
@@ -101,8 +120,8 @@ export async function POST(request: Request) {
         {
           error: tr(
             locale,
-            "ছবির সাইজ ১০ এমবি-র বেশি হতে পারবে না",
-            "Image size cannot exceed 10 MB",
+            "ছবির সাইজ ২০ এমবি-র বেশি হতে পারবে না",
+            "Image size cannot exceed 20 MB",
           ),
         },
         { status: 400 },
@@ -112,27 +131,35 @@ export async function POST(request: Request) {
     const config = KIND_CONFIG[kind];
     const rawBuffer = Buffer.from(await file.arrayBuffer());
 
-    let buffer: Buffer = rawBuffer;
+    let buffer: Buffer;
     try {
-      buffer = await sharp(rawBuffer)
-        .resize({
-          width: config.width,
-          height: config.height,
-          fit: config.fit,
-          withoutEnlargement: true,
-        })
-        .jpeg({ quality: 82, mozjpeg: true })
-        .toBuffer();
+      buffer = await compressToWebp(rawBuffer, {
+        width: config.width,
+        height: config.height,
+        fit: config.fit,
+        maxBytes: 200 * 1024,
+        scales: [1], // NID/সই এর মাপ কমবে না, শুধু কোয়ালিটি ধাপে কমবে
+      });
     } catch (err) {
-      console.error("Investor doc resize error, raw ফাইল আপলোড হচ্ছে:", err);
+      console.error("Investor doc compress error:", err);
+      return NextResponse.json(
+        {
+          error: tr(
+            locale,
+            "ছবিটি পড়া যাচ্ছে না, অন্য একটি ছবি দিন",
+            "This image could not be read, please use another image",
+          ),
+        },
+        { status: 400 },
+      );
     }
 
-    const filename = `investors/${kind}-${customerId}-${Date.now()}.jpg`;
+    const filename = `investors/${kind}-${customerId}-${Date.now()}.webp`;
 
     const { error: uploadError } = await getSupabase()
       .storage.from(process.env.SUPABASE_BUCKET!)
       .upload(filename, buffer, {
-        contentType: "image/jpeg",
+        contentType: "image/webp",
         upsert: true,
         cacheControl: "31536000",
       });

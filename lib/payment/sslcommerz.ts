@@ -132,6 +132,18 @@ export async function confirmPaymentFromGateway(tranId: string, valId: string) {
     return { success: false, reason: "ORDER_NOT_FOUND" };
   }
 
+  // 🔒 গেটওয়ে যে লেনদেনকে বৈধ বলেছে সেটা ঠিক এই tran_id এর কিনা, আর টাকা পুরো এসেছে কিনা যাচাই
+  // (না হলে অন্য কোনো ছোট লেনদেনের val_id দিয়ে বড় অর্ডার PAID করে ফেলা যেত)
+  if (String(validation.tran_id) !== tranId) {
+    return { success: false, reason: "TRAN_ID_MISMATCH" };
+  }
+  if (validation.currency_type && validation.currency_type !== "BDT") {
+    return { success: false, reason: "CURRENCY_MISMATCH" };
+  }
+  if (Number(validation.amount) + 0.01 < order.finalCodAmount) {
+    return { success: false, reason: "AMOUNT_MISMATCH" };
+  }
+
   // ✅ ইতিমধ্যে PAID হয়ে থাকলে আবার আপডেট করার দরকার নেই (IPN দুইবার আসতে পারে)
   if (order.paymentStatus === "PAID") {
     return { success: true, alreadyPaid: true, orderId: order.id };

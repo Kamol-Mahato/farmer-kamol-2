@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { verifyAdminOrAgent } from "@/lib/adminAuth";
-import sharp from "sharp";
+import { compressToWebp } from "@/lib/imageCompress";
 
 // 🔒 build-time এ env variable না থাকলেও crash না করার জন্য lazy init
 let supabase: ReturnType<typeof createClient> | null = null;
@@ -15,7 +15,7 @@ function getSupabase() {
   return supabase;
 }
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB (সেভ হবে ছোট করে, ৩০০ KB লক্ষ্যে)
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
 
 export async function POST(request: Request) {
@@ -45,19 +45,13 @@ export async function POST(request: Request) {
     // ✅ ফাইল সাইজ ভ্যালিডেশন — সর্বোচ্চ 5MB
     if (file.size > MAX_FILE_SIZE) {
       return NextResponse.json(
-        { error: "ফাইলের সাইজ ৫ এমবি-র বেশি হতে পারবে না" },
+        { error: "ফাইলের সাইজ ২০ এমবি-র বেশি হতে পারবে না" },
         { status: 400 },
       );
     }
 
     // 🔒 এক্সটেনশন client-এর দেওয়া filename থেকে না নিয়ে, উপরে যাচাই করা আসল MIME type থেকে বসানো হচ্ছে
-    const MIME_TO_EXT: Record<string, string> = {
-      "image/jpeg": "jpg",
-      "image/jpg": "jpg",
-      "image/png": "png",
-      "image/webp": "webp",
-    };
-    const ext = MIME_TO_EXT[file.type] || "jpg";
+    const ext = "webp"; // সব ছবি WEBP হয়ে সেভ হয়
 
     // ✅ SEO-friendly নাম জেনারেট করা
     const rawName = formData.get("name") as string | null;
@@ -81,26 +75,17 @@ export async function POST(request: Request) {
     // ✅ ছবি resize + compress করা (আপলোডের সময় একবারই হয়, কাস্টমারের রিকোয়েস্টে কোনো এক্সট্রা RAM/লোড লাগে না)
     const rawBuffer = Buffer.from(await file.arrayBuffer());
 
-    let uploadBuffer: Buffer = rawBuffer;
+    let uploadBuffer: Buffer;
     try {
-      let pipeline = sharp(rawBuffer).resize({
+      uploadBuffer = await compressToWebp(rawBuffer, {
         width: 1200,
-        withoutEnlargement: true,
+        maxBytes: 300 * 1024,
       });
-
-      if (file.type === "image/png") {
-        pipeline = pipeline.png({ quality: 80, compressionLevel: 9 });
-      } else if (file.type === "image/webp") {
-        pipeline = pipeline.webp({ quality: 80 });
-      } else {
-        pipeline = pipeline.jpeg({ quality: 80, mozjpeg: true });
-      }
-
-      uploadBuffer = await pipeline.toBuffer();
     } catch (err) {
-      console.error(
-        "Sharp resize error, ফলব্যাক হিসেবে আসল ছবি আপলোড হচ্ছে:",
-        err,
+      console.error("Image compress error:", err);
+      return NextResponse.json(
+        { error: "ছবিটি পড়া যাচ্ছে না, অন্য একটি ছবি দিন" },
+        { status: 400 },
       );
     }
 
@@ -108,7 +93,7 @@ export async function POST(request: Request) {
     const { error: uploadError } = await getSupabase()
       .storage.from(process.env.SUPABASE_BUCKET!)
       .upload(filename, uploadBuffer, {
-        contentType: file.type,
+        contentType: "image/webp",
         cacheControl: "31536000",
       });
 
