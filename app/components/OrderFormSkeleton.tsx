@@ -17,14 +17,6 @@ function Field({ tall = false }: { tall?: boolean }) {
         role="status"
         aria-busy="true"
       >
-        {message ? (
-        <p className="text-center text-sm font-medium text-green-700 mb-3">
-          {message}
-        </p>
-      ) : (
-        <span className="sr-only">Loading…</span>
-      )}
-  
         {/* পণ্য কার্ড */}
         <div className="bg-white rounded-xl p-3 mb-3 border border-green-200 shadow-sm">
           <div className="flex items-center gap-3">
@@ -50,7 +42,21 @@ function Field({ tall = false }: { tall?: boolean }) {
             <Field />
             <Field />
           </div>
-          <Field tall />
+  
+          {/* Address ফিল্ডের জায়গায় লোডিং মেসেজ */}
+          <div>
+            <div className="h-3 w-16 rounded bg-gray-200 mb-2" />
+            {message ? (
+              <div className="h-[58px] rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center px-3">
+                <p className="text-sm font-medium text-gray-800 text-center">
+                  {message}
+                </p>
+              </div>
+            ) : (
+              <div className="h-[58px] rounded-lg bg-gray-200" />
+            )}
+          </div>
+  
           <div className="grid grid-cols-2 gap-2">
             <Field />
             <Field />

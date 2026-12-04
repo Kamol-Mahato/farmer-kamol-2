@@ -650,17 +650,17 @@ function OrderForm() {
 
         {/* ✅ Payment Method Selection */}
         <div>
-          <label className="block text-xs font-medium text-gray-700 mb-2">
-            পেমেন্ট পদ্ধতি *
+        <label className="block text-xs font-medium text-gray-700 mb-2">
+            পেমেন্ট পদ্ধতি নির্বাচন করুন *
           </label>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => setForm((f) => ({ ...f, paymentMethod: "COD" }))}
-              className={`py-2 rounded-lg text-sm font-bold border-2 transition ${
+              className={`py-2.5 rounded-xl text-sm font-bold border-2 transition ${
                 form.paymentMethod === "COD"
-                  ? "border-green-600 bg-green-50 text-green-800"
-                  : "border-gray-200 text-gray-500"
+                  ? "bg-green-600 text-white border-green-600 shadow-sm"
+                  : "border-gray-200 text-gray-500 bg-white"
               }`}
             >
               💵 ক্যাশ অন ডেলিভারি
@@ -670,10 +670,10 @@ function OrderForm() {
               onClick={() =>
                 setForm((f) => ({ ...f, paymentMethod: "GATEWAY" }))
               }
-              className={`py-2 rounded-lg text-sm font-bold border-2 transition ${
+              className={`py-2.5 rounded-xl text-sm font-bold border-2 transition ${
                 form.paymentMethod === "GATEWAY"
-                  ? "border-green-600 bg-green-50 text-green-800"
-                  : "border-gray-200 text-gray-500"
+                  ? "bg-green-600 text-white border-green-600 shadow-sm"
+                  : "border-gray-200 text-gray-500 bg-white"
               }`}
             >
               📱 অনলাইন পেমেন্ট
