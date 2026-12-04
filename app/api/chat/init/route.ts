@@ -8,7 +8,6 @@ import {
 } from "@/lib/visitorSession";
 import {
   checkAndIncrementRate,
-  getClientIp,
   getRedis,
 } from "@/lib/rateLimiter";
 
@@ -32,15 +31,8 @@ function json(data: unknown, status = 200) {
 
 export async function GET(request: Request) {
   try {
-    // 🔒 spam / mass init আটকাতে IP ভিত্তিক হালকা limit (২০ / মিনিট)
-    const ip = getClientIp(request);
-    const { allowed } = await checkAndIncrementRate(`chat-init:${ip}`, 20, 60);
-    if (!allowed) {
-      return json(
-        { error: "একটু ধীরে চেষ্টা করুন। কিছুক্ষণ পর আবার চেষ্টা করুন।" },
-        429,
-      );
-    }
+    // 🔒 Visitor Session ভিত্তিক limit — একই IP-এর একাধিক Customer
+    // যেন পরস্পরের Live Chat ব্যবহার বাধাগ্রস্ত না করে।
 
     const cookieStore = await cookies();
     const existingToken = cookieStore.get("visitor_session")?.value;
@@ -72,8 +64,23 @@ export async function GET(request: Request) {
       }
     }
 
+    // 🔒 Visitor Session ভিত্তিক Chat Init Rate Limit
+    // একই IP-এর অন্য Customer-দের Request এতে প্রভাবিত হবে না।
+    const { allowed } = await checkAndIncrementRate(
+      `chat-init:${visitorId}`,
+      60,
+      60,
+    );
+
+    if (!allowed) {
+      return json(
+        { error: "একটু ধীরে চেষ্টা করুন। কিছুক্ষণ পর আবার চেষ্টা করুন।" },
+        429,
+      );
+    }
+
     // 🔒 এখন আর এখানে conversation তৈরি হয় না — ভিজিটর প্রথম মেসেজ পাঠালে
-    // /api/chat/send-এ তৈরি হবে। শুধু ভিজিট করলে DB-তে কিছু জমবে না।
+    // /api/chat/send-এ তৈরি হবে। শুধু ভিজিট করলে DB-তে কিছু জমা হবে না।
     const conversation = await prisma.chatConversation.findUnique({
       where: { visitorId },
       include: { messages: { orderBy: { createdAt: "asc" } } },
