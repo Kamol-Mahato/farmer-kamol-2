@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import Image from "next/image";
+import OrderFormSkeleton from "@/app/components/OrderFormSkeleton";
 import { districts, upazilas, upazilasEn } from "@/lib/bd-locations";
 import { translateUnit } from "@/lib/unitTranslate";
 import { normalizePhone, isValidBDPhone } from "@/lib/phone";
@@ -489,11 +490,7 @@ function OrderForm() {
     );
   }
   if (pageLoading)
-    return (
-      <div className="text-center py-20 font-medium text-gray-500">
-        Loading product information...
-      </div>
-    );
+    return <OrderFormSkeleton message="Loading your order form, please wait..." />;
   return (
     <div className="max-w-lg mx-auto px-3 py-4">
       <div className="bg-white rounded-xl p-3 mb-3 border border-green-200 shadow-sm">
@@ -781,7 +778,11 @@ function OrderForm() {
 }
 export default function OrderPageEn() {
   return (
-    <Suspense fallback={<div className="text-center py-20">Loading...</div>}>
+    <Suspense
+    fallback={
+      <OrderFormSkeleton message="Loading your order form, please wait..." />
+    }
+  >
       <OrderForm />
     </Suspense>
   );

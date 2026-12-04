@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import Image from "next/image";
+import OrderFormSkeleton from "@/app/components/OrderFormSkeleton";
 import { districts, upazilas, upazilasEn } from "@/lib/bd-locations";
 import { DistrictSearch, UpazilaSearch } from "@/app/components/LocationSearch";
 import { normalizePhone, isValidBDPhone } from "@/lib/phone";
@@ -475,11 +476,7 @@ function OrderForm() {
   }
 
   if (pageLoading)
-    return (
-      <div className="text-center py-20 font-medium text-gray-500">
-        পণ্যের তথ্য লোড হচ্ছে...
-      </div>
-    );
+    return <OrderFormSkeleton message="অর্ডার ফর্ম লোড হচ্ছে, একটু অপেক্ষা করুন..." />;
 
   return (
     <div className="max-w-lg mx-auto px-3 py-4">
@@ -771,7 +768,11 @@ function OrderForm() {
 
 export default function OrderPage() {
   return (
-    <Suspense fallback={<div className="text-center py-20">লোড হচ্ছে...</div>}>
+    <Suspense
+      fallback={
+        <OrderFormSkeleton message="অর্ডার ফর্ম লোড হচ্ছে, একটু অপেক্ষা করুন..." />
+      }
+    >
       <OrderForm />
     </Suspense>
   );
