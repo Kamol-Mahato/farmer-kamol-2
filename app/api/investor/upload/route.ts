@@ -18,6 +18,7 @@ function getSupabase() {
 }
 
 const MAX_UPLOAD_SIZE = 20 * 1024 * 1024; // সেভ হবে ছোট করে, ২০০ KB লক্ষ্যে
+const PRIVATE_BUCKET = process.env.SUPABASE_PRIVATE_BUCKET || "private-docs";
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
 
 // ধরন অনুযায়ী কোন resize আর কোন DB ফিল্ডে বসবে
@@ -154,11 +155,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const filename = `investors/${kind}-${customerId}-${Date.now()}.webp`;
+    const stamp = Date.now();
+    const filename = `investors/${kind}-${customerId}-${stamp}.webp`;
 
     const { error: uploadError } = await getSupabase()
-      .storage.from(process.env.SUPABASE_BUCKET!)
-      .upload(filename, buffer, {
+    .storage.from(PRIVATE_BUCKET)
+    .upload(filename, buffer, {
         contentType: "image/webp",
         upsert: true,
         cacheControl: "31536000",
@@ -172,11 +174,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const { data } = getSupabase()
-      .storage.from(process.env.SUPABASE_BUCKET!)
-      .getPublicUrl(filename);
-
-    const url = data.publicUrl;
+    // 🔒 সরাসরি Supabase লিংক নয় — আমাদের নিজস্ব সুরক্ষিত রুটের লিংক সেভ হবে
+    const url = `/api/investor/file/${customerId}/${kind}?v=${stamp}`;
 
     await prisma.investorProfile.update({
       where: { userId: customerId },
