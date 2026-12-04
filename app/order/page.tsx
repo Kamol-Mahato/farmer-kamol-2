@@ -485,7 +485,7 @@ function OrderForm() {
     <div className="max-w-lg mx-auto px-3 py-4">
       <div className="bg-white rounded-xl p-3 mb-3 border border-green-200 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-2xl flex-shrink-0 overflow-hidden">
+          <div className="relative relative w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-2xl flex-shrink-0 overflow-hidden">
             {product?.images?.[0]?.imageUrl ? (
               <Image
               src={product.images[0].imageUrl}
