@@ -43,6 +43,19 @@ function DistrictSearch({
   const filtered = districts.filter((d) =>
     d.en_name.toLowerCase().includes(query.toLowerCase()),
   );
+
+  // কীবোর্ড সাজেশনে ট্যাপ করলে নাম হুবহু মিললে নিজে থেকেই সিলেক্ট হবে
+  function autoPick(v: string) {
+    const t = v.trim().toLowerCase();
+    if (!t) return;
+    const hit = districts.find(
+      (d) => d.en_name.toLowerCase() === t || d.name === v.trim(),
+    );
+    if (hit && hit.en_name !== value) {
+      setQuery("");
+      onSelect(hit);
+    }
+  }
   return (
     <div className="relative">
       <input
@@ -64,6 +77,7 @@ function DistrictSearch({
           }, 200)
         }
         placeholder="Type or search district"
+        onBlurCapture={(e) => autoPick(e.target.value)}
         className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-green-500"
       />
       {show && filtered.length > 0 && (
@@ -104,6 +118,20 @@ function UpazilaSearch({
   const filtered = upazilas.filter((u) =>
     u.toLowerCase().includes(query.toLowerCase()),
   );
+
+  // কীবোর্ড সাজেশনে ট্যাপ করলে নাম হুবহু মিললে নিজে থেকেই সিলেক্ট হবে
+  function autoPick(v: string) {
+    const t = v.trim().toLowerCase();
+    if (!t) return;
+    const hit = upazilas.find(
+      (u) =>
+        u.toLowerCase() === t || u.split("(")[0].trim().toLowerCase() === t,
+    );
+    if (hit && hit !== value) {
+      setQuery("");
+      onSelect(hit);
+    }
+  }
   return (
     <div className="relative">
       <input
@@ -127,6 +155,7 @@ function UpazilaSearch({
         placeholder={
           disabled ? "Select district first" : "Type or search upazila / area"
         }
+        onBlurCapture={(e) => autoPick(e.target.value)}
         disabled={disabled}
         className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-green-500 disabled:bg-gray-100"
       />

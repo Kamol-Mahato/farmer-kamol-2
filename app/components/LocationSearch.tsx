@@ -27,8 +27,21 @@ export function DistrictSearch({
   const filtered = districts.filter(
     (d) =>
       d.name.includes(text) ||
-      d.en_name.toLowerCase().includes(text.toLowerCase()),
+    d.en_name.toLowerCase().includes(text.toLowerCase()),
   );
+
+  // কীবোর্ড সাজেশনে ট্যাপ করলে নাম হুবহু মিললে নিজে থেকেই সিলেক্ট হবে
+  function autoPick(v: string) {
+    const t = v.trim().toLowerCase();
+    if (!t) return;
+    const hit = districts.find(
+      (d) => d.name === v.trim() || d.en_name.toLowerCase() === t,
+    );
+    if (hit && hit.name !== value) {
+      setText(hit.name);
+      onSelect(hit);
+    }
+  }
   return (
     <div className="relative">
       <input
@@ -53,6 +66,7 @@ export function DistrictSearch({
           }
         }}
         placeholder="জেলা লিখুন বা খুঁজুন"
+        onBlurCapture={(e) => autoPick(e.target.value)}
         className="w-full border border-gray-400 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-green-500"
       />
       {show && filtered.length > 0 && (
@@ -113,6 +127,24 @@ export function UpazilaSearch({
     }
     return false;
   });
+
+  // কীবোর্ড সাজেশনে ট্যাপ করলে নাম হুবহু মিললে নিজে থেকেই সিলেক্ট হবে
+  function autoPick(v: string) {
+    const t = v.trim().toLowerCase();
+    if (!t) return;
+    const i = upazilas.findIndex(
+      (u, idx) =>
+        u.toLowerCase() === t ||
+        u.split("(")[0].trim().toLowerCase() === t ||
+        (upazilasEn &&
+          upazilas.length === upazilasEn.length &&
+          (upazilasEn[idx] || "").toLowerCase() === t),
+    );
+    if (i >= 0 && upazilas[i] !== value) {
+      setText(upazilas[i]);
+      onSelect(upazilas[i]);
+    }
+  }
   return (
     <div className="relative">
       <input
@@ -137,6 +169,7 @@ export function UpazilaSearch({
           }
         }}
         placeholder={disabled ? "আগে জেলা বেছে নিন" : "উপজেলা লিখুন বা খুঁজুন"}
+        onBlurCapture={(e) => autoPick(e.target.value)}
         disabled={disabled}
         className="w-full border border-gray-400 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-green-500 disabled:bg-gray-100"
       />
