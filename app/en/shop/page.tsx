@@ -46,7 +46,7 @@ export default async function ShopPage() {
           <p className="text-sm text-gray-500 mt-1">
             Straight from the farm to you
           </p>
-          <div className="flex flex-wrap justify-center gap-2 md:gap-3 mt-3">
+          <div className="badge-row flex flex-wrap justify-center gap-2 md:gap-3 mt-3">
             <span className="pill-badge">✅ 100% Pure</span>
             <span className="pill-badge">🚚 Fast Delivery</span>
             <span className="pill-badge">💳 Cash on Delivery</span>

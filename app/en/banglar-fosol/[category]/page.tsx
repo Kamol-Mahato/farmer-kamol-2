@@ -141,7 +141,7 @@ export default async function FosolCategoryEnPage({
                   <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">
                     {catName}
                   </span>
-                  <h2 className="text-lg font-bold text-green-800 mt-2 group-hover:text-green-600 transition">
+                  <h2 className="text-sm md:text-lg font-bold text-green-800 mt-2 group-hover:text-green-600 transition">
                     {item.titleEn || item.title}
                   </h2>
                   {item.scientificName && (

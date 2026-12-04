@@ -327,11 +327,15 @@ export default async function InvestPage() {
                   </p>
                 </div>
               </div>
-              <div className="absolute top-4 right-4 bg-white rounded-2xl shadow-lg px-4 py-3 border border-green-100 transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-xl">
-                <p className="text-xs text-gray-500">
-                  লাভ বণ্টন (খামারি : অংশীদার)
+              <div className="absolute top-3 right-3 md:top-4 md:right-4 bg-white/60 backdrop-blur-md rounded-2xl shadow-lg px-3 py-2.5 md:px-4 md:py-3 border border-white/70 text-center transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-xl">
+                <p className="text-[11px] md:text-xs text-gray-700 font-medium leading-tight">
+                  লাভ বণ্টন
+                  <br />
+                  (খামারি : অংশীদার)
                 </p>
-                <p className="text-sm font-bold text-green-700">৬৫ : ৩৫</p>
+                <p className="text-base md:text-lg font-black text-green-800 mt-1">
+                  ৬৫ : ৩৫
+                </p>
               </div>
             </Reveal>
           </div>

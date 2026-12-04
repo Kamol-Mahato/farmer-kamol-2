@@ -102,7 +102,7 @@ export default async function BanglarFosolIndexPage({
         {items.length === 0 ? (
           <p className="text-gray-500 py-16">এই বিভাগে এখনো কোনো আইটেম নেই।</p>
         ) : (
-          <div className="grid grid-cols-3 gap-3 sm:gap-4 md:gap-6 text-left">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6 text-left">
             {items.map((item) => (
               <Link
                 key={item.id}
@@ -110,21 +110,21 @@ export default async function BanglarFosolIndexPage({
                 className="bg-white rounded-xl shadow-sm hover:shadow-lg transition overflow-hidden group border border-gray-100"
               >
                 {item.image && (
-                  <div className="relative w-full h-48 overflow-hidden">
+                  <div className="relative w-full h-36 md:h-48 overflow-hidden">
                     <Image
                       src={item.image}
                       alt={item.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 768px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition duration-300"
                     />
                   </div>
                 )}
-                <div className="p-4">
+                <div className="p-3 md:p-4">
                   <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">
                     {item.category.name}
                   </span>
-                  <h2 className="text-lg font-bold text-green-800 mt-2 group-hover:text-green-600 transition leading-snug">
+                  <h2 className="text-sm md:text-lg font-bold text-green-800 mt-2 group-hover:text-green-600 transition leading-snug">
                     {item.title}
                   </h2>
                   {item.scientificName && (

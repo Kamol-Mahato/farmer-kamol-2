@@ -170,17 +170,17 @@ export default function InvestSection({
           {/* CTA */}
           <div>
             <div className="flex items-center justify-center gap-4">
-              <Link
+            <Link
                 href="/en/invest"
-                className="inline-flex items-center gap-2 bg-green-700 text-white px-8 py-3.5 rounded-full font-bold text-base md:text-lg shadow-md shadow-green-900/10 transition-all duration-300 hover:bg-green-800 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
+                className="inline-flex items-center justify-center gap-1.5 bg-green-700 text-white border-2 border-green-700 px-4 py-2 md:px-6 md:py-2.5 rounded-full font-bold text-sm md:text-base shadow-md shadow-green-900/10 transition-all duration-300 hover:bg-green-800 hover:border-green-800 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
               >
                 Invest Now →
               </Link>
               <Link
                 href="/en/invest"
-                className="pill-link pill-arrow"
+                className="inline-flex items-center justify-center gap-1.5 bg-green-700 text-white border-2 border-green-700 px-4 py-2 md:px-6 md:py-2.5 rounded-full font-bold text-sm md:text-base shadow-md shadow-green-900/10 transition-all duration-300 hover:bg-green-800 hover:border-green-800 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
               >
-                Learn More
+                Learn More →
               </Link>
             </div>
             <p className="text-xs text-gray-500 mt-3 max-w-sm mx-auto leading-relaxed">

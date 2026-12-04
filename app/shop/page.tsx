@@ -40,7 +40,7 @@ export default async function ShopPage() {
           <p className="text-sm text-gray-500 mt-1">
             খামার থেকে সরাসরি আপনার কাছে
           </p>
-          <div className="flex flex-wrap justify-center gap-2 md:gap-3 mt-3">
+          <div className="badge-row flex flex-wrap justify-center gap-2 md:gap-3 mt-3">
             <span className="pill-badge">✅ ১০০% খাঁটি</span>
             <span className="pill-badge">🚚 দ্রুত ডেলিভারি</span>
             <span className="pill-badge">💳 ক্যাশ অন ডেলিভারি</span>

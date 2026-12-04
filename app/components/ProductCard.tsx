@@ -337,7 +337,8 @@ export default function ProductCard({
             }
             className="w-full py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 bg-green-700 text-white hover:bg-green-600 active:scale-95 transition"
           >
-            💬 WhatsApp এ যোগাযোগ করুন
+            💬 <span className="md:hidden">WhatsApp Us</span>
+            <span className="hidden md:inline">WhatsApp এ যোগাযোগ করুন</span>
           </a>
         ) : (
           <div className="flex flex-row gap-3 md:gap-4">

@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import Image from "next/image";
 import { districts, upazilas, upazilasEn } from "@/lib/bd-locations";
 import { DistrictSearch, UpazilaSearch } from "@/app/components/LocationSearch";
 import { normalizePhone, isValidBDPhone } from "@/lib/phone";
@@ -486,11 +487,14 @@ function OrderForm() {
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-2xl flex-shrink-0 overflow-hidden">
             {product?.images?.[0]?.imageUrl ? (
-              <img
-                src={product.images[0].imageUrl}
-                alt={product.name}
-                className="w-full h-full object-cover rounded-xl"
-              />
+              <Image
+              src={product.images[0].imageUrl}
+              alt={product.name}
+              fill
+              sizes="48px"
+              loading="eager"
+              className="object-cover rounded-xl"
+            />
             ) : (
               <span>🌿</span>
             )}

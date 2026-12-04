@@ -148,7 +148,7 @@ export default async function HomePageEn() {
       <HeroSlider featuredProducts={featuredProducts} heroVideos={heroVideos} />
 
       <div className="bg-green-50 pt-3 pb-2 px-4">
-  <div className="flex flex-wrap justify-center gap-2 md:gap-3">
+  <div className="badge-row flex flex-wrap justify-center gap-2 md:gap-3">
     <span className="pill-badge">
       ✅ 100% Pure
     </span>
