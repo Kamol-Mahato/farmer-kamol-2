@@ -440,24 +440,28 @@ export default function CartPage() {
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={() => setForm((f) => ({ ...f, paymentMethod: "COD" }))}
-              className={`py-2 rounded-lg text-sm font-bold border-2 transition ${
+              onClick={() => {
+                setError("");
+                setForm((f) => ({ ...f, paymentMethod: "COD" }));
+              }}
+              className={`py-2.5 rounded-xl text-sm font-bold border-2 transition ${
                 form.paymentMethod === "COD"
-                  ? "border-green-600 bg-green-50 text-green-800"
-                  : "border-gray-200 text-gray-500"
+                  ? "bg-green-600 text-white border-green-600 shadow-sm"
+                  : "border-gray-200 text-gray-500 bg-white"
               }`}
             >
               💵 ক্যাশ অন ডেলিভারি
             </button>
             <button
               type="button"
-              onClick={() =>
-                setForm((f) => ({ ...f, paymentMethod: "GATEWAY" }))
-              }
-              className={`py-2 rounded-lg text-sm font-bold border-2 transition ${
+              onClick={() => {
+                setError("");
+                setForm((f) => ({ ...f, paymentMethod: "GATEWAY" }));
+              }}
+              className={`py-2.5 rounded-xl text-sm font-bold border-2 transition ${
                 form.paymentMethod === "GATEWAY"
-                  ? "border-green-600 bg-green-50 text-green-800"
-                  : "border-gray-200 text-gray-500"
+                  ? "bg-green-600 text-white border-green-600 shadow-sm"
+                  : "border-gray-200 text-gray-500 bg-white"
               }`}
             >
               📱 অনলাইন পেমেন্ট
@@ -474,11 +478,14 @@ export default function CartPage() {
                 <button
                   key={g}
                   type="button"
-                  onClick={() => setForm((f) => ({ ...f, gatewayName: g }))}
+                  onClick={() => {
+                    setError("");
+                    setForm((f) => ({ ...f, gatewayName: g }));
+                  }}
                   className={`py-2 rounded-lg text-xs font-bold border-2 transition ${
                     form.gatewayName === g
-                      ? "border-black-600 bg-green-100 text-bold text-pink-800"
-                      : "border-black-200 text-gray-500 bg-white"
+                      ? "bg-green-600 text-white border-green-600 shadow-sm"
+                      : "border-gray-200 text-gray-500 bg-white"
                   }`}
                 >
                   {g}

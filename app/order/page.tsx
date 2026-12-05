@@ -678,7 +678,10 @@ function OrderForm() {
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={() => setForm((f) => ({ ...f, paymentMethod: "COD" }))}
+              onClick={() => {
+                setError("");
+                setForm((f) => ({ ...f, paymentMethod: "COD" }));
+              }}
               className={`py-2.5 rounded-xl text-sm font-bold border-2 transition ${
                 form.paymentMethod === "COD"
                   ? "bg-green-600 text-white border-green-600 shadow-sm"
@@ -689,9 +692,10 @@ function OrderForm() {
             </button>
             <button
               type="button"
-              onClick={() =>
-                setForm((f) => ({ ...f, paymentMethod: "GATEWAY" }))
-              }
+              onClick={() => {
+                setError("");
+                setForm((f) => ({ ...f, paymentMethod: "GATEWAY" }));
+              }}
               className={`py-2.5 rounded-xl text-sm font-bold border-2 transition ${
                 form.paymentMethod === "GATEWAY"
                   ? "bg-green-600 text-white border-green-600 shadow-sm"
@@ -714,11 +718,14 @@ function OrderForm() {
                 <button
                   key={g}
                   type="button"
-                  onClick={() => setForm((f) => ({ ...f, gatewayName: g }))}
+                  onClick={() => {
+                    setError("");
+                    setForm((f) => ({ ...f, gatewayName: g }));
+                  }}
                   className={`py-2 rounded-lg text-xs font-bold border-2 transition ${
                     form.gatewayName === g
-                      ? "border-black-600 bg-green-100 text-bold text-pink-800"
-                      : "border-black-200 text-gray-500 bg-white"
+                      ? "bg-green-600 text-white border-green-600 shadow-sm"
+                      : "border-gray-200 text-gray-500 bg-white"
                   }`}
                 >
                   {g}
