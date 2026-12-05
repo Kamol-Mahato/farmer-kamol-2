@@ -10,6 +10,7 @@ import { useMobileMenu } from "./MobileMenuContext";
 import { getLocaleFromPath, localizeHref, switchLocalePath } from "@/lib/i18n";
 import { siteConfig } from "@/lib/siteConfig";
 import GlobalSearch from "./GlobalSearch";
+import { STATIC_MENUS } from "@/lib/navMenus";
 import {
   House,
   ShoppingBag,
@@ -85,7 +86,6 @@ export default function Navbar() {
     avatarUrl?: string | null;
   } | null>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
-  const [menus, setMenus] = useState<Menu[]>([]);
   const [openMenu, setOpenMenu] = useState<number | null>(null);
   const [openSubMenu, setOpenSubMenu] = useState<number | null>(null);
   const [mobileOpenMenus, setMobileOpenMenus] = useState<number[]>([]);
@@ -159,6 +159,8 @@ export default function Navbar() {
       subMenus: m.subMenus ? localizeMenus(m.subMenus) : [],
     }));
   }
+  // মেনু সরাসরি কোড থেকে — প্রথম HTML-এই থাকে, কোনো API কল নেই
+  const menus = localizeMenus(STATIC_MENUS);
 
   const checkUser = () => {
     const storedUser = localStorage.getItem("user");
@@ -207,11 +209,6 @@ export default function Navbar() {
     const run = () => {
       checkUser();
       checkCart();
-
-      fetch("/api/navigation")
-        .then((res) => res.json())
-        .then((data) => setMenus(localizeMenus(data)))
-        .catch(() => {});
 
       const stored = localStorage.getItem("user");
       if (stored) {
