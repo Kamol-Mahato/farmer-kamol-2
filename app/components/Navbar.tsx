@@ -28,6 +28,7 @@ import {
   ChevronDown,
   ChevronRight,
   X,
+  Truck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -48,6 +49,7 @@ const uiDict = {
     register: "নতুন অ্যাকাউন্ট খুলুন",
     langSwitch: "English",
     tagline: "খামার থেকে আপনার দরজায়",
+    track: "অর্ডার ট্র্যাক",
   },
   en: {
     search: "Search...",
@@ -57,6 +59,7 @@ const uiDict = {
     register: "Create Account",
     langSwitch: "বাংলা",
     tagline: "From Our Farm To Your Door",
+    track: "Track Order",
   },
 };
 
@@ -504,7 +507,7 @@ export default function Navbar() {
               >
                 <Link
                   href={menu.url}
-                  className="px-2.5 py-1 hover:text-yellow-400 transition font-medium rounded-full hover:bg-green-700 text-xs"
+                  className="px-2 xl:px-2 xl:px-2.5 py-1 hover:text-yellow-400 transition font-medium rounded-full hover:bg-green-700 text-xs xl:text-sm xl:text-sm"
                 >
                   {translateTitle(menu)} {menu.subMenus.length > 0 && "▾"}
                 </Link>
@@ -589,6 +592,21 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center">
               <GlobalSearch variant="navbar" />
             </div>
+
+            {/* PC: অর্ডার ট্র্যাক বাটন (মোবাইলে নিচের বারে আছে) */}
+            <Link
+              href={href("/track")}
+              title={t.track}
+              aria-label={t.track}
+              className={`hidden lg:flex items-center gap-1 px-2 h-6 rounded-lg border text-[11px] font-bold whitespace-nowrap shrink-0 transition ${
+                pathname === href("/track")
+                  ? "bg-yellow-400 border-yellow-400 text-green-900"
+                  : "bg-green-900 border-green-700 text-white hover:border-yellow-400 hover:text-yellow-400"
+              }`}
+            >
+              <Truck size={13} />
+              <span className="hidden xl:inline">{t.track}</span>
+            </Link>
 
             {user ? (
               <div className="relative" ref={userRef}>

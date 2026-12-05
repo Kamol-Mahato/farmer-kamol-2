@@ -78,6 +78,9 @@ export default function MobileBottomNav() {
   }, [pathname]);
 
   const isActive = (path: string) => pathname === path;
+  const accountActive = /^\/(en\/)?(login|register|customer)(\/|$)/.test(
+    pathname || "",
+  );
 
   return (
     <>
@@ -146,7 +149,7 @@ export default function MobileBottomNav() {
         </button>
 
         <Link
-          href={href("/login")}
+          href={href("/track")}
           className={`flex flex-col items-center text-xs gap-1 px-3 py-1 ${isActive(href("/track")) ? "text-yellow-400" : "text-white"}`}
         >
           <svg
@@ -174,7 +177,7 @@ export default function MobileBottomNav() {
                 : href("/customer/dashboard")
               : href("/login")
           }
-          className="flex flex-col items-center text-xs gap-1 px-3 py-1 text-white"
+          className={`flex flex-col items-center text-xs gap-1 px-3 py-1 ${accountActive ? "text-yellow-400" : "text-white"}`}
         >
           {user?.avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
