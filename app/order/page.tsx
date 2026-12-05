@@ -33,6 +33,7 @@ function OrderForm() {
   const [selectedDistrictId, setSelectedDistrictId] = useState<number | null>(
     null,
   );
+  const [locErr, setLocErr] = useState(false);
   const [copied, setCopied] = useState(false);
   const [orderIdCopied, setOrderIdCopied] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -327,6 +328,14 @@ function OrderForm() {
       setError("পরিমাণ কমপক্ষে ১ হতে হবে");
       return;
     }
+    if (!form.district || !form.upazila) {
+      setError("");
+      setLocErr(true);
+      document
+        .getElementById("loc-box")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     if (
       !form.name.trim() ||
       !form.phone.trim() ||
@@ -601,21 +610,15 @@ function OrderForm() {
             />
           </div>
         </div>
-        <div>
-          <label className="block text-xs font-medium text-gray-700 mb-1">
-            ঠিকানা *
-          </label>
-          <textarea
-            name="address"
-            value={form.address}
-            onChange={handleChange}
-            placeholder="বাড়ি নং, রাস্তা, এলাকা"
-            rows={2}
-            required
-            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-green-500"
-          />
-        </div>
-        <div className="grid grid-cols-2 gap-2">
+        <p className="text-[11px] text-gray-500">প্রথমে জেলা ও উপজেলা বেছে নিন, তারপর ঠিকানা লিখুন</p>
+        <div
+          id="loc-box"
+          className={`grid grid-cols-2 gap-2 scroll-mt-24 ${
+            locErr && !(form.district && form.upazila)
+              ? "rounded-lg ring-2 ring-red-400 p-1"
+              : ""
+          }`}
+        >
           <div>
             <label className="block text-xs font-medium text-gray-700 mb-1">
               জেলা *
@@ -646,6 +649,25 @@ function OrderForm() {
               onSelect={(u) => setForm((prev) => ({ ...prev, upazila: u }))}
             />
           </div>
+        </div>
+        {locErr && !(form.district && form.upazila) && (
+          <p className="text-xs text-red-600 font-medium">
+            {!form.district ? "জেলা নির্বাচন করুন" : "উপজেলা/এরিয়া নির্বাচন করুন"}
+          </p>
+        )}
+        <div>
+          <label className="block text-xs font-medium text-gray-700 mb-1">
+            ঠিকানা *
+          </label>
+          <textarea
+            name="address"
+            value={form.address}
+            onChange={handleChange}
+            placeholder="বাড়ি নং, রাস্তা, এলাকা"
+            rows={2}
+            required
+            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-green-500"
+          />
         </div>
 
         {/* ✅ Payment Method Selection */}

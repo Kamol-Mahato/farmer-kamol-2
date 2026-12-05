@@ -149,7 +149,7 @@ export function CategoryBanner({
   if (images.length === 0 && !text) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-xl h-28 md:h-56 mb-3 bg-gradient-to-r from-green-700 to-green-500">
+    <div className="relative overflow-hidden rounded-xl h-40 md:h-72 mb-3 bg-gradient-to-r from-green-700 to-green-500">
       {images.map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img

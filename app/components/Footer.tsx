@@ -46,7 +46,7 @@ const dict = {
     ],
     location: `${siteConfig.address.locality}, ${siteConfig.address.region}`,
     businessContact: "ব্যবসায়িক যোগাযোগ",
-    copyright: `© ২০২৬ ${siteConfig.brand.name}. সর্বস্বত্ব সংরক্ষিত।`,
+    copyright: `© {year} ${siteConfig.brand.name}. সর্বস্বত্ব সংরক্ষিত।`,
     privacyPolicy: "গোপনীয়তা নীতি",
     terms: "শর্তাবলী",
     tradeLicense: "ট্রেড লাইসেন্স খসড়া ",
@@ -98,7 +98,7 @@ const dict = {
     ],
     location: `${siteConfig.address.localityEn}, ${siteConfig.address.regionEn}`,
     businessContact: "Business Inquiries",
-    copyright: `© 2026 ${siteConfig.brand.name}. All rights reserved.`,
+    copyright: `© {year} ${siteConfig.brand.name}. All rights reserved.`,
     privacyPolicy: "Privacy Policy",
     terms: "Terms & Conditions",
     tradeLicense: "Trade License",
@@ -234,6 +234,16 @@ export default function Footer() {
   const pathname = usePathname();
   const locale = getLocaleFromPath(pathname);
   const t = dict[locale];
+  const startYear = 2026;
+  const nowYear = Math.max(new Date().getFullYear(), startYear);
+  const fmtYear = (n: number) =>
+    locale === "en"
+      ? String(n)
+      : String(n).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+  const yearText =
+    nowYear > startYear
+      ? `${fmtYear(startYear)}–${fmtYear(nowYear)}`
+      : fmtYear(startYear);
   const href = (path: string) => localizeHref(path, locale);
 
   // ===== ট্রেড লাইসেন্স খসড়া  ছবি =====
@@ -441,7 +451,7 @@ export default function Footer() {
           <div className="lg:col-span-3 grid grid-cols-3 gap-2 sm:gap-4 items-start">
             {/* পণ্য বিভাগ */}
             <div>
-              <h3 className="font-bold mb-2 text-xs text-green-900 whitespace-nowrap">
+              <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
                 {t.productsHeading}
               </h3>
               <div className="flex flex-col gap-1 text-xs text-black">
@@ -458,7 +468,7 @@ export default function Footer() {
 
               {/* কৃষিতে বিনিয়োগ — ডেস্কটপে পণ্য বিভাগের নিচে */}
               <div className="hidden lg:block mt-4">
-                <h3 className="font-bold mb-2 text-xs text-green-900 whitespace-nowrap">
+                <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
                   {t.investHeading}
                 </h3>
                 <div className="flex flex-col gap-1 text-xs text-black">
@@ -477,7 +487,7 @@ export default function Footer() {
 
             {/* কাস্টমার সেবা */}
             <div>
-              <h3 className="font-bold mb-2 text-xs text-green-900 whitespace-nowrap">
+              <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
                 {t.serviceHeading}
               </h3>
               <div className="flex flex-col gap-1 text-xs text-black">
@@ -515,7 +525,7 @@ export default function Footer() {
 
               {/* বিনিয়োগ সম্পর্কে — শুধু ডেস্কটপে, কাস্টমার সেবার নিচে */}
               <div className="hidden lg:block mt-4">
-                <h3 className="font-bold mb-2 text-xs text-green-900 whitespace-nowrap">
+                <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
                   {t.investInfoHeading}
                 </h3>
                 <div className="flex flex-col gap-1 text-xs text-black">
@@ -534,7 +544,7 @@ export default function Footer() {
 
             {/* পেমেন্ট মেথড */}
             <div>
-              <h3 className="font-bold mb-2 text-xs text-green-900 whitespace-nowrap">
+              <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
                 {t.paymentHeading}
               </h3>
               <div className="flex flex-col gap-1.5">
@@ -572,7 +582,7 @@ export default function Footer() {
           {/* ========================================== */}
           <div className="mt-5 pt-4 border-t border-green-100 flex gap-8 lg:block lg:mt-0 lg:pt-0 lg:border-t-0 lg:col-span-1">
             <div>
-              <h3 className="font-bold mb-2 text-xs text-green-900 whitespace-nowrap">
+              <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
                 {t.farmHeading}
               </h3>
               <div className="flex flex-col gap-1.5 text-xs text-black">
@@ -617,7 +627,7 @@ export default function Footer() {
 
             {/* কৃষিতে বিনিয়োগ — মোবাইলে আমাদের খামারের ডানে */}
             <div className="lg:hidden">
-              <h3 className="font-bold mb-2 text-xs text-green-900 whitespace-nowrap">
+              <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
                 {t.investHeading}
               </h3>
               <div className="flex flex-col gap-1.5 text-xs text-black">
@@ -638,34 +648,36 @@ export default function Footer() {
 
       {/* কপিরাইট বার */}
       <div className="bg-green-800 text-white border-t border-green-700 py-3 mt-2">
-        <div className="max-w-7xl mx-auto px-4 sm:pr-24 flex flex-col sm:flex-row justify-between items-center text-[11px] text-green-200 gap-2">
-          <p>{t.copyright}</p>
-          <div className="footer-bottom-links flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <div className="max-w-7xl mx-auto px-4 sm:pr-24 flex flex-col sm:flex-row justify-between items-center text-[11px] text-green-200 gap-3 sm:gap-2">
+          <p className="order-2 sm:order-1" suppressHydrationWarning>
+            {t.copyright.replace("{year}", yearText)}
+          </p>
+          <div className="footer-bottom-links order-1 sm:order-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-8 sm:mr-10">
             <Link
               href={href("/privacy-policy")}
-              className="relative hover:text-yellow-400 transition before:absolute before:-inset-y-2 before:-inset-x-1 before:content-['']"
+              className="inline-block px-1 py-1.5 hover:text-yellow-400 transition"
             >
               {t.privacyPolicy}
             </Link>
             <Link
               href={href("/terms")}
-              className="relative hover:text-yellow-400 transition before:absolute before:-inset-y-2 before:-inset-x-1 before:content-['']"
+              className="inline-block px-1 py-1.5 hover:text-yellow-400 transition"
             >
               {t.terms}
             </Link>
             <Link
               href={href("/return-policy")}
-              className="relative hover:text-yellow-400 transition before:absolute before:-inset-y-2 before:-inset-x-1 before:content-['']"
+              className="inline-block px-1 py-1.5 hover:text-yellow-400 transition"
             >
               {t.returnPolicy}
             </Link>
-            <span className="text-green-300">
+            <span className="w-full text-center text-green-300 sm:w-auto">
             Developed by{" "}
               <Link
                 href={href("/development")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative font-semibold text-yellow-300 hover:text-yellow-200 transition before:absolute before:-inset-y-2 before:-inset-x-1 before:content-['']"
+                className="inline-block px-1 py-1.5 font-semibold text-yellow-300 hover:text-yellow-200 transition"
               >
                 Kamol Kumar Mahato
               </Link>
