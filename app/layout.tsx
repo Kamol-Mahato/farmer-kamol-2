@@ -6,9 +6,8 @@ import RootOrgSchema from "./components/RootOrgSchema";
 import EnterKeyNav from "./components/EnterKeyNav";
 import TopLoadingBar from "./components/TopLoadingBar";
 import "./globals.css";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { siteConfig } from "@/lib/siteConfig";
-import ClarityScript from "./components/ClarityScript";
+import DeferredAnalytics from "./components/DeferredAnalytics";
 
 const hindSiliguri = Hind_Siliguri({
   weight: ["500", "600", "700"],
@@ -77,11 +76,8 @@ export default function RootLayout({
         </Suspense>
         <EnterKeyNav />
         <ConditionalLayout>{children}</ConditionalLayout>
-        {/* GA — lazyOnload দিয়ে প্রথম লোডে ব্লক করবে না */}
-        <GoogleAnalytics gaId="G-8ZRHT134HL" />
-
-        {/* Microsoft Clarity (admin/agent বাদ) */}
-        <ClarityScript />
+        {/* GA + Clarity: প্রথম স্ক্রল/টাচ/ক্লিকের পর (বা ১০ সেকেন্ড পরে) লোড হয় */}
+        <DeferredAnalytics gaId="G-8ZRHT134HL" />
       </body>
     </html>
   );
