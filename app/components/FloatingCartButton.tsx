@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ShoppingCart, X } from "lucide-react";
+import { ShoppingBag, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getLocaleFromPath, localizeHref } from "@/lib/i18n";
@@ -16,6 +16,7 @@ export default function FloatingCartButton() {
   const rafId = useRef<number | null>(null);
   const reshowTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [cartCount, setCartCount] = useState(0);
+  const [cartTotal, setCartTotal] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const [dismissed, setDismissed] = useState(false);
   // ✅ dismiss করার সময় localStorage-এ timestamp সেভ করা
@@ -61,7 +62,14 @@ export default function FloatingCartButton() {
           (sum: number, item: any) => sum + (item.quantity || 1),
           0,
         );
+        // 💰 মোট টাকা = দাম × পরিমাণের যোগফল
+        const amount = items.reduce(
+          (sum: number, item: any) =>
+            sum + (Number(item.price) || 0) * (item.quantity || 1),
+          0,
+        );
         setCartCount(total);
+        setCartTotal(amount);
         // ✅ item add হলে সাথে সাথেই ফিরে আসবে, dismiss-timer বাতিল
         if (total > 0) {
           setDismissed(false);
@@ -72,9 +80,11 @@ export default function FloatingCartButton() {
         }
       } else {
         setCartCount(0);
+        setCartTotal(0);
       }
     } catch {
       setCartCount(0);
+      setCartTotal(0);
     }
   };
   useEffect(() => {
@@ -119,28 +129,37 @@ export default function FloatingCartButton() {
   if (cartCount === 0 && dismissed) return null;
   if (cartCount === 0 && !isVisible) return null;
   return (
-    <div ref={wrapperRef} className="fixed right-3 sm:right-4 top-1/2 z-[60]">
+    <div ref={wrapperRef} className="fixed right-0 top-1/2 z-[60]">
       <div className="relative">
-        <Link
+      <Link
           href={localizeHref("/cart", locale)}
-          className={`bg-green-700 hover:bg-green-600 text-white w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-xl transition-opacity duration-[3000ms] ease-in-out ${
+          className={`block w-[66px] sm:w-[92px] overflow-hidden rounded-l-2xl border border-r-0 border-green-700 bg-white shadow-xl transition-opacity duration-[3000ms] ease-in-out ${
             cartCount === 0 && !isVisible ? "opacity-30" : "opacity-100"
           }`}
           aria-label={locale === "en" ? "Go to cart" : "কার্টে যান"}
         >
-          <ShoppingCart className="w-5 h-5 sm:w-7 sm:h-7" strokeWidth={2.2} />
-          {cartCount > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-0.5 rounded-full flex items-center justify-center border-2 border-white">
-              {cartCount > 99 ? "99+" : cartCount}
+          {/* উপরে সবুজ অংশ: ব্যাগ আইকন + আইটেম সংখ্যা */}
+          <div className="flex flex-col items-center gap-1 bg-green-700 pt-2 pb-1.5 text-white sm:pt-3 sm:pb-2.5 transition-colors hover:bg-green-600">
+            <ShoppingBag className="w-5 h-5 sm:w-7 sm:h-7" strokeWidth={2.2} />
+            <span className="text-[10px] sm:text-xs font-bold whitespace-nowrap">
+              {cartCount} {locale === "en" ? "Items" : "আইটেম"}
             </span>
-          )}
+          </div>
+          {/* নিচে সাদা অংশ: মোট টাকা */}
+          <div className="bg-white px-0.5 py-1 text-center text-[10px] sm:py-1.5 sm:text-sm font-extrabold text-green-700 whitespace-nowrap">
+            ৳
+            {cartTotal.toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}
+          </div>
         </Link>
         {cartCount === 0 && (
           <button
             type="button"
             onClick={handleClose}
             aria-label={locale === "en" ? "Close" : "বন্ধ করুন"}
-            className="absolute -top-2.5 -right-2.5 w-6 h-6 sm:w-7 sm:h-7 bg-gray-700 text-white rounded-full flex items-center justify-center shadow-md ring-2 ring-white active:scale-90 transition-transform z-10"
+            className="absolute -top-2.5 -left-2.5 w-6 h-6 sm:w-7 sm:h-7 bg-gray-700 text-white rounded-full flex items-center justify-center shadow-md ring-2 ring-white active:scale-90 transition-transform z-10"
           >
             <X className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" strokeWidth={3} />
           </button>

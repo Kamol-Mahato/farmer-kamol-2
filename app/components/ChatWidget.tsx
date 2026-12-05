@@ -501,73 +501,8 @@ export default function ChatWidget() {
 
   if (minimized === null) return null;
 
-  if (minimized) {
-    return (
-      <div className="fixed right-0 bottom-36 md:bottom-20 z-[60] flex items-center justify-end">
-        {/* 💬 মিনিমাইজ থাকলেও বাবল দেখাবে; চাপলে চ্যাট খুলে যাবে */}
-        <button
-          type="button"
-          onClick={() => {
-            restoreChat();
-            toggleChat();
-          }}
-          aria-hidden={!bubbleVisible}
-          tabIndex={bubbleVisible ? 0 : -1}
-          className={`absolute right-full mr-3 whitespace-nowrap bg-gray-900 text-white text-[11px] sm:text-xs py-2 px-3 rounded-2xl shadow-lg flex items-center gap-1.5 border border-gray-700 cursor-pointer transition-all duration-500 motion-reduce:transition-none ${
-            bubbleVisible
-              ? "opacity-100 translate-x-0"
-              : "opacity-0 translate-x-4 pointer-events-none"
-          }`}
-        >
-          {typing && unread === 0 ? (
-            <span className="flex items-center gap-1 px-1 py-0.5" aria-label="typing">
-              <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce motion-reduce:animate-none" />
-              <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce [animation-delay:150ms] motion-reduce:animate-none" />
-              <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce [animation-delay:300ms] motion-reduce:animate-none" />
-            </span>
-          ) : unread > 0 ? (
-            <span>
-              {isEn
-                ? `💬 New reply (${unread})`
-                : `💬 নতুন রিপ্লাই এসেছে (${unread})`}
-            </span>
-          ) : (
-            <>
-              <span className="hidden sm:inline">
-                {isEn ? "💬 Live Chat – Need any help?" : "💬 লাইভ চ্যাট – কিছু জানতে চান?"}
-              </span>
-              <span className="sm:hidden">
-                {isEn ? "Live Chat 💬" : "লাইভ চ্যাট 💬"}
-              </span>
-            </>
-          )}
-          <div className="absolute right-[-5px] top-1/2 -translate-y-1/2 w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[6px] border-l-gray-900" />
-        </button>
-
-        <button
-          type="button"
-          onClick={restoreChat}
-          aria-label={isEn ? "Show live chat" : "লাইভ চ্যাট দেখান"}
-          className="flex h-11 w-7 md:h-12 items-center justify-center rounded-l-full bg-[#055a36] text-white shadow-lg cursor-pointer transition-all duration-200 hover:w-9 motion-reduce:transition-none"
-        >
-          <svg
-            className="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <div className="fixed right-4 bottom-36 md:bottom-20 z-[60]">
+    <div className="fixed right-4 bottom-[9.5rem] md:bottom-24 z-[60]">
       {isOpen && (
         <div className="bg-white w-[calc(100vw-2rem)] max-w-[360px] h-[min(470px,72vh)] rounded-3xl shadow-2xl flex flex-col border border-gray-100 overflow-hidden mb-3 transition-all duration-300">
           <div className="relative overflow-hidden bg-gradient-to-br from-[#055a36] to-[#034026] text-white px-4 py-3.5 flex justify-between items-center shadow-md">
@@ -696,125 +631,191 @@ export default function ChatWidget() {
         </div>
       )}
 
-      <div className="relative flex items-center justify-end">
-        {/* ✨ ঘুরন্ত সোনালি রিং */}
-        {!isOpen && (
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -right-[3px] h-[50px] w-[50px] md:h-[54px] md:w-[54px] rounded-full bg-[conic-gradient(from_0deg,rgba(251,191,36,0.18)_0deg,#fbbf24_70deg,rgba(251,191,36,0.18)_130deg,rgba(251,191,36,0.18)_360deg)] animate-[spin_4s_linear_infinite] motion-reduce:animate-none"
-          />
-        )}
-
-        {/* 💬 স্পিচ বাবল */}
-        <button
-          type="button"
-          onClick={toggleChat}
-          aria-hidden={!bubbleVisible}
-          tabIndex={bubbleVisible ? 0 : -1}
-          className={`absolute right-full mr-3 whitespace-nowrap bg-gray-900 text-white text-[11px] sm:text-xs py-2 px-3 rounded-2xl shadow-lg flex items-center gap-1.5 border border-gray-700 cursor-pointer transition-all duration-500 motion-reduce:transition-none ${
-            bubbleVisible
-              ? "opacity-100 translate-x-0"
-              : "opacity-0 translate-x-4 pointer-events-none"
+<div className="relative flex items-center justify-end">
+        {/* 💬 স্পিচ বাবল (মিনিমাইজ হলে ট্যাবের পাশে সরে যায়) */}
+        <div
+          className={`absolute right-full mr-3 transition-transform duration-500 ease-in-out motion-reduce:transition-none ${
+            minimized ? "translate-x-[44px] md:translate-x-[164px]" : "translate-x-0"
           }`}
         >
-          {typing && unread === 0 ? (
-            <span className="flex items-center gap-1 px-1 py-0.5" aria-label="typing">
-              <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce motion-reduce:animate-none" />
-              <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce [animation-delay:150ms] motion-reduce:animate-none" />
-              <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce [animation-delay:300ms] motion-reduce:animate-none" />
-            </span>
-          ) : unread > 0 ? (
-            <span>
-              {isEn
-                ? `💬 New reply (${unread})`
-                : `💬 নতুন রিপ্লাই এসেছে (${unread})`}
-            </span>
-          ) : (
-            <>
-              <span className="hidden sm:inline">
-                {isEn ? "💬 Live Chat – Need any help?" : "💬 লাইভ চ্যাট – কিছু জানতে চান?"}
+          <button
+            type="button"
+            onClick={() => {
+              if (minimized) restoreChat();
+              toggleChat();
+            }}
+            aria-hidden={!bubbleVisible}
+            tabIndex={bubbleVisible ? 0 : -1}
+            className={`relative whitespace-nowrap bg-gray-900 text-white text-[11px] sm:text-xs py-2 px-3 rounded-2xl shadow-lg flex items-center gap-1.5 border border-gray-700 cursor-pointer transition-all duration-500 motion-reduce:transition-none ${
+              bubbleVisible
+                ? "opacity-100 translate-x-0"
+                : "opacity-0 translate-x-4 pointer-events-none"
+            }`}
+          >
+            {typing && unread === 0 ? (
+              <span className="flex items-center gap-1 px-1 py-0.5" aria-label="typing">
+                <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce motion-reduce:animate-none" />
+                <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce [animation-delay:150ms] motion-reduce:animate-none" />
+                <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce [animation-delay:300ms] motion-reduce:animate-none" />
               </span>
-              <span className="sm:hidden">
-                {isEn ? "Live Chat 💬" : "লাইভ চ্যাট 💬"}
+            ) : unread > 0 ? (
+              <span>
+                {isEn
+                  ? `💬 New reply (${unread})`
+                  : `💬 নতুন রিপ্লাই এসেছে (${unread})`}
               </span>
-            </>
-          )}
-          <div className="absolute right-[-5px] top-1/2 -translate-y-1/2 w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[6px] border-l-gray-900" />
+            ) : (
+              <>
+                <span className="hidden sm:inline">
+                  {isEn ? "💬 Live Chat – Need any help?" : "💬 লাইভ চ্যাট – কিছু জানতে চান?"}
+                </span>
+                <span className="sm:hidden">
+                  {isEn ? "Live Chat 💬" : "লাইভ চ্যাট 💬"}
+                </span>
+              </>
+            )}
+            <div className="absolute right-[-5px] top-1/2 -translate-y-1/2 w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[6px] border-l-gray-900" />
+          </button>
+        </div>
+
+        {/* ◀ মিনিমাইজ অবস্থায় ডান কিনারার ছোট ট্যাব (স্মুথ স্লাইড ইন) */}
+        <button
+          type="button"
+          onClick={restoreChat}
+          tabIndex={minimized ? 0 : -1}
+          aria-label={isEn ? "Show live chat" : "লাইভ চ্যাট দেখান"}
+          className={`absolute -right-4 top-1/2 -mt-6 flex h-12 w-7 items-center justify-center rounded-l-full bg-[#055a36] text-white shadow-lg cursor-pointer transition-all duration-500 ease-in-out hover:w-9 motion-reduce:transition-none ${
+            minimized
+              ? "translate-x-0 opacity-100"
+              : "translate-x-full opacity-0 pointer-events-none"
+          }`}
+        >
+          <svg
+            className="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
         </button>
 
-        <button
-          onClick={toggleChat}
-          className="group relative bg-[#055a36] hover:bg-[#034026] text-white h-11 min-w-11 md:h-12 md:min-w-12 md:hover:px-4 rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer"
-          aria-label="Toggle Chat"
+        {/* মূল বাটন (মিনিমাইজ হলে ডানে স্লাইড করে বেরিয়ে যায়) */}
+        <div
+          aria-hidden={minimized}
+          className={`relative transition-all duration-500 ease-in-out motion-reduce:transition-none ${
+            minimized
+              ? "translate-x-[calc(100%+1rem)] opacity-0 pointer-events-none"
+              : "translate-x-0 opacity-100"
+          }`}
         >
-          {isOpen ? (
-            <svg
-              className="w-5 h-5 md:w-6 md:h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          ) : (
-            <svg
-              className="w-5 h-5 md:w-6 md:h-6"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path
-                fillRule="evenodd"
-                d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9a1 1 0 100-2 1 1 0 000 2zm3 0a1 1 0 100-2 1 1 0 000 2zm3 0a1 1 0 100-2 1 1 0 000 2z"
-                clipRule="evenodd"
-              />
-            </svg>
-          )}
-          {!isOpen && (
-            <span className="hidden md:block max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold opacity-0 transition-all duration-300 group-hover:max-w-[110px] group-hover:ml-2 group-hover:opacity-100">
-              {isEn ? "Live Chat" : "লাইভ চ্যাট"}
-            </span>
-          )}
+          {/* ✨ ঘুরন্ত সোনালি রিং — শুধু মোবাইলে */}
           {!isOpen && (
             <span
               aria-hidden
-              className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-green-400 border-2 border-white"
+              className="pointer-events-none absolute right-[-3px] top-1/2 -mt-[31px] h-[62px] w-[62px] rounded-full bg-[conic-gradient(from_0deg,rgba(251,191,36,0.18)_0deg,#fbbf24_70deg,rgba(251,191,36,0.18)_130deg,rgba(251,191,36,0.18)_360deg)] animate-[spin_4s_linear_infinite] motion-reduce:animate-none md:hidden"
             />
           )}
-          {!isOpen && unread > 0 && (
-            <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center border-2 border-white shadow">
-              {unread > 99 ? "99+" : unread}
-            </span>
-          )}
-        </button>
 
-{/* ✕ মিনিমাইজ বাটন (ছোট দেখায়, কিন্তু টাচ এরিয়া বড়) */}
-{!isOpen && (
-  <button
-    type="button"
-    onClick={minimizeChat}
-    aria-label={isEn ? "Minimize chat" : "চ্যাট ছোট করুন"}
-    className="absolute -top-2.5 right-6 md:right-7 z-10 flex h-7 w-7 items-center justify-center cursor-pointer"
-  >
-    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-gray-700/90 text-white shadow">
-      <svg
-        className="h-2.5 w-2.5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-      >
-        <path d="M6 6l12 12M18 6L6 18" />
-      </svg>
-    </span>
-  </button>
-)}
-</div>
-</div>
-);
+          <button
+            onClick={toggleChat}
+            tabIndex={minimized ? -1 : 0}
+            className={`group relative flex h-14 items-center rounded-full bg-[#055a36] hover:bg-[#034026] text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer ${
+              isOpen
+                ? "w-14 justify-center"
+                : "w-14 justify-center md:w-44 md:justify-start md:pl-1.5"
+            }`}
+            aria-label="Toggle Chat"
+          >
+            {isOpen ? (
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            ) : (
+              <>
+                {/* মোবাইল: শুধু আইকন */}
+                <svg
+                  className="w-6 h-6 md:hidden"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9a1 1 0 100-2 1 1 0 000 2zm3 0a1 1 0 100-2 1 1 0 000 2zm3 0a1 1 0 100-2 1 1 0 000 2z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                {/* পিসি: সোনালি গোল বাবল + লেখা */}
+                <span className="relative hidden md:flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-400 text-[#055a36] shadow">
+                  <svg
+                    className="w-6 h-6"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9a1 1 0 100-2 1 1 0 000 2zm3 0a1 1 0 100-2 1 1 0 000 2zm3 0a1 1 0 100-2 1 1 0 000 2z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span
+                    aria-hidden
+                    className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-green-400 border-2 border-white"
+                  />
+                </span>
+                <span className="hidden md:block ml-2.5 whitespace-nowrap text-base font-bold">
+                  {isEn ? "Live Chat" : "লাইভ চ্যাট"}
+                </span>
+                {/* অনলাইন ডট — মোবাইল */}
+                <span
+                  aria-hidden
+                  className="absolute bottom-0.5 right-0.5 h-3 w-3 rounded-full bg-green-400 border-2 border-white md:hidden"
+                />
+              </>
+            )}
+            {!isOpen && unread > 0 && (
+              <span className="absolute -top-1 -left-1 min-w-[20px] h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center border-2 border-white shadow">
+                {unread > 99 ? "99+" : unread}
+              </span>
+            )}
+          </button>
+
+          {/* ➖ মিনিমাইজ বাটন (কার্টের ক্রস বাটনের মতো, ডান কোণায়) */}
+          {!isOpen && (
+            <button
+              type="button"
+              onClick={minimizeChat}
+              tabIndex={minimized ? -1 : 0}
+              aria-label={isEn ? "Minimize chat" : "চ্যাট ছোট করুন"}
+              className="absolute -top-1.5 -right-1.5 md:-top-2 md:right-3 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-gray-700 text-white shadow-md ring-2 ring-white active:scale-90 transition-transform cursor-pointer"
+            >
+              <svg
+                className="h-3 w-3"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              >
+                <path d="M6 12h12" />
+              </svg>
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Package, ChevronRight } from "lucide-react";
 
 const STATUS_EN: Record<string, string> = {
   PENDING: "Pending",
@@ -82,19 +83,33 @@ export default function TrackPageEn() {
       </p>
 
       <div className="grid grid-cols-1 gap-4 mb-8">
-        <Link
+      <Link
           href="/en/customer/dashboard"
-          className="bg-green-700 text-white rounded-2xl p-5 text-center font-bold hover:bg-green-600 transition shadow-sm"
+          className="group relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-green-700 to-green-800 p-4 text-left text-white shadow-lg shadow-green-900/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98]"
         >
-          🔐 Login to View My Orders
-          <p className="text-green-100 text-xs font-normal mt-1">
-            Full history & details
-          </p>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/10"
+          />
+          <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+            <Package className="h-7 w-7" strokeWidth={2} />
+          </span>
+          <span className="relative min-w-0 flex-1">
+            <span className="block text-base font-bold leading-tight sm:text-lg">
+              Login to View Orders
+            </span>
+            <span className="mt-0.5 block text-xs font-normal text-green-100">
+              Full history &amp; details
+            </span>
+          </span>
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-green-700 transition-transform duration-300 group-hover:translate-x-1">
+            <ChevronRight className="h-5 w-5" strokeWidth={2.5} />
+          </span>
         </Link>
 
         <div className="bg-white border border-green-200 rounded-2xl p-5 shadow-sm">
           <p className="font-bold text-green-800 text-center mb-1">
-            📦 Search by Order ID
+            Search by Order ID
           </p>
           <p className="text-xs text-gray-500 text-center mb-4">
             No login needed — status only
