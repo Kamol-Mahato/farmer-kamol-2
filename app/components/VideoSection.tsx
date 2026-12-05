@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 interface Video {
   id: number;
@@ -49,16 +50,20 @@ export default function VideoSection({
                     className="absolute inset-0 z-0 block"
                   >
                     {video.thumbnailUrl ? (
-                      <img
+                      <Image
                         src={video.thumbnailUrl}
                         alt={video.title}
-                        className="w-full h-full object-cover"
+                        fill
+                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        className="object-cover"
                       />
                     ) : video.platform === "YOUTUBE" && ytId ? (
-                      <img
+                      <Image
                         src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`}
                         alt={video.title}
-                        className="w-full h-full object-cover"
+                        fill
+                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        className="object-cover"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-blue-400 text-sm font-bold bg-blue-50">
