@@ -97,7 +97,6 @@ export default async function HomePageEn() {
         category: true,
       },
       orderBy: { createdAt: "desc" },
-      take: 2,
     }),
     prisma.blogCategory.findMany({ orderBy: { name: "asc" } }),
     getHomeBlogs("en"),

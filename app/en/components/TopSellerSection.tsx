@@ -156,7 +156,7 @@ function TopSellerCard({
             </span>
           )}
           <Link href={`/en/shop/${product.slug}`}>
-            <h3 className="text-xs md:text-lg font-bold text-gray-800 mt-1 mb-1 line-clamp-2 hover:text-green-700 transition">
+            <h3 className="text-[13px] md:text-lg font-bold text-black mt-1 mb-1 line-clamp-2 hover:text-green-700 transition">
               {displayName}
             </h3>
           </Link>
@@ -169,11 +169,11 @@ function TopSellerCard({
                 : product.pricePerUnit}
             </span>
             {savePercent !== null && (
-              <span className="text-[9px] md:text-xs text-gray-500 line-through">
+              <span className="text-[10px] md:text-sm text-gray-700 line-through">
                 ৳ {product.pricePerUnit}
               </span>
             )}
-            <span className="text-[9px] md:text-xs text-gray-500">
+            <span className="text-[11px] md:text-sm text-black font-bold">
               / {translateUnit(product.unit)}
             </span>
           </div>
@@ -230,6 +230,7 @@ export default function TopSellerSection({
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [mobileIndex, setMobileIndex] = useState(0);
+  const [instant, setInstant] = useState(false);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -249,14 +250,31 @@ export default function TopSellerSection({
     return () => observer.disconnect();
   }, []);
 
-  // ✅ মোবাইলে Hero Slider-এর মতো অটো-স্লাইড, প্রতি ৪ সেকেন্ডে
+  // ✅ মোবাইল: ডান থেকে বামে অন্তহীন লুপ — শেষ কার্ডের পর আবার প্রথমটা ডান দিক থেকেই আসে
+  const total = products?.length ?? 0;
   useEffect(() => {
-    if (!products || products.length <= 1) return;
+    if (total <= 1) return;
     const timer = setInterval(() => {
-      setMobileIndex((i) => (i === products.length - 1 ? 0 : i + 1));
-    }, 4000);
+      setMobileIndex((i) => (i >= total ? i : i + 1));
+    }, 4000); // ⏱ প্রতিটা কার্ড কতক্ষণ থাকবে (৪০০০ = ৪ সেকেন্ড)
     return () => clearInterval(timer);
-  }, [products]);
+  }, [total]);
+
+  // শেষে ক্লোন কার্ডে পৌঁছালে অ্যানিমেশন ছাড়াই ০-তে ফিরে যায় (চোখে ধরা পড়ে না)
+  const handleSlideEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
+    if (total > 1 && mobileIndex >= total) {
+      setInstant(true);
+      setMobileIndex(0);
+    }
+  };
+  useEffect(() => {
+    if (!instant) return;
+    const id = requestAnimationFrame(() =>
+      requestAnimationFrame(() => setInstant(false)),
+    );
+    return () => cancelAnimationFrame(id);
+  }, [instant]);
 
   if (!products || products.length === 0) return null;
 
@@ -285,17 +303,27 @@ export default function TopSellerSection({
           ))}
         </div>
 
-        {/* ✅ Mobile — Hero Slider-এর মতো অটো-স্লাইড, একটার পর একটা */}
+        {/* ✅ Mobile — ডান থেকে বামে অন্তহীন স্লাইড, একটার পর একটা */}
         <div className="md:hidden relative overflow-hidden">
           <div
-            className="flex transition-transform duration-500 ease-out"
+            className={`flex ${instant ? "" : "transition-transform duration-700 ease-in-out"}`}
             style={{ transform: `translateX(-${mobileIndex * 100}%)` }}
+            onTransitionEnd={handleSlideEnd}
           >
             {products.map((product, i) => (
               <div key={product.id} className="w-full shrink-0">
                 <TopSellerCard product={product} priority={i === 0} />
               </div>
             ))}
+            {products.length > 1 && (
+              <div
+                key={`${products[0].id}-clone`}
+                aria-hidden
+                className="w-full shrink-0"
+              >
+                <TopSellerCard product={products[0]} priority={false} />
+              </div>
+            )}
           </div>
           {products.length > 1 && (
             <div className="flex justify-center gap-1.5 mt-3">
@@ -303,7 +331,7 @@ export default function TopSellerSection({
                 <span
                   key={i}
                   className={`h-1.5 rounded-full transition-all ${
-                    i === mobileIndex
+                    i === mobileIndex % products.length
                       ? "w-5 bg-green-700"
                       : "w-1.5 bg-green-300"
                   }`}

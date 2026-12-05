@@ -61,11 +61,11 @@ function startListening(iframe: HTMLIFrameElement | null) {
 type MobileQueueItem =
   { kind: "video"; videoIdx: number } | { kind: "product"; productIdx: number };
 
-  const THUMBNAIL_ADVANCE_MS = 3500;
+  const THUMBNAIL_ADVANCE_MS = 10000;
 
   // ⏱ সময় বদলাতে চাইলে শুধু নিচের ৩টা সংখ্যা বদলান (১০০০ = ১ সেকেন্ড)
-  const PC_PRODUCT_MS = 5000; // PC: প্রতিটা প্রোডাক্ট কতক্ষণ থাকবে
-  const MOBILE_PRODUCT_MS = 4500; // মোবাইল: প্রতিটা প্রোডাক্ট কতক্ষণ থাকবে
+  const PC_PRODUCT_MS = 10000; // PC: প্রতিটা প্রোডাক্ট কতক্ষণ থাকবে
+  const MOBILE_PRODUCT_MS = 10000; // মোবাইল: প্রতিটা প্রোডাক্ট কতক্ষণ থাকবে
   const FADE_MS = 1300; // এক ছবি থেকে আরেক ছবিতে মিশে যাওয়ার সময়
 
 export default function HeroSlider({
@@ -246,26 +246,26 @@ export default function HeroSlider({
             {savePercent}% Save
           </span>
         )}
-        <div className="hero-panel absolute bottom-0 right-0 bg-white/60 backdrop-blur-sm px-1.5 py-0.5 md:px-2 md:py-1 rounded-tl-2xl flex flex-col items-end gap-0.5 md:gap-1 text-right">
-          <p className="text-xs md:text-base font-bold text-green-900">
+        <div className="hero-panel absolute bottom-0 right-0 bg-white/90 backdrop-blur-sm px-2 py-1 md:px-3 md:py-1.5 rounded-tl-2xl flex flex-col items-end gap-0.5 md:gap-1 text-right">
+          <p className="text-sm md:text-lg font-extrabold text-black">
             {displayName}
           </p>
-          <p className="text-black text-[10px] md:text-xs font-semibold">
+          <p className="text-black text-xs md:text-sm font-bold">
             {translateUnit(p.unit)}
           </p>
           <div className="flex items-baseline gap-1">
             {savePercent !== null && (
-              <span className="text-[10px] md:text-xs text-gray-500 line-through">
+              <span className="text-xs md:text-sm text-gray-700 line-through">
                 ৳ {p.pricePerUnit}
               </span>
             )}
-            <p className="text-black text-sm md:text-lg font-extrabold">
+            <p className="text-black text-base md:text-xl font-extrabold">
               ৳ {savePercent !== null ? p.discountPrice : p.pricePerUnit}
             </p>
           </div>
           <Link
             href={`/en/order?productId=${p.id}`}
-            className="bg-yellow-400 hover:bg-yellow-300 text-green-900 px-3 py-1 md:px-6 md:py-2 rounded-xl font-bold text-[10px] md:text-xs transition text-center mt-1"
+            className="bg-yellow-400 hover:bg-yellow-300 text-green-900 px-3 py-1.5 md:px-6 md:py-2 rounded-xl font-bold text-xs md:text-sm transition text-center mt-1"
           >
             🛒 Order Now
           </Link>

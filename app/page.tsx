@@ -70,7 +70,6 @@ export default async function HomePage() {
         category: true,
       },
       orderBy: { createdAt: "desc" },
-      take: 2,
     }),
     getHomeBlogs("bn"),
     prisma.youtubeVideo.findMany({
