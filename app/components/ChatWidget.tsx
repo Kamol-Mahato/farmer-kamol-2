@@ -746,8 +746,8 @@ export default function ChatWidget() {
             tabIndex={minimized ? -1 : 0}
             className={`group relative flex h-[60px] md:h-14 items-center rounded-full bg-[#055a36] hover:bg-[#034026] text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer ${
               isOpen
-                ? "w-[60px] md:w-14 justify-center"
-                : "w-[60px] justify-center md:w-44 md:justify-start md:pl-1.5"
+                ? "w-[60px] md:w-8 justify-center"
+                : "w-[60px] justify-center md:w-34 md:justify-start md:pl-1.5"
             }`}
             aria-label="Toggle Chat"
           >

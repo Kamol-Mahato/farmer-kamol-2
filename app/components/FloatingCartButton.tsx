@@ -120,10 +120,14 @@ export default function FloatingCartButton() {
   if (cartCount === 0 && dismissed) return null;
   return (
     <div ref={wrapperRef} className="fixed right-0 top-1/2 z-[60]">
-      <div className="relative">
+      <div
+        className={`relative transition-transform duration-500 ease-in-out ${
+          cartCount === 0 ? "translate-x-[60%] md:translate-x-0" : "translate-x-0"
+        }`}
+      >
       <Link
           href={localizeHref("/cart", locale)}
-          className="block w-[66px] md:w-[76px] overflow-hidden rounded-l-2xl border border-r-0 border-green-700 bg-white shadow-xl"
+          className="block w-[66px] md:w-[60px] overflow-hidden rounded-l-2xl border border-r-0 border-green-700 bg-white shadow-xl"
           aria-label={locale === "en" ? "Go to cart" : "কার্টে যান"}
         >
           {/* উপরে সবুজ অংশ: ব্যাগ আইকন + আইটেম সংখ্যা */}

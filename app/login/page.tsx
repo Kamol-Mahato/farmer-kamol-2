@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { normalizePhone, isValidBDPhone } from "@/lib/phone";
@@ -159,6 +159,40 @@ export default function LoginPage() {
       setForgotLoading(false);
     }
   }
+  // 🖥️ পিসি: ব্রাউজারের সেভ করা পাসওয়ার্ডের সাজেশনে ক্লিক করলে নিজে লগইন হবে
+  // (মোবাইলে নয় — সেখানে লগইন বাটনে ট্যাপই নিয়ম)
+  const autofillRef = useRef(false);
+  const interactedRef = useRef(false);
+  useEffect(() => {
+    // ইউজার পেজে কিছু একটা করার আগে (পেজ লোডেই অটোফিল হলে) অটো-লগইন হবে না
+    const mark = () => {
+      interactedRef.current = true;
+    };
+    window.addEventListener("pointerdown", mark, { once: true });
+    window.addEventListener("keydown", mark, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", mark);
+      window.removeEventListener("keydown", mark);
+    };
+  }, []);
+  useEffect(() => {
+    if (!autofillRef.current) return;
+    const isDesktop = window.matchMedia(
+      "(min-width: 768px) and (hover: hover) and (pointer: fine)",
+    ).matches;
+    if (
+      !isDesktop ||
+      !interactedRef.current ||
+      loading ||
+      !isValidBDPhone(phone) ||
+      !password
+    )
+      return;
+    autofillRef.current = false; // একবারই চেষ্টা, ভুল হলে লুপ হবে না
+    handleLogin();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phone, password]);
+
   async function handleLogin() {
     setLoading(true);
     setError("");
@@ -198,7 +232,8 @@ export default function LoginPage() {
     <div className="min-h-screen bg-gray-50 flex flex-col items-center pt-12 pb-16 px-1">
       <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
         {/* 🔍 অর্ডার ID দিয়ে সার্চ */}
-        <div className="mb-6 pb-6 border-b border-gray-100">
+        {/* ⛔ অর্ডার সার্চ এখন /track পেজে আছে, তাই এখানে লুকানো (ফেরাতে hidden-এর জায়গায় mb-6 pb-6 border-b border-gray-100 দিন) */}
+        <div className="hidden">
           <p className="font-bold text-green-800 text-center text-sm mb-3">
             {" "}
             অর্ডার ID দিয়ে সার্চ করুন
@@ -319,13 +354,29 @@ export default function LoginPage() {
             <h2 className="text-xl font-bold text-gray-800 mb-6">লগইন করুন</h2>
 
             {/* form এ onSubmit নেই */}
-            <form onSubmit={(e) => e.preventDefault()}>
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              onKeyDown={(e) => {
+                // ⌨️ Enter চাপলে লগইন (বাটন চালু থাকার একই শর্তে)
+                if (
+                  e.key === "Enter" &&
+                  !loading &&
+                  isValidBDPhone(phone) &&
+                  password
+                ) {
+                  e.preventDefault();
+                  handleLogin();
+                }
+              }}
+            >
               <div className="mb-4">
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   মোবাইল নম্বর
                 </label>
                 <input
                   type="tel"
+                  name="phone"
+                  autoComplete="username"
                   required
                   placeholder="01XXXXXXXXX"
                   value={phone}
@@ -353,8 +404,15 @@ export default function LoginPage() {
                   <input
                     type={showPassword ? "text" : "password"}
                     required
+                    name="password"
+                    autoComplete="current-password"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => {
+                      // টাইপ/পেস্টে inputType থাকে; ব্রাউজার অটোফিলে থাকে না (বা insertReplacementText)
+                      const t = (e.nativeEvent as InputEvent).inputType;
+                      autofillRef.current = !t || t === "insertReplacementText";
+                      setPassword(e.target.value);
+                    }}
                     className="w-full border border-gray-300 rounded-lg px-4 py-3 pr-12 text-gray-800 text-[16px] focus:outline-none focus:border-green-500 touch-manipulation"
                   />
                   <button

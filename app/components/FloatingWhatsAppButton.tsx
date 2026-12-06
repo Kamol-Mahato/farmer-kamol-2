@@ -104,7 +104,7 @@ export default function FloatingWhatsAppButton() {
                 ? "Contact us on WhatsApp"
                 : "WhatsApp-এ যোগাযোগ করুন"
             }
-            className="group relative flex h-[60px] w-[60px] md:h-14 md:w-44 items-center justify-center md:justify-start md:pl-1.5 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-white shadow-xl hover:scale-105 active:scale-95 transition-transform duration-200"
+            className="group relative flex h-[60px] w-[60px] md:h-14 md:w-34 items-center justify-center md:justify-start md:pl-1.5 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-white shadow-xl hover:scale-105 active:scale-95 transition-transform duration-200"
             onClick={() =>
               sendGAEvent({ event: "whatsapp_click", value: "floating_button" })
             }
@@ -115,7 +115,7 @@ export default function FloatingWhatsAppButton() {
             <span className="hidden md:flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#25D366] shadow">
               <WaIcon className="h-7 w-7" />
             </span>
-            <span className="hidden md:block ml-2.5 whitespace-nowrap text-base font-bold">
+            <span className="hidden md:block ml-2.5 whitespace-nowrap text-sm font-bold">
               WhatsApp
             </span>
           </a>
