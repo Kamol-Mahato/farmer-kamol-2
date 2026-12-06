@@ -1,6 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
+
 type GalleryImage = {
   id: number;
   imageUrl: string;
@@ -12,22 +14,61 @@ type GalleryItem = {
   description: string | null;
   images: GalleryImage[];
 };
+
 export default function GalleryCard({ item }: { item: GalleryItem }) {
   const [index, setIndex] = useState(0);
-  const [expanded, setExpanded] = useState(false);
-  function prev(e: React.MouseEvent) {
-    e.preventDefault();
-    e.stopPropagation();
-    setIndex((i) => (i === 0 ? item.images.length - 1 : i - 1));
+  const [open, setOpen] = useState(false);
+  const touchX = useRef<number | null>(null);
+  const total = item.images.length;
+
+  function prev(e?: React.SyntheticEvent) {
+    e?.preventDefault();
+    e?.stopPropagation();
+    setIndex((i) => (i === 0 ? total - 1 : i - 1));
   }
-  function next(e: React.MouseEvent) {
-    e.preventDefault();
-    e.stopPropagation();
-    setIndex((i) => (i === item.images.length - 1 ? 0 : i + 1));
+  function next(e?: React.SyntheticEvent) {
+    e?.preventDefault();
+    e?.stopPropagation();
+    setIndex((i) => (i === total - 1 ? 0 : i + 1));
   }
+
+  // পপআপ খোলা থাকলে: Esc দিয়ে বন্ধ, ← → দিয়ে ছবি বদল, পেছনের পেজ স্ক্রল বন্ধ
+  useEffect(() => {
+    if (!open) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+      if (total > 1 && e.key === "ArrowLeft") {
+        setIndex((i) => (i === 0 ? total - 1 : i - 1));
+      }
+      if (total > 1 && e.key === "ArrowRight") {
+        setIndex((i) => (i === total - 1 ? 0 : i + 1));
+      }
+    }
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = oldOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, total]);
+
   return (
-    <div className="bg-white rounded-xl shadow group overflow-hidden">
-      <div className="relative w-full aspect-[4/3] overflow-hidden max-h-60 md:max-h-60">
+    <div className="bg-white rounded-xl shadow group overflow-hidden flex flex-col">
+      {/* কার্ডের ছবি — ক্লিক করলে পপআপ */}
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label={`${item.title} — বড় করে দেখুন`}
+        onClick={() => setOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setOpen(true);
+          }
+        }}
+        className="relative w-full aspect-[4/3] overflow-hidden max-h-60 cursor-zoom-in"
+      >
         <Image
           src={item.images[index].imageUrl}
           alt={`${item.title} - ছবি ${index + 1}`}
@@ -35,9 +76,10 @@ export default function GalleryCard({ item }: { item: GalleryItem }) {
           className="object-cover transition-transform duration-300 group-hover:scale-110"
           sizes="(max-width: 600px) 50vw, 33vw"
         />
-        {item.images.length > 1 && (
+        {total > 1 && (
           <>
             <button
+              type="button"
               onClick={prev}
               className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white items-center justify-center opacity-0 group-hover:opacity-100 transition hidden md:flex"
               aria-label="আগের ছবি"
@@ -45,6 +87,7 @@ export default function GalleryCard({ item }: { item: GalleryItem }) {
               ‹
             </button>
             <button
+              type="button"
               onClick={next}
               className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white items-center justify-center opacity-0 group-hover:opacity-100 transition hidden md:flex"
               aria-label="পরের ছবি"
@@ -62,29 +105,118 @@ export default function GalleryCard({ item }: { item: GalleryItem }) {
           </>
         )}
       </div>
-      <div className="p-3">
+
+      {/* কার্ডের লেখা — সবসময় ২ লাইন, কার্ড লম্বা হবে না */}
+      <div className="p-3 flex-1">
         <p className="font-bold text-gray-800 text-sm md:text-base">
           {item.title}
         </p>
         {item.description && (
           <>
             <p
-              className={`text-gray-500 text-xs md:text-sm mt-1 whitespace-pre-line ${expanded ? "" : "line-clamp-2"}`}
+              className="text-gray-500 text-xs md:text-sm mt-1 whitespace-pre-line line-clamp-2"
               dangerouslySetInnerHTML={{ __html: item.description as string }}
             />
             <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setExpanded((v) => !v);
-              }}
+              type="button"
+              onClick={() => setOpen(true)}
               className="text-green-700 text-xs font-bold mt-1"
             >
-              {expanded ? "সংক্ষেপে দেখুন" : "See more"}
+              See more
             </button>
           </>
         )}
       </div>
+
+      {/* পপআপ */}
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[1000] bg-black/75 flex items-center justify-center p-3"
+            onClick={() => setOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={item.title}
+          >
+            <div
+              className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="বন্ধ করুন"
+                className="absolute top-2 right-2 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white text-2xl leading-none flex items-center justify-center shadow-lg"
+              >
+                ×
+              </button>
+
+              <div
+                className="relative w-full h-[42vh] md:h-[55vh] bg-black shrink-0"
+                onTouchStart={(e) => {
+                  touchX.current = e.touches[0].clientX;
+                }}
+                onTouchEnd={(e) => {
+                  if (touchX.current === null || total < 2) return;
+                  const dx = e.changedTouches[0].clientX - touchX.current;
+                  touchX.current = null;
+                  if (dx > 50) prev();
+                  else if (dx < -50) next();
+                }}
+              >
+                <Image
+                  src={item.images[index].imageUrl}
+                  alt={`${item.title} - ছবি ${index + 1}`}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 100vw, 768px"
+                />
+                {total > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={prev}
+                      aria-label="আগের ছবি"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white text-2xl flex items-center justify-center"
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      onClick={next}
+                      aria-label="পরের ছবি"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white text-2xl flex items-center justify-center"
+                    >
+                      ›
+                    </button>
+                    <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
+                      {item.images.map((_, i) => (
+                        <span
+                          key={i}
+                          className={`w-2 h-2 rounded-full ${i === index ? "bg-white" : "bg-white/50"}`}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <div className="p-4 overflow-y-auto">
+                <h2 className="font-bold text-green-800 text-lg">{item.title}</h2>
+                {item.description && (
+                  <p
+                    className="text-gray-700 text-sm md:text-base mt-2 whitespace-pre-line"
+                    dangerouslySetInnerHTML={{
+                      __html: item.description as string,
+                    }}
+                  />
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

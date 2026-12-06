@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   description: `${siteConfig.brand.name}-এর খামার, পণ্য ও কার্যক্রমের ছবি গ্যালারি দেখুন।`,
   alternates: {
     canonical: "/media/image",
+    languages: {
+      bn: "/media/image",
+      en: "/en/media/image",
+    },
   },
 };
 export default async function GalleryPage() {
