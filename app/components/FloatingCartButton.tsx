@@ -17,7 +17,6 @@ export default function FloatingCartButton() {
   const reshowTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [cartCount, setCartCount] = useState(0);
   const [cartTotal, setCartTotal] = useState(0);
-  const [isVisible, setIsVisible] = useState(true);
   const [dismissed, setDismissed] = useState(false);
   // ✅ dismiss করার সময় localStorage-এ timestamp সেভ করা
   const handleClose = (e: React.MouseEvent) => {
@@ -92,13 +91,6 @@ export default function FloatingCartButton() {
     checkCart();
     window.addEventListener("cartUpdated", checkCart);
     window.addEventListener("storage", checkCart);
-    const pulseInterval = setInterval(() => {
-      setIsVisible((prev) => !prev);
-    }, 4000);
-    if (cartCount > 0) {
-      setIsVisible(true);
-      clearInterval(pulseInterval);
-    }
     lastScrollY.current = window.scrollY;
     function handleScroll() {
       const scrollY = window.scrollY;
@@ -120,33 +112,29 @@ export default function FloatingCartButton() {
       window.removeEventListener("cartUpdated", checkCart);
       window.removeEventListener("storage", checkCart);
       window.removeEventListener("scroll", handleScroll);
-      clearInterval(pulseInterval);
       if (rafId.current) cancelAnimationFrame(rafId.current);
       if (reshowTimer.current) clearTimeout(reshowTimer.current);
     };
   }, []);
   // ✅ এখন সব পাবলিক পেজে দেখাবে (home-only restriction তোলা হয়েছে)
   if (cartCount === 0 && dismissed) return null;
-  if (cartCount === 0 && !isVisible) return null;
   return (
     <div ref={wrapperRef} className="fixed right-0 top-1/2 z-[60]">
       <div className="relative">
       <Link
           href={localizeHref("/cart", locale)}
-          className={`block w-[66px] sm:w-[92px] overflow-hidden rounded-l-2xl border border-r-0 border-green-700 bg-white shadow-xl transition-opacity duration-[3000ms] ease-in-out ${
-            cartCount === 0 && !isVisible ? "opacity-30" : "opacity-100"
-          }`}
+          className="block w-[66px] md:w-[76px] overflow-hidden rounded-l-2xl border border-r-0 border-green-700 bg-white shadow-xl"
           aria-label={locale === "en" ? "Go to cart" : "কার্টে যান"}
         >
           {/* উপরে সবুজ অংশ: ব্যাগ আইকন + আইটেম সংখ্যা */}
-          <div className="flex flex-col items-center gap-1 bg-green-700 pt-2 pb-1.5 text-white sm:pt-3 sm:pb-2.5 transition-colors hover:bg-green-600">
-            <ShoppingBag className="w-5 h-5 sm:w-7 sm:h-7" strokeWidth={2.2} />
-            <span className="text-[10px] sm:text-xs font-bold whitespace-nowrap">
+          <div className="flex flex-col items-center gap-1 bg-green-700 pt-2 pb-1.5 text-white transition-colors hover:bg-green-600">
+            <ShoppingBag className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2.2} />
+            <span className="text-[10px] md:text-[11px] font-bold whitespace-nowrap">
               {cartCount} {locale === "en" ? "Items" : "আইটেম"}
             </span>
           </div>
           {/* নিচে সাদা অংশ: মোট টাকা */}
-          <div className="bg-white px-0.5 py-1 text-center text-[10px] sm:py-1.5 sm:text-sm font-extrabold text-green-700 whitespace-nowrap">
+          <div className="bg-white px-0.5 py-1 text-center text-[10px] md:text-xs font-extrabold text-green-700 whitespace-nowrap">
             ৳
             {cartTotal.toLocaleString("en-US", {
               minimumFractionDigits: 2,
@@ -159,9 +147,9 @@ export default function FloatingCartButton() {
             type="button"
             onClick={handleClose}
             aria-label={locale === "en" ? "Close" : "বন্ধ করুন"}
-            className="absolute -top-2.5 -left-2.5 w-6 h-6 sm:w-7 sm:h-7 bg-gray-700 text-white rounded-full flex items-center justify-center shadow-md ring-2 ring-white active:scale-90 transition-transform z-10"
+            className="absolute -top-2.5 -left-2.5 w-6 h-6 bg-gray-700 text-white rounded-full flex items-center justify-center shadow-md ring-2 ring-white active:scale-90 transition-transform z-10"
           >
-            <X className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" strokeWidth={3} />
+            <X className="w-2.5 h-2.5" strokeWidth={3} />
           </button>
         )}
       </div>

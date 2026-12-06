@@ -113,6 +113,16 @@ export default function ChatWidget() {
   const minimizedRef = useRef(false);
   const [live, setLive] = useState(false);
   const [unread, setUnread] = useState(0);
+  const [preview, setPreview] = useState("");
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  // 💬 "লাইভ চ্যাট – কিছু জানতে চান?" বাবল মিনিমাইজ অবস্থাতেও আসবে; রিপ্লাই এলে মোবাইলে প্রিভিউ দেখাবে
   const bubbleVisible = (showTooltip || unread > 0) && !isOpen;
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -214,10 +224,12 @@ export default function ChatWidget() {
   }, [minimized]);
 
   useEffect(() => {
-    let initial = false; // ডিফল্ট: খোলা
+    // 📱 মোবাইলে শুরু থেকেই মিনিমাইজ, ইউজার খুললে খুলবে। পিসিতে আগের মতো ডিফল্ট খোলা
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    let initial = mobile;
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      const saved = localStorage.getItem(CHAT_MIN_KEY);
+      const saved = mobile ? null : localStorage.getItem(CHAT_MIN_KEY);
       if (saved) {
         const left = CHAT_MIN_MS - (Date.now() - parseInt(saved, 10));
         if (left > 0) {
@@ -261,6 +273,8 @@ export default function ChatWidget() {
   }, []);
 
   useEffect(() => {
+    // 📱 মোবাইলে অটো-লুকানো নেই (শুরু থেকেই মিনিমাইজ)
+    if (window.matchMedia("(max-width: 767px)").matches) return;
     if (userMinimized()) return; // ইউজার নিজে ✕ দিয়ে থাকলে ২৪ ঘণ্টার নিয়মই চলবে
     let first = true;
     try {
@@ -381,6 +395,7 @@ export default function ChatWidget() {
 
           if (isStaff && !isOpenRef.current) {
             setUnread((n) => n + 1);
+            setPreview(msg.text);
             playVisitorNotify();
             setShowTooltip(true);
             restoreChat();
@@ -502,7 +517,7 @@ export default function ChatWidget() {
   if (minimized === null) return null;
 
   return (
-    <div className="fixed right-4 bottom-[9.5rem] md:bottom-24 z-[60]">
+    <div className="fixed right-4 bottom-[9.75rem] md:bottom-24 z-[60]">
       {isOpen && (
         <div className="bg-white w-[calc(100vw-2rem)] max-w-[360px] h-[min(470px,72vh)] rounded-3xl shadow-2xl flex flex-col border border-gray-100 overflow-hidden mb-3 transition-all duration-300">
           <div className="relative overflow-hidden bg-gradient-to-br from-[#055a36] to-[#034026] text-white px-4 py-3.5 flex justify-between items-center shadow-md">
@@ -635,7 +650,7 @@ export default function ChatWidget() {
         {/* 💬 স্পিচ বাবল (মিনিমাইজ হলে ট্যাবের পাশে সরে যায়) */}
         <div
           className={`absolute right-full mr-3 transition-transform duration-500 ease-in-out motion-reduce:transition-none ${
-            minimized ? "translate-x-[44px] md:translate-x-[164px]" : "translate-x-0"
+            minimized ? "translate-x-[48px] md:translate-x-[164px]" : "translate-x-0"
           }`}
         >
           <button
@@ -659,11 +674,17 @@ export default function ChatWidget() {
                 <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce [animation-delay:300ms] motion-reduce:animate-none" />
               </span>
             ) : unread > 0 ? (
-              <span>
-                {isEn
-                  ? `💬 New reply (${unread})`
-                  : `💬 নতুন রিপ্লাই এসেছে (${unread})`}
-              </span>
+              isMobile && preview ? (
+                <span className="block max-w-[200px] whitespace-normal break-words text-left leading-snug line-clamp-2">
+                  {preview}
+                </span>
+              ) : (
+                <span>
+                  {isEn
+                    ? `💬 New reply (${unread})`
+                    : `💬 নতুন রিপ্লাই এসেছে (${unread})`}
+                </span>
+              )
             ) : (
               <>
                 <span className="hidden sm:inline">
@@ -716,17 +737,17 @@ export default function ChatWidget() {
           {!isOpen && (
             <span
               aria-hidden
-              className="pointer-events-none absolute right-[-3px] top-1/2 -mt-[31px] h-[62px] w-[62px] rounded-full bg-[conic-gradient(from_0deg,rgba(251,191,36,0.18)_0deg,#fbbf24_70deg,rgba(251,191,36,0.18)_130deg,rgba(251,191,36,0.18)_360deg)] animate-[spin_4s_linear_infinite] motion-reduce:animate-none md:hidden"
+              className="pointer-events-none absolute right-[-3px] top-1/2 -mt-[34px] h-[68px] w-[68px] rounded-full bg-[conic-gradient(from_0deg,rgba(251,191,36,0.18)_0deg,#fbbf24_70deg,rgba(251,191,36,0.18)_130deg,rgba(251,191,36,0.18)_360deg)] animate-[spin_4s_linear_infinite] motion-reduce:animate-none md:hidden"
             />
           )}
 
           <button
             onClick={toggleChat}
             tabIndex={minimized ? -1 : 0}
-            className={`group relative flex h-14 items-center rounded-full bg-[#055a36] hover:bg-[#034026] text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer ${
+            className={`group relative flex h-[60px] md:h-14 items-center rounded-full bg-[#055a36] hover:bg-[#034026] text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer ${
               isOpen
-                ? "w-14 justify-center"
-                : "w-14 justify-center md:w-44 md:justify-start md:pl-1.5"
+                ? "w-[60px] md:w-14 justify-center"
+                : "w-[60px] justify-center md:w-44 md:justify-start md:pl-1.5"
             }`}
             aria-label="Toggle Chat"
           >
@@ -748,7 +769,7 @@ export default function ChatWidget() {
               <>
                 {/* মোবাইল: শুধু আইকন */}
                 <svg
-                  className="w-6 h-6 md:hidden"
+                  className="w-7 h-7 md:hidden"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >

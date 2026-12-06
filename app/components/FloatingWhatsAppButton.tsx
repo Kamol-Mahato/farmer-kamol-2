@@ -27,10 +27,12 @@ export default function FloatingWhatsAppButton() {
   };
 
   useEffect(() => {
-    let initial = false; // ডিফল্ট: খোলা
+    // 📱 মোবাইলে শুরু থেকেই মিনিমাইজ, ইউজার খুললে খুলবে। পিসিতে আগের মতো ডিফল্ট খোলা
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    let initial = mobile;
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      const saved = localStorage.getItem(WA_MIN_KEY);
+      const saved = mobile ? null : localStorage.getItem(WA_MIN_KEY);
       if (saved) {
         const left = WA_MIN_MS - (Date.now() - parseInt(saved, 10));
         if (left > 0) {
@@ -89,7 +91,7 @@ export default function FloatingWhatsAppButton() {
           {/* ✨ ঘুরন্ত রিং — শুধু মোবাইলে */}
           <span
             aria-hidden
-            className="pointer-events-none absolute right-[-3px] top-1/2 -mt-[31px] h-[62px] w-[62px] rounded-full bg-[conic-gradient(from_0deg,rgba(251,191,36,0.18)_0deg,#f024fb_70deg,rgba(251,191,36,0.18)_130deg,rgba(251,191,36,0.18)_360deg)] animate-[spin_5.5s_linear_infinite] motion-reduce:animate-none md:hidden"
+            className="pointer-events-none absolute right-[-3px] top-1/2 -mt-[34px] h-[68px] w-[68px] rounded-full bg-[conic-gradient(from_0deg,rgba(251,191,36,0.18)_0deg,#f024fb_70deg,rgba(251,191,36,0.18)_130deg,rgba(251,191,36,0.18)_360deg)] animate-[spin_5.5s_linear_infinite] motion-reduce:animate-none md:hidden"
           />
 
           <a
@@ -102,13 +104,13 @@ export default function FloatingWhatsAppButton() {
                 ? "Contact us on WhatsApp"
                 : "WhatsApp-এ যোগাযোগ করুন"
             }
-            className="group relative flex h-14 w-14 md:w-44 items-center justify-center md:justify-start md:pl-1.5 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-white shadow-xl hover:scale-105 active:scale-95 transition-transform duration-200"
+            className="group relative flex h-[60px] w-[60px] md:h-14 md:w-44 items-center justify-center md:justify-start md:pl-1.5 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-white shadow-xl hover:scale-105 active:scale-95 transition-transform duration-200"
             onClick={() =>
               sendGAEvent({ event: "whatsapp_click", value: "floating_button" })
             }
           >
             {/* মোবাইল: শুধু আইকন */}
-            <WaIcon className="h-7 w-7 md:hidden" />
+            <WaIcon className="h-8 w-8 md:hidden" />
             {/* পিসি: সাদা গোল আইকন + লেখা */}
             <span className="hidden md:flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#25D366] shadow">
               <WaIcon className="h-7 w-7" />

@@ -256,7 +256,7 @@ export default function TopSellerSection({
     if (total <= 1) return;
     const timer = setInterval(() => {
       setMobileIndex((i) => (i >= total ? i : i + 1));
-    }, 4000); // ⏱ প্রতিটা কার্ড কতক্ষণ থাকবে (৪০০০ = ৪ সেকেন্ড)
+    }, 7000); // ⏱ প্রতিটা কার্ড কতক্ষণ থাকবে (৭০০০ = ৭ সেকেন্ড)
     return () => clearInterval(timer);
   }, [total]);
 
@@ -294,7 +294,7 @@ export default function TopSellerSection({
 
         {/* ✅ PC — আগের মতোই পাশাপাশি গ্রিড */}
         <div className="hidden md:grid md:grid-cols-2 gap-6">
-          {products.map((product, i) => (
+          {products.slice(0, 4).map((product, i) => (
             <TopSellerCard
               key={product.id}
               product={product}
