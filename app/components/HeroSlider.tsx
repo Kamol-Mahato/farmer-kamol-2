@@ -291,7 +291,10 @@ export default function HeroSlider({
     title: string,
     isPriority: boolean = false,
   ) {
-    const label = /facebook\.com|fb\.watch/.test(url)
+    const isInternal = url.startsWith("/");
+    const label = isInternal
+    ? "বিস্তারিত দেখুন"
+    : /facebook\.com|fb\.watch/.test(url)
     ? "ফেসবুক পেজে যান"
     : extractYoutubeId(url)
       ? "ইউটিউবে ভিডিও দেখুন"
@@ -299,8 +302,8 @@ export default function HeroSlider({
     return (
       <a
         href={url}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={isInternal ? undefined : "_blank"}
+        rel={isInternal ? undefined : "noopener noreferrer"}
         aria-label={`${label}: ${title}`}
         className="absolute inset-0 w-full h-full group"
       >
@@ -319,8 +322,8 @@ export default function HeroSlider({
           <div className="w-full h-full bg-green-800" />
         )}
         <div className="absolute inset-0 flex items-end justify-center pb-4 bg-black/20 group-hover:bg-black/35 transition">
-          <span className="bg-red-600 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-full shadow-lg">
-            ▶ {label}
+        <span className={`${isInternal ? "bg-yellow-400 text-green-900" : "bg-red-600 text-white"} text-xs md:text-sm font-bold px-4 py-2 rounded-full shadow-lg`}>
+        {isInternal ? "" : "▶ "}{label}
           </span>
         </div>
       </a>
