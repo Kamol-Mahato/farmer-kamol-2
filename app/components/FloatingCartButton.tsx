@@ -122,7 +122,7 @@ export default function FloatingCartButton() {
     <div ref={wrapperRef} className="fixed right-0 top-1/2 z-[60]">
       <div
         className={`relative transition-transform duration-500 ease-in-out ${
-          cartCount === 0 ? "translate-x-[60%] md:translate-x-0" : "translate-x-0"
+          cartCount === 0 ? "translate-x-[40%] md:translate-x-0" : "translate-x-0"
         }`}
       >
       <Link
@@ -134,11 +134,11 @@ export default function FloatingCartButton() {
           <div className="flex flex-col items-center gap-1 bg-green-700 pt-2 pb-1.5 text-white transition-colors hover:bg-green-600">
             <ShoppingBag className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2.2} />
             <span className="text-[10px] md:text-[11px] font-bold whitespace-nowrap">
-              {cartCount} {locale === "en" ? "Items" : "আইটেম"}
+              {cartCount} {locale === "en" ? "Items" : "Items"}
             </span>
           </div>
           {/* নিচে সাদা অংশ: মোট টাকা */}
-          <div className="bg-white px-0.5 py-1 text-center text-[10px] md:text-xs font-extrabold text-green-700 whitespace-nowrap">
+          <div className="bg-white px-0.5 py-1 text-center text-[10px] md:text-xs font-extrabold text-black whitespace-nowrap">
             ৳
             {cartTotal.toLocaleString("en-US", {
               minimumFractionDigits: 2,
