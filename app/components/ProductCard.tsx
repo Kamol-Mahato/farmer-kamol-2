@@ -74,7 +74,7 @@ function showCartToast(name: string) {
 // 💬 Negotiable পণ্যের জন্য WhatsApp লিংক তৈরি করার ফাংশন
 function buildWhatsAppLink(productName: string) {
   const phone = "8801737939688";
-  const message = `আমি "${productName}" সম্পর্কে জানতে চাই`;
+  const message = `আমি "${productName}" কিনতে চাই`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 

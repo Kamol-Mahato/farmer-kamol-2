@@ -74,7 +74,7 @@ function showCartToast(name: string) {
 // 💬 Builds a WhatsApp link for negotiable-price products
 function buildWhatsAppLink(productName: string) {
   const phone = "8801737939688";
-  const message = `I'd like to know more about "${productName}"`;
+  const message = `I would like to buy "${productName}"`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 

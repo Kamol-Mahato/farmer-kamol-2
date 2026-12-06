@@ -65,7 +65,7 @@ function showCartToast(name: string) {
 
 function buildWhatsAppLink(productName: string) {
   const phone = "8801737939688";
-  const message = `I would like to know more about "${productName}"`;
+  const message = `I would like to buy "${productName}"`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
