@@ -29,7 +29,7 @@ export default function VideoGalleryClient({
   const [showAll, setShowAll] = useState(false);
 
   function getYoutubeId(url: string) {
-    const match = url.match(/(?:v=|youtu\.be\/)([^&?/]+)/);
+    const match = url.match(/(?:v=|youtu\.be\/|\/shorts\/|\/embed\/|\/live\/)([^&?/]+)/);
     return match ? match[1] : null;
   }
 
@@ -88,10 +88,34 @@ export default function VideoGalleryClient({
             (() => {
               const ytId = getYoutubeId(video.youtubeUrl);
               if (!ytId) {
+                const isInternal =
+                  video.youtubeUrl.startsWith("/") ||
+                  /^https?:\/\/(www\.)?farmerkamol\.com/.test(video.youtubeUrl);
                 return (
-                  <div className="w-full h-full bg-gray-100 flex items-center justify-center text-gray-400 text-xs text-center px-3">
-                    ভিডিও লোড করা যায়নি
-                  </div>
+                  <a
+                    href={video.youtubeUrl}
+                    target={isInternal ? undefined : "_blank"}
+                    rel={isInternal ? undefined : "noopener noreferrer"}
+                    className="absolute inset-0 z-0 block"
+                  >
+                    {video.thumbnailUrl ? (
+                      <img
+                        src={video.thumbnailUrl}
+                        alt={video.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-green-800" />
+                    )}
+                    <div className="absolute inset-0 flex items-end justify-center pb-3 bg-black/20 group-hover:bg-black/35 transition">
+                      <span
+                        className={`${isInternal ? "bg-yellow-400 text-green-900" : "bg-red-600 text-white"} text-xs font-bold px-3 py-1.5 rounded-full shadow`}
+                      >
+                        {isInternal ? "বিস্তারিত দেখুন" : "▶ ইউটিউব চ্যানেলে যান"}
+                      </span>
+                    </div>
+                  </a>
                 );
               }
               const thumb =

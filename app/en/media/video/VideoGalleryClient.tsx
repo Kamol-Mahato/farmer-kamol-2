@@ -27,7 +27,7 @@ export default function VideoGalleryClient({
   const [playingId, setPlayingId] = useState<number | null>(null);
 
   function getYoutubeId(url: string) {
-    const match = url.match(/(?:v=|youtu\.be\/)([^&?/]+)/);
+    const match = url.match(/(?:v=|youtu\.be\/|\/shorts\/|\/embed\/|\/live\/)([^&?/]+)/);
     return match ? match[1] : null;
   }
 
@@ -91,14 +91,34 @@ export default function VideoGalleryClient({
     const ytId = getYoutubeId(video.youtubeUrl);
 
     if (!ytId) {
+      const isInternal =
+        video.youtubeUrl.startsWith("/") ||
+        /^https?:\/\/(www\.)?farmerkamol\.com/.test(video.youtubeUrl);
       return (
-        <div
+        <a
           key={video.id}
-          className="relative bg-gray-100 rounded-2xl overflow-hidden shadow-xl flex items-center justify-center text-gray-400 text-sm text-center px-4"
+          href={video.youtubeUrl}
+          target={isInternal ? undefined : "_blank"}
+          rel={isInternal ? undefined : "noopener noreferrer"}
+          className="group relative block bg-green-800 rounded-2xl overflow-hidden shadow-xl"
           style={{ aspectRatio: "16/9" }}
         >
-          Could not load this video — please check the link
-        </div>
+          {video.thumbnailUrl && (
+            <img
+              src={video.thumbnailUrl}
+              alt={displayTitle}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          )}
+          <div className="absolute inset-0 flex items-end justify-center pb-3 bg-black/20 group-hover:bg-black/35 transition">
+            <span
+              className={`${isInternal ? "bg-yellow-400 text-green-900" : "bg-red-600 text-white"} text-xs font-bold px-3 py-1.5 rounded-full shadow`}
+            >
+              {isInternal ? "View details" : "▶ Visit our YouTube channel"}
+            </span>
+          </div>
+        </a>
       );
     }
 

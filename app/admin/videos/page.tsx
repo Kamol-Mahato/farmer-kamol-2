@@ -383,7 +383,7 @@ export default function AdminVideosPage() {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="flex flex-col gap-2">
         {videos.length === 0 ? (
           <p className="text-gray-400 col-span-2 text-center py-12">
             কোনো ভিডিও নেই।
@@ -394,26 +394,30 @@ export default function AdminVideosPage() {
             return (
               <div
                 key={video.id}
-                className={`bg-white rounded-xl shadow overflow-hidden border ${!video.isActive ? "opacity-50" : ""}`}
+                className={`flex items-start gap-3 bg-white rounded-xl shadow-sm border p-2 ${!video.isActive ? "opacity-50" : ""}`}
               >
                 {video.thumbnailUrl ? (
                   <img
                     src={video.thumbnailUrl}
                     alt={video.title}
-                    className="w-full h-40 object-cover"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-28 h-16 shrink-0 rounded-lg object-cover"
                   />
                 ) : video.platform === "YOUTUBE" && ytId ? (
                   <img
-                    src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`}
+                    src={`https://img.youtube.com/vi/${ytId}/mqdefault.jpg`}
                     alt={video.title}
-                    className="w-full h-40 object-cover"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-28 h-16 shrink-0 rounded-lg object-cover"
                   />
                 ) : (
-                  <div className="w-full h-40 bg-blue-50 flex items-center justify-center text-blue-400 text-sm font-bold">
-                    📘 Facebook ভিডিও
+                  <div className="w-28 h-16 shrink-0 rounded-lg bg-blue-50 flex items-center justify-center text-blue-400 text-[10px] font-bold text-center">
+                    📘 Facebook
                   </div>
                 )}
-                <div className="p-4">
+                <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[10px] font-bold text-gray-400 uppercase">
                       {video.platform}
