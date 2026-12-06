@@ -280,7 +280,8 @@ export default function HeroSlider({
     title: string,
     isPriority: boolean = false,
   ) {
-    const isInternal = url.startsWith("/");
+    const isInternal =
+      url.startsWith("/") || /^https?:\/\/(www\.)?farmerkamol\.com/.test(url);
     const label = isInternal
     ? "View details"
     : /facebook\.com|fb\.watch/.test(url)
