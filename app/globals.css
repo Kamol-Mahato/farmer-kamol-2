@@ -534,3 +534,28 @@ html[data-orders-closed] [data-orders-blocked] {
   }
 }
 /* <<< badge-row <<< */
+
+
+/* ===== ফুটারের শিরোনামের সাইজ (এখানে সংখ্যা বদলালেই হবে) ===== */
+.footer-heading {
+  font-size: 14px; /* মোবাইলে */
+}
+@media (min-width: 640px) {
+  .footer-heading {
+    font-size: 16px; /* বড় স্ক্রিনে */
+  }
+}
+
+/* ===== ব্লগ/ছবি/ভিডিওর লেখার ভেতরের লিংক ===== */
+.rich-content a {
+  color: #1d4ed8; /* নীল */
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rich-content a:hover {
+  color: #1e40af;
+}
+/* এডিটরে রঙ দিলে সেই রঙই চলবে */
+.rich-content span[style*="color"] a {
+  color: inherit;
+}

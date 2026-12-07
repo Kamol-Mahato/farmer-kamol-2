@@ -114,7 +114,7 @@ export default function GalleryCard({ item }: { item: GalleryItem }) {
         {item.description && (
           <>
             <p
-              className="text-gray-500 text-xs md:text-sm mt-1 whitespace-pre-line line-clamp-2"
+              className="rich-content text-gray-500 text-xs md:text-sm mt-1 whitespace-pre-line line-clamp-2"
               dangerouslySetInnerHTML={{ __html: item.description as string }}
             />
             <button
@@ -206,7 +206,7 @@ export default function GalleryCard({ item }: { item: GalleryItem }) {
                 <h2 className="font-bold text-green-800 text-lg">{item.title}</h2>
                 {item.description && (
                   <p
-                    className="text-gray-700 text-sm md:text-base mt-2 whitespace-pre-line"
+                    className="rich-content text-gray-700 text-sm md:text-base mt-2 whitespace-pre-line"
                     dangerouslySetInnerHTML={{
                       __html: item.description as string,
                     }}

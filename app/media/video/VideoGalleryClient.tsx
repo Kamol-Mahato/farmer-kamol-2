@@ -163,7 +163,7 @@ export default function VideoGalleryClient({
           </h2>
           {video.description && (
             <p
-              className="text-gray-500 text-xs mt-1 line-clamp-2"
+              className="rich-content text-gray-500 text-xs mt-1 line-clamp-2"
               dangerouslySetInnerHTML={{ __html: video.description }}
             />
           )}

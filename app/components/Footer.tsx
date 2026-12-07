@@ -451,7 +451,7 @@ export default function Footer() {
           <div className="lg:col-span-3 grid grid-cols-3 gap-2 sm:gap-4 items-start">
             {/* পণ্য বিভাগ */}
             <div>
-              <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
+              <h3 className="footer-heading font-bold mb-2 text-black whitespace-nowrap">
                 {t.productsHeading}
               </h3>
               <div className="flex flex-col gap-1 text-xs text-black">
@@ -468,7 +468,7 @@ export default function Footer() {
 
               {/* কৃষিতে বিনিয়োগ — ডেস্কটপে পণ্য বিভাগের নিচে */}
               <div className="hidden lg:block mt-4">
-                <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
+                <h3 className="footer-heading font-bold mb-2 text-black whitespace-nowrap">
                   {t.investHeading}
                 </h3>
                 <div className="flex flex-col gap-1 text-xs text-black">
@@ -487,7 +487,7 @@ export default function Footer() {
 
             {/* কাস্টমার সেবা */}
             <div>
-              <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
+              <h3 className="footer-heading font-bold mb-2 text-black whitespace-nowrap">
                 {t.serviceHeading}
               </h3>
               <div className="flex flex-col gap-1 text-xs text-black">
@@ -525,7 +525,7 @@ export default function Footer() {
 
               {/* বিনিয়োগ সম্পর্কে — শুধু ডেস্কটপে, কাস্টমার সেবার নিচে */}
               <div className="hidden lg:block mt-4">
-                <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
+                <h3 className="footer-heading font-bold mb-2 text-black whitespace-nowrap">
                   {t.investInfoHeading}
                 </h3>
                 <div className="flex flex-col gap-1 text-xs text-black">
@@ -544,7 +544,7 @@ export default function Footer() {
 
             {/* পেমেন্ট মেথড */}
             <div>
-              <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
+              <h3 className="footer-heading font-bold mb-2 text-black whitespace-nowrap">
                 {t.paymentHeading}
               </h3>
               <div className="flex flex-col gap-1.5">
@@ -582,7 +582,7 @@ export default function Footer() {
           {/* ========================================== */}
           <div className="mt-5 pt-4 border-t border-green-100 flex gap-8 lg:block lg:mt-0 lg:pt-0 lg:border-t-0 lg:col-span-1">
             <div>
-              <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
+              <h3 className="footer-heading font-bold mb-2 text-black whitespace-nowrap">
                 {t.farmHeading}
               </h3>
               <div className="flex flex-col gap-1.5 text-xs text-black">
@@ -627,7 +627,7 @@ export default function Footer() {
 
             {/* কৃষিতে বিনিয়োগ — মোবাইলে আমাদের খামারের ডানে */}
             <div className="lg:hidden">
-              <h3 className="font-bold mb-2 text-xs text-black whitespace-nowrap">
+              <h3 className="footer-heading font-bold mb-2 text-black whitespace-nowrap">
                 {t.investHeading}
               </h3>
               <div className="flex flex-col gap-1.5 text-xs text-black">

@@ -185,7 +185,7 @@ export default function VideoGalleryClient({
                 <h2 className="font-bold text-green-800">{displayTitle}</h2>
                 {displayDescription && (
                   <p
-                    className="text-gray-600 text-xs mt-1"
+                    className="rich-content text-gray-600 text-xs mt-1"
                     dangerouslySetInnerHTML={{ __html: displayDescription }}
                   />
                 )}
@@ -217,7 +217,7 @@ export default function VideoGalleryClient({
             </h3>
             {(secondaryVideo.descriptionEn || secondaryVideo.description) && (
               <p
-                className="text-gray-600 text-sm mt-2"
+                className="rich-content text-gray-600 text-sm mt-2"
                 dangerouslySetInnerHTML={{
                   __html: (secondaryVideo.descriptionEn ||
                     secondaryVideo.description) as string,

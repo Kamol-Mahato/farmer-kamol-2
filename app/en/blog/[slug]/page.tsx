@@ -152,7 +152,7 @@ export default async function BlogDetailPageEn({
           {blog.createdAt.toLocaleDateString("en-US")}
         </p>
         <div
-          className="prose prose-green max-w-none text-gray-700 leading-relaxed whitespace-pre-wrap"
+          className="rich-content prose prose-green max-w-none text-gray-700 leading-relaxed whitespace-pre-wrap"
           dangerouslySetInnerHTML={{ __html: blog.contentEn }}
         />
       </div>
