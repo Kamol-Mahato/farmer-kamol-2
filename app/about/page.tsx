@@ -263,27 +263,41 @@ export default function AboutPage() {
       {/* ===== ২. পরিচিতি — বামে লোগো/নাম, ডানে বিস্তারিত পরিচয় ===== */}
       <section className="max-w-4xl mx-auto px-4 py-14 sm:py-16">
         <div className="flex flex-col md:flex-row gap-10 items-start">
-          <Reveal className="w-full md:w-56 shrink-0 mx-auto md:mx-0">
-            <div className="relative w-40 h-40 sm:w-52 sm:h-52 md:w-full md:h-56 mx-auto rounded-full md:rounded-2xl overflow-hidden ring-4 ring-green-100 shadow-lg">
-              <Image
-                src="/uploads/logo.png"
-                alt={`${siteConfig.brand.founderNameBn} - প্রতিষ্ঠাতা, Farmer Kamol`}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 208px, 224px"
-              />
-            </div>
-            <div className="text-center md:text-left mt-4">
-              <p className="font-bold text-lg text-green-900">
-                {siteConfig.brand.founderNameBn}
-              </p>
-              <p className="text-sm text-gray-500">
-                প্রতিষ্ঠাতা, {siteConfig.brand.name}
-              </p>
-              <p className="text-sm text-gray-500 mt-1">
-                {siteConfig.address.village}, {siteConfig.address.locality},{" "}
-                {siteConfig.address.region}
-              </p>
+        <Reveal className="w-full md:w-64 shrink-0 mx-auto md:mx-0">
+            <div className="flex justify-center md:justify-start gap-4 sm:gap-5">
+              {/* প্রতিষ্ঠাতা */}
+              <div className="text-center">
+                <div className="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg">
+                  <Image
+                    src="/uploads/logo.png"
+                    alt={`${siteConfig.brand.founderNameBn} - প্রতিষ্ঠাতা`}
+                    fill
+                    className="object-cover"
+                    sizes="160px"
+                  />
+                </div>
+                <p className="font-bold text-base text-green-900 mt-3">
+                  {siteConfig.brand.founderNameBn}
+                </p>
+                <p className="text-xs text-gray-500">প্রতিষ্ঠাতা</p>
+              </div>
+
+              {/* সহ-প্রতিষ্ঠাতা */}
+              <div className="text-center">
+                <div className="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg">
+                  <Image
+                    src="/uploads/prity.jpg"
+                    alt={`${siteConfig.brand.cofounderNameBn} - সহ-প্রতিষ্ঠাতা`}
+                    fill
+                    className="object-cover"
+                    sizes="160px"
+                  />
+                </div>
+                <p className="font-bold text-base text-green-900 mt-3">
+                  {siteConfig.brand.cofounderNameBn}
+                </p>
+                <p className="text-xs text-gray-500">সহ-প্রতিষ্ঠাতা</p>
+              </div>
             </div>
           </Reveal>
 

@@ -13,6 +13,8 @@ export const siteConfig = {
     sloganEn: "From the Farm to Your Door",
     founderName: "Kamol Kumar Mahato",
     founderNameBn: "কমল কুমার মাহাতো",
+    cofounderName: "Prity Rani Mahato",
+    cofounderNameBn: "প্রিতী রানী মাহাতো",
     youtubeHandle: "@FarmerKamol",
     foundingYear: "2026",
   },
