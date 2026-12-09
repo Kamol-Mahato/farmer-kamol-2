@@ -263,11 +263,11 @@ export default function AboutPage() {
       {/* ===== ২. পরিচিতি — বামে লোগো/নাম, ডানে বিস্তারিত পরিচয় ===== */}
       <section className="max-w-4xl mx-auto px-4 py-14 sm:py-16">
         <div className="flex flex-col md:flex-row gap-10 items-start">
-        <Reveal className="w-full md:w-64 shrink-0 mx-auto md:mx-0">
+        <Reveal className="w-full md:w-80 shrink-0 mx-auto md:mx-0">
             <div className="flex justify-center md:justify-start gap-4 sm:gap-5">
               {/* প্রতিষ্ঠাতা */}
-              <div className="text-center">
-                <div className="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg">
+              <div className="text-center w-32 sm:w-36">
+                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg">
                   <Image
                     src="/uploads/logo.png"
                     alt={`${siteConfig.brand.founderNameBn} - প্রতিষ্ঠাতা`}
@@ -283,10 +283,10 @@ export default function AboutPage() {
               </div>
 
               {/* সহ-প্রতিষ্ঠাতা */}
-              <div className="text-center">
-                <div className="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg">
+              <div className="text-center w-32 sm:w-36">
+                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg">
                   <Image
-                    src="/uploads/prity.jpg"
+                    src="/uploads/prity.png"
                     alt={`${siteConfig.brand.cofounderNameBn} - সহ-প্রতিষ্ঠাতা`}
                     fill
                     className="object-cover"
@@ -324,6 +324,14 @@ export default function AboutPage() {
                   “মাটির মানুষ”
                 </span>{" "}
                 বলে।
+              </p>
+              <p>
+                <span className="font-semibold text-green-900">
+                  প্রিতী রানী মাহাতো
+                </span>{" "}
+                Farmer Kamol-এর সহ-প্রতিষ্ঠাতা। এই কৃষিযাত্রার
+                শুরু থেকেই তিনি পাশে থেকে সাহস আর সহযোগিতা দিয়ে আসছেন। খাঁটি পণ্য
+                আর সৎ ব্যবসার স্বপ্নে তিনি Farmer Kamol-এর সমান অংশীদার।
               </p>
             </div>
           </Reveal>
