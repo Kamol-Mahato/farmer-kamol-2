@@ -262,58 +262,87 @@ export default function AboutPageEn() {
       </section>
 
       {/* ===== 2. IDENTITY — photo/name left, detailed intro right ===== */}
-      <section className="max-w-4xl mx-auto px-4 py-14 sm:py-16">
-        <div className="flex flex-col md:flex-row gap-10 items-start">
-          <Reveal className="w-full md:w-56 shrink-0 mx-auto md:mx-0">
-            <div className="relative w-40 h-40 sm:w-52 sm:h-52 md:w-full md:h-56 mx-auto rounded-full md:rounded-2xl overflow-hidden ring-4 ring-green-100 shadow-lg">
-              <Image
-                src="/uploads/logo.png"
-                alt={`${siteConfig.brand.founderName} - Founder, ${siteConfig.brand.nameEn}`}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 208px, 224px"
-              />
-            </div>
-            <div className="text-center md:text-left mt-4">
-              <p className="font-bold text-lg text-green-900">
-                {siteConfig.brand.founderName}
+      <section className="max-w-5xl mx-auto px-4 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-stretch">
+          {/* FOUNDER — Kamol */}
+          <Reveal className="h-full">
+            <div className="h-full rounded-2xl bg-green-50 border border-green-100 p-6 sm:p-8 text-center shadow-sm">
+              <div className="relative w-40 h-40 sm:w-44 sm:h-44 mx-auto rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg bg-white">
+                <Image
+                  src="/uploads/logo.png"
+                  alt={`${siteConfig.brand.founderName} - Founder, ${siteConfig.brand.nameEn}`}
+                  fill
+                  className="object-cover"
+                  sizes="176px"
+                />
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-green-900 mt-5">
+                Who Is {siteConfig.brand.founderName}?
+              </h2>
+              <p className="inline-block mt-2 mb-4 rounded-full bg-green-700 text-white text-xs font-semibold px-3 py-1">
+                Founder
               </p>
-              <p className="text-sm text-gray-500">
-                Founder, {siteConfig.brand.nameEn}
-              </p>
-              <p className="text-sm text-gray-500 mt-1">
-                {siteConfig.address.villageEn}, {siteConfig.address.localityEn},{" "}
-                {siteConfig.address.regionEn}
-              </p>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-[15px] sm:text-base text-left">
+                <p>
+                  <span className="font-semibold text-green-900">
+                    {siteConfig.brand.founderName}
+                  </span>
+                  , known as{" "}
+                  <span className="font-semibold text-green-900">
+                    {siteConfig.brand.nameEn}
+                  </span>{" "}
+                  — an agriculture-based entrepreneur from Sarail village,
+                  Raiganj, Sirajganj, who believes pure, unadulterated food is
+                  a basic human right.
+                </p>
+                <p>
+                  He holds a bachelor&apos;s degree in Bengali Literature.
+                  Though he worked at a courier company in Dhaka, his roots
+                  never left the village soil. He calls himself a{" "}
+                  <span className="font-semibold text-green-900">
+                    &quot;person of the soil&quot;
+                  </span>
+                  .
+                </p>
+              </div>
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="flex-1">
-            <h2 className="text-2xl font-bold text-green-900 mb-4">
-              Who Is {siteConfig.brand.founderName}?
-            </h2>
-            <div className="space-y-4 text-gray-700 leading-relaxed text-[15px] sm:text-base">
-              <p>
-                <span className="font-semibold text-green-900">
-                  {siteConfig.brand.founderName}
-                </span>
-                , known as{" "}
-                <span className="font-semibold text-green-900">
-                  {siteConfig.brand.nameEn}
-                </span>{" "}
-                — an agriculture-based entrepreneur from Sarail village,
-                Raiganj, Sirajganj, who believes pure, unadulterated food is a
-                basic human right.
+          {/* CO-FOUNDER — Prity */}
+          <Reveal delay={120} className="h-full">
+            <div className="h-full rounded-2xl bg-green-50 border border-green-100 p-6 sm:p-8 text-center shadow-sm">
+              <div className="relative w-40 h-40 sm:w-44 sm:h-44 mx-auto rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg bg-white">
+                <Image
+                  src="/uploads/prity.png"
+                  alt={`${siteConfig.brand.cofounderName} - Co-Founder, ${siteConfig.brand.nameEn}`}
+                  fill
+                  className="object-cover"
+                  sizes="176px"
+                />
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-green-900 mt-5">
+                Who Is {siteConfig.brand.cofounderName}?
+              </h2>
+              <p className="inline-block mt-2 mb-4 rounded-full bg-green-700 text-white text-xs font-semibold px-3 py-1">
+                Co-Founder
               </p>
-              <p>
-                He holds a bachelor&apos;s degree in Bengali Literature. Though
-                he worked at a courier company in Dhaka, his roots never left
-                the village soil. He calls himself a{" "}
-                <span className="font-semibold text-green-900">
-                  &quot;person of the soil&quot;
-                </span>
-                .
-              </p>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-[15px] sm:text-base text-left">
+                <p>
+                  <span className="font-semibold text-green-900">
+                    {siteConfig.brand.cofounderName}
+                  </span>{" "}
+                  is the co-founder of{" "}
+                  <span className="font-semibold text-green-900">
+                    {siteConfig.brand.nameEn}
+                  </span>
+                  . From the very beginning of this farming journey, she has
+                  stood by his side with courage and support.
+                </p>
+                <p>
+                  In the dream of pure products and honest business, she is an
+                  equal partner in {siteConfig.brand.nameEn}.
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>
