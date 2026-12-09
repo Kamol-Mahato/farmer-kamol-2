@@ -313,7 +313,7 @@ export default function AboutPageEn() {
             <div className="h-full rounded-2xl bg-green-50 border border-green-100 p-6 sm:p-8 text-center shadow-sm">
               <div className="relative w-40 h-40 sm:w-44 sm:h-44 mx-auto rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg bg-white">
                 <Image
-                  src="/uploads/prity.png"
+                  src="/uploads/prity-v2.webp"
                   alt={`${siteConfig.brand.cofounderName} - Co-Founder, ${siteConfig.brand.nameEn}`}
                   fill
                   className="object-cover"
