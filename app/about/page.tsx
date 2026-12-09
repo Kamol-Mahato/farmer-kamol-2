@@ -261,78 +261,86 @@ export default function AboutPage() {
       </section>
 
       {/* ===== ২. পরিচিতি — বামে লোগো/নাম, ডানে বিস্তারিত পরিচয় ===== */}
-      <section className="max-w-4xl mx-auto px-4 py-14 sm:py-16">
-        <div className="flex flex-col md:flex-row gap-10 items-start">
-        <Reveal className="w-full md:w-80 shrink-0 mx-auto md:mx-0">
-            <div className="flex justify-center md:justify-start gap-4 sm:gap-5">
-              {/* প্রতিষ্ঠাতা */}
-              <div className="text-center w-32 sm:w-36">
-                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg">
-                  <Image
-                    src="/uploads/logo.png"
-                    alt={`${siteConfig.brand.founderNameBn} - প্রতিষ্ঠাতা`}
-                    fill
-                    className="object-cover"
-                    sizes="160px"
-                  />
-                </div>
-                <p className="font-bold text-base text-green-900 mt-3">
-                  {siteConfig.brand.founderNameBn}
-                </p>
-                <p className="text-xs text-gray-500">প্রতিষ্ঠাতা</p>
+      <section className="max-w-5xl mx-auto px-4 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-stretch">
+          {/* প্রতিষ্ঠাতা — কমল */}
+          <Reveal className="h-full">
+            <div className="h-full rounded-2xl bg-green-50 border border-green-100 p-6 sm:p-8 text-center shadow-sm">
+              <div className="relative w-40 h-40 sm:w-44 sm:h-44 mx-auto rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg bg-white">
+                <Image
+                  src="/uploads/logo.png"
+                  alt={`${siteConfig.brand.founderNameBn} - প্রতিষ্ঠাতা`}
+                  fill
+                  className="object-cover"
+                  sizes="176px"
+                />
               </div>
-
-              {/* সহ-প্রতিষ্ঠাতা */}
-              <div className="text-center w-32 sm:w-36">
-                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg">
-                  <Image
-                    src="/uploads/prity.png"
-                    alt={`${siteConfig.brand.cofounderNameBn} - সহ-প্রতিষ্ঠাতা`}
-                    fill
-                    className="object-cover"
-                    sizes="160px"
-                  />
-                </div>
-                <p className="font-bold text-base text-green-900 mt-3">
-                  {siteConfig.brand.cofounderNameBn}
+              <h2 className="text-xl sm:text-2xl font-bold text-green-900 mt-5">
+                {siteConfig.brand.founderNameBn} কে?
+              </h2>
+              <p className="inline-block mt-2 mb-4 rounded-full bg-green-700 text-white text-xs font-semibold px-3 py-1">
+                প্রতিষ্ঠাতা
+              </p>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-[15px] sm:text-base text-left">
+                <p>
+                  <span className="font-semibold text-green-900">
+                    কমল কুমার মাহাতো
+                  </span>
+                  , যিনি{" "}
+                  <span className="font-semibold text-green-900">
+                    Farmer Kamol
+                  </span>{" "}
+                  নামে পরিচিত — সিরাজগঞ্জের রায়গঞ্জের সারইল গ্রামের একজন
+                  কৃষিভিত্তিক উদ্যোক্তা, যিনি বিশ্বাস করেন খাঁটি খাদ্য মানুষের
+                  মৌলিক অধিকার।
                 </p>
-                <p className="text-xs text-gray-500">সহ-প্রতিষ্ঠাতা</p>
+                <p>
+                  বাংলা সাহিত্যে স্নাতক সম্পন্ন করেছেন। ঢাকায় একটি কুরিয়ার
+                  প্রতিষ্ঠানে চাকরি করলেও তাঁর শিকড় থেকে যায় গ্রামের মাটিতে।
+                  নিজেকে পরিচয় দেন{" "}
+                  <span className="font-semibold text-green-900">
+                    “মাটির মানুষ”
+                  </span>{" "}
+                  বলে।
+                </p>
               </div>
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="flex-1">
-            <h2 className="text-2xl font-bold text-green-900 mb-4">
-              কমল কুমার মাহাতো কে?
-            </h2>
-            <div className="space-y-4 text-gray-700 leading-relaxed text-[15px] sm:text-base">
-              <p>
-                <span className="font-semibold text-green-900">
-                  কমল কুমার মাহাতো
-                </span>
-                , যিনি{" "}
-                <span className="font-semibold text-green-900">
-                  Farmer Kamol
-                </span>{" "}
-                নামে পরিচিত — সিরাজগঞ্জের রায়গঞ্জের সারইল গ্রামের একজন কৃষিভিত্তিক
-                উদ্যোক্তা, যিনি বিশ্বাস করেন খাঁটি খাদ্য মানুষের মৌলিক অধিকার।
+          {/* সহ-প্রতিষ্ঠাতা — প্রিতী */}
+          <Reveal delay={120} className="h-full">
+            <div className="h-full rounded-2xl bg-green-50 border border-green-100 p-6 sm:p-8 text-center shadow-sm">
+              <div className="relative w-40 h-40 sm:w-44 sm:h-44 mx-auto rounded-full overflow-hidden ring-4 ring-green-100 shadow-lg bg-white">
+                <Image
+                  src="/uploads/prity.png"
+                  alt={`${siteConfig.brand.cofounderNameBn} - সহ-প্রতিষ্ঠাতা`}
+                  fill
+                  className="object-cover"
+                  sizes="176px"
+                />
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-green-900 mt-5">
+                {siteConfig.brand.cofounderNameBn} কে?
+              </h2>
+              <p className="inline-block mt-2 mb-4 rounded-full bg-green-700 text-white text-xs font-semibold px-3 py-1">
+                সহ-প্রতিষ্ঠাতা
               </p>
-              <p>
-                বাংলা সাহিত্যে স্নাতক সম্পন্ন করেছেন। ঢাকায় একটি কুরিয়ার প্রতিষ্ঠানে
-                চাকরি করলেও তাঁর শিকড় থেকে যায় গ্রামের মাটিতে। নিজেকে পরিচয় দেন{" "}
-                <span className="font-semibold text-green-900">
-                  “মাটির মানুষ”
-                </span>{" "}
-                বলে।
-              </p>
-              <p>
-                <span className="font-semibold text-green-900">
-                  প্রিতী রানী মাহাতো
-                </span>{" "}
-                Farmer Kamol-এর সহ-প্রতিষ্ঠাতা। এই কৃষিযাত্রার
-                শুরু থেকেই তিনি পাশে থেকে সাহস আর সহযোগিতা দিয়ে আসছেন। খাঁটি পণ্য
-                আর সৎ ব্যবসার স্বপ্নে তিনি Farmer Kamol-এর সমান অংশীদার।
-              </p>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-[15px] sm:text-base text-left">
+                <p>
+                  <span className="font-semibold text-green-900">
+                    প্রিতী রানী মাহাতো
+                  </span>{" "}
+                  <span className="font-semibold text-green-900">
+                    Farmer Kamol
+                  </span>
+                  -এর সহ-প্রতিষ্ঠাতা। এই কৃষিযাত্রার শুরু থেকেই তিনি পাশে থেকে
+                  সাহস আর সহযোগিতা দিয়ে আসছেন।
+                </p>
+                <p>
+                  খাঁটি পণ্য আর সৎ ব্যবসার স্বপ্নে তিনি Farmer Kamol-এর সমান
+                  অংশীদার।
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>
