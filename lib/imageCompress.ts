@@ -1,5 +1,9 @@
 import sharp from "sharp";
 
+// মেমোরি বাঁচাতে: sharp-এর ইন-মেমোরি cache বন্ধ + একবারে একটা কাজ
+sharp.cache(false);
+sharp.concurrency(1);
+
 type CompressOptions = {
   width: number;
   height?: number;

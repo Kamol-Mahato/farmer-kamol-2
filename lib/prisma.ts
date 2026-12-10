@@ -4,7 +4,7 @@ import { Pool } from "pg";
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL!,
-  max: 10,
+  max: 5,
 });
 
 const adapter = new PrismaPg(pool);
@@ -16,4 +16,4 @@ const globalForPrisma = globalThis as unknown as {
 export const prisma =
   globalForPrisma.prisma ?? new PrismaClient({ adapter } as any);
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+  globalForPrisma.prisma = prisma;
