@@ -27,6 +27,7 @@ const nextConfig = {
     "*.cluster-edb2jv34dnhjisxuq5m7l37ccy.cloudworkstations.dev",
   ],
   poweredByHeader: false,
+  cacheMaxMemorySize: 0, // ISR ক্যাশ RAM-এর বদলে ডিস্কে — মেমোরি বাঁচাতে
   reactStrictMode: true, // ✅ রিঅ্যাক্ট মোড পারফর্মেন্স ট্র্যাকিং
 
   // ছোট কিওয়ার্ড URL → আসল ল্যান্ডিং পেজে রিডাইরেক্ট

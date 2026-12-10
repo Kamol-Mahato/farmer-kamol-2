@@ -242,6 +242,13 @@ app.prepare().then(async () => {
     console.log(`> WebSocket on ws://${hostname}:${port}/ws/chat`);
   });
 
+  // সাময়িক: মেমোরির হিসাব লগে দেখার জন্য (পরে মুছে দেব)
+  setInterval(() => {
+    const m = process.memoryUsage();
+    const mb = (n: number) => Math.round(n / 1048576);
+    console.log(`[mem] rss=${mb(m.rss)} heap=${mb(m.heapUsed)}/${mb(m.heapTotal)} ext=${mb(m.external)} buf=${mb(m.arrayBuffers)}`);
+  }, 300000).unref();
+
   const shutdown = () => {
     clearInterval(pingInterval);
     wss.close();
