@@ -10,7 +10,7 @@ export default function InvestSubNav() {
     { href: "/invest#calculator", label: "লাভ বণ্টন" },
     { href: "/invest#how-to", label: "কীভাবে অংশীদার হবেন" },
     { href: "/krishite-biniyog", label: "বিনিয়োগ গাইড" },
-    { href: "/contact", label: "যোগাযোগ" },
+    { href: "/invest#contact", label: "যোগাযোগ" },
   ];
 
   return (

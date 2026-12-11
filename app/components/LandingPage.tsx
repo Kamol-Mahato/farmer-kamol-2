@@ -10,6 +10,8 @@ import ProductCardEn from "@/app/en/components/ProductCard";
 import { localizeHref, type Locale } from "@/lib/i18n";
 import LandingGallery from "@/app/components/LandingGallery";
 import LandingStickyBar from "@/app/components/LandingStickyBar";
+import InvestSubNav from "@/app/invest/InvestSubNav";
+import InvestSubNavEn from "@/app/en/invest/InvestSubNav";
 import { parseDuckPrices, DUCK_BREEDS, DUCK_AGE_TIERS } from "@/lib/duckPrices";
 
 async function getData(terms: string[]) {
@@ -46,6 +48,8 @@ async function getData(terms: string[]) {
     };
   }
 }
+
+const INVEST_SLUGS = ["krishite-biniyog", "agriculture-investment-bangladesh"];
 
 export default async function LandingPage({
   landing,
@@ -177,6 +181,8 @@ export default async function LandingPage({
         whatsappHref={`https://wa.me/${siteConfig.contact.whatsapp}`}
         phoneHref={`tel:${siteConfig.contact.phone}`}
       />
+      {INVEST_SLUGS.includes(landing.slug) &&
+        (isEn ? <InvestSubNavEn /> : <InvestSubNav />)}
       <Breadcrumb
         items={[
           { label: isEn ? "Home" : "হোম", href: isEn ? "/en" : "/" },

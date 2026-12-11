@@ -11,7 +11,7 @@ export default function InvestSubNav() {
     { href: "/en/invest#how-to", label: "How to Join" },
     { href: "/en/krishite-biniyog", label: "Guide" },
     ,
-    { href: "/en/contact", label: "Contact" },
+    { href: "/en/invest#contact", label: "Contact" },
   ];
 
   return (

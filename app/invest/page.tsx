@@ -1067,6 +1067,32 @@ export default async function InvestPage() {
       </section>
 
       {/* =========================================================
+          যোগাযোগ / CONTACT
+      ========================================================== */}
+      <section id="contact" className="py-14 md:py-16 px-4 bg-white scroll-mt-16">
+        <div className="max-w-3xl mx-auto">
+          <Reveal className="text-center mb-4">
+            <SectionHeading>যোগাযোগ</SectionHeading>
+          </Reveal>
+          <p className="text-center text-gray-700 mb-8">বিনিয়োগ নিয়ে যেকোনো প্রশ্ন থাকলে সরাসরি আমাদের জানান।</p>
+          <div className="grid gap-4 md:grid-cols-3">
+            <a href={"tel:" + siteConfig.contact.phone} className="block rounded-2xl border border-green-200 bg-green-50 p-5 text-center hover:shadow-md transition">
+              <div className="font-bold text-green-900 mb-1">ফোন করুন</div>
+              <div className="text-gray-800">{siteConfig.contact.phoneDisplay}</div>
+            </a>
+            <a href={"https://wa.me/" + siteConfig.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="block rounded-2xl border border-green-200 bg-green-50 p-5 text-center hover:shadow-md transition">
+              <div className="font-bold text-green-900 mb-1">WhatsApp</div>
+              <div className="text-gray-800">মেসেজ পাঠান</div>
+            </a>
+            <a href={"mailto:" + siteConfig.contact.email} className="block rounded-2xl border border-green-200 bg-green-50 p-5 text-center hover:shadow-md transition">
+              <div className="font-bold text-green-900 mb-1">ইমেইল</div>
+              <div className="text-gray-800 break-all">{siteConfig.contact.email}</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
           FINAL CTA
       ========================================================== */}
       <section className="py-16 px-4 bg-green-200 text-center">
