@@ -18,6 +18,25 @@ export async function isOrdersEnabled(): Promise<boolean> {
   }
 }
 
+// ব্যানারের জন্য: মান ৩০ সেকেন্ড মেমোরিতে রাখা হয়, যাতে প্রতি পেজ ভিউতে DB ধরা না লাগে।
+// অর্ডার API এটা ব্যবহার করে না — তারা সবসময় সরাসরি isOrdersEnabled() দিয়ে DB থেকে দেখে।
+const ORDERS_CACHE_TTL_MS = 30_000;
+const gateCache = globalThis as unknown as {
+  __ordersGate?: { value: boolean; at: number };
+};
+
+export async function isOrdersEnabledCached(): Promise<boolean> {
+  const c = gateCache.__ordersGate;
+  if (c && Date.now() - c.at < ORDERS_CACHE_TTL_MS) return c.value;
+  const value = await isOrdersEnabled();
+  gateCache.__ordersGate = { value, at: Date.now() };
+  return value;
+}
+
+export function clearOrdersGateCache() {
+  gateCache.__ordersGate = undefined;
+}
+
 export function ordersClosedResponse(locale: ApiLocale) {
   return NextResponse.json(
     {

@@ -19,6 +19,8 @@ const BLOCKED_LINKS = [
 ].join(",");
 
 // অর্ডার বন্ধ থাকলে (/admin/settings-এর সুইচ) সাইটজুড়ে ব্যানার + অর্ডার/কার্ট বাটন নিষ্ক্রিয়
+let lastCheckAt = 0; // শেষ চেকের সময় (পেজ বদলালেও থাকে)
+
 export default function OrdersClosedGuard() {
   const pathname = usePathname();
   const isEn = pathname === "/en" || pathname.startsWith("/en/");
@@ -47,9 +49,15 @@ export default function OrdersClosedGuard() {
         if (alive) setClosed(!isAgent);
       } catch {}
     };
-    const timer = setTimeout(check, 800);
+    // পেজ বদলালে বারবার নয় — শেষ চেকের ৬০ সেকেন্ডের মধ্যে হলে বাদ
+    const run = () => {
+      if (Date.now() - lastCheckAt < 60000) return;
+      lastCheckAt = Date.now();
+      check();
+    };
+    const timer = setTimeout(run, 800);
     const onVisible = () => {
-      if (document.visibilityState === "visible") check();
+      if (document.visibilityState === "visible") run();
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => {

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { verifyAdminOnly } from "@/lib/adminAuth";
+import { clearOrdersGateCache } from "@/lib/orderGate";
 
 // ✅ System Control Center-এর সব ফ্ল্যাগ/সেটিংস একসাথে পড়ার জন্য
 export async function GET() {
@@ -76,6 +77,7 @@ export async function PUT(request: Request) {
       create: { id: 1, ...updateData },
     });
 
+    clearOrdersGateCache();
     revalidatePath("/");
     revalidatePath("/en");
     revalidatePath("/media/video");
