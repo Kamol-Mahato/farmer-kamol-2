@@ -11,6 +11,7 @@ export default function AdminBlogPage() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false); // নতুন
   const INITIAL_LIMIT = 20; // চাইলে 20 বা 30 করো
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [form, setForm] = useState({
     title: "",
     slug: "",
@@ -94,6 +95,27 @@ export default function AdminBlogPage() {
       setBlogs(data);
     }
     setLoading(false);
+  }
+
+  async function handleImageUpload(file?: File) {
+    if (!file) return;
+    setUploadingImage(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("name", form.slugEn || form.titleBanglish || "blog-image");
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (res.ok && data.imageUrl) {
+        setForm((prev) => ({ ...prev, image: data.imageUrl }));
+      } else {
+        alert(data.error || "ছবি আপলোড হয়নি");
+      }
+    } catch {
+      alert("ছবি আপলোড হয়নি, আবার চেষ্টা করুন");
+    } finally {
+      setUploadingImage(false);
+    }
   }
 
   function handleEdit(blog: any) {
@@ -222,6 +244,41 @@ export default function AdminBlogPage() {
             placeholder="Image URL (optional)"
             className="border border-gray-200 rounded-lg px-4 py-2 outline-none focus:border-green-500"
           />
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="text-sm text-gray-500">
+              অথবা ছবি আপলোড করুন (১২০০×৬৩০ ভালো):
+            </span>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                e.target.value = "";
+                handleImageUpload(f);
+              }}
+              className="text-sm"
+            />
+            {uploadingImage && (
+              <span className="text-xs text-gray-500">আপলোড হচ্ছে...</span>
+            )}
+            {form.image && (
+              <div className="flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={form.image}
+                  alt="কভার ছবি"
+                  className="h-14 w-28 object-cover rounded border"
+                />
+                <button
+                  type="button"
+                  onClick={() => setForm((prev) => ({ ...prev, image: "" }))}
+                  className="text-xs text-red-600 font-bold"
+                >
+                  ✕ সরান
+                </button>
+              </div>
+            )}
+          </div>
           <RichTextField
             value={form.content}
             onChange={(val) => setForm((prev) => ({ ...prev, content: val }))}

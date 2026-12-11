@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { siteConfig } from "@/lib/siteConfig";
 import Link from "next/link";
 import Image from "next/image";
+import { isShowableImage } from "@/lib/blogImage";
 import Breadcrumb from "@/app/components/Breadcrumb";
 
 export const revalidate = 86400;
@@ -86,7 +87,7 @@ export default async function BlogPage({
                 href={`/blog/${blog.slug}`}
                 className="bg-white rounded-xl shadow hover:shadow-lg transition overflow-hidden group"
               >
-                {blog.image && blog.image.startsWith("/") && (
+                {isShowableImage(blog.image) && (
                   <div className="relative w-full h-48 overflow-hidden">
                     <Image
                       src={blog.image}

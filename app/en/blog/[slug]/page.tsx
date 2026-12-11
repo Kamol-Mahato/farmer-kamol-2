@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { isShowableImage } from "@/lib/blogImage";
 import { safeJsonLd } from "@/lib/jsonLd";
 import { cache } from "react";
 import { siteConfig } from "@/lib/siteConfig";
@@ -90,7 +91,9 @@ export default async function BlogDetailPageEn({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: blog.titleEn,
-    image: blog.image ? [blog.image] : undefined,
+    image: blog.image
+      ? [/^https?:/.test(blog.image) ? blog.image : `${siteConfig.domain.url}${blog.image}`]
+      : undefined,
     datePublished: blog.createdAt.toISOString(),
     dateModified: blog.updatedAt.toISOString(),
     author: { "@type": "Person", name: siteConfig.brand.founderName },
@@ -130,7 +133,7 @@ export default async function BlogDetailPageEn({
           <span className="mx-1.5">/</span>
           <span className="text-gray-700 font-medium">{blog.titleEn}</span>
         </nav>
-        {blog.image && blog.image.startsWith("/") && (
+        {isShowableImage(blog.image) && (
           <div className="relative w-full h-64 rounded-xl overflow-hidden mb-6">
             <Image
               src={blog.image}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { isShowableImage } from "@/lib/blogImage";
 type Blog = {
   id: number;
   slug: string;
@@ -26,7 +27,7 @@ export default function BlogSection({ blogs }: { blogs: Blog[] }) {
               href={`/blog/${blog.slug}`}
               className="flex flex-col h-full bg-white rounded-2xl shadow-sm border border-green-100 overflow-hidden group transition-all duration-500 ease-out hover:shadow-md hover:border-green-200"
             >
-              {blog.image && blog.image.startsWith("/") && (
+              {isShowableImage(blog.image) && (
                 <div className="relative w-full h-48 overflow-hidden">
                   <Image
                     src={blog.image}
