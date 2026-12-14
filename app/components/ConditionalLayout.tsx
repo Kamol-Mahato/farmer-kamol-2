@@ -64,6 +64,9 @@ export default function ConditionalLayout({
   // ✅ order/cart পেজে customer আগেই কনফার্ম — live chat + WhatsApp দুটোই লুকাবে
   const hideContactButtons = hideFloatingCart;
 
+  // ✅ মোবাইলে অর্ডার/কার্ট পেজে ফুটার লুকাবে (কনফার্ম বাটন যেন ঢাকা না পড়ে), পিসিতে থাকবে
+  const hideFooterOnMobile = hideFloatingCart;
+
   // ✅ invest-related পেজে cart + live chat লুকাবে — শুধু WhatsApp থাকবে
   const isInvestPage =
     pathname === "/invest" ||
@@ -82,7 +85,9 @@ export default function ConditionalLayout({
       {!isInvestPage && !hideContactButtons && <ChatWidget />}
       <div className="h-[76px]" />
       <main className="flex-grow">{children}</main>
-      <Footer />
+      <div className={hideFooterOnMobile ? "hidden md:block mt-auto" : "mt-auto"}>
+        <Footer />
+      </div>
       <MobileBottomNav />
       <div className="h-16 md:hidden" />
     </MobileMenuProvider>
