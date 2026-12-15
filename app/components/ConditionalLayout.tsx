@@ -48,7 +48,10 @@ export default function ConditionalLayout({
     pathname.startsWith("/admin") ||
     pathname.startsWith("/agent") ||
     pathname === "/me" ||
-    pathname.startsWith("/me/");
+    pathname.startsWith("/me/") ||
+    // ✅ /development পেজের নিজস্ব হেডার-ফুটার আছে, Farmer Kamol-এর নেভবার/ফুটার লাগবে না
+    pathname === "/development" ||
+    pathname === "/en/development";
 
   if (isPanelRoute) {
     return <main className="flex-grow">{children}</main>;
