@@ -241,7 +241,7 @@ function PlanCard({
     <article
       className={`relative flex flex-col h-full rounded-2xl overflow-hidden bg-white text-slate-800 animate-fadeIn transition-all duration-300 hover:-translate-y-1 ${
         plan.featured
-          ? "ring-2 ring-blue-500 shadow-[0_0_44px_-10px_rgba(59,130,246,0.6)]"
+          ? "ring-2 ring-blue-500/70 shadow-[0_0_44px_-14px_rgba(59,130,246,0.3)]"
           : "ring-1 ring-slate-700 shadow-xl"
       }`}
     >
@@ -249,7 +249,7 @@ function PlanCard({
       <div
         className={`px-6 pt-8 pb-6 text-center text-white ${
           plan.featured
-            ? "bg-gradient-to-br from-blue-600 to-blue-500"
+            ? "bg-gradient-to-br from-[#1E3A8A] to-[#172554]"
             : "bg-slate-800"
         }`}
       >
@@ -323,7 +323,7 @@ function PlanCard({
           rel="noopener noreferrer"
           className={`mt-4 flex items-center justify-center gap-2 w-full rounded-xl py-3 font-bold text-white transition ${
             plan.featured
-              ? "bg-blue-600 hover:bg-blue-500"
+              ? "bg-[#1E3A8A] hover:bg-[#1E40AF]"
               : "bg-slate-900 hover:bg-slate-700"
           }`}
         >
@@ -373,7 +373,7 @@ export default function DevelopmentContent({
               href={`https://wa.me/${whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-sm font-bold bg-blue-500 hover:bg-blue-400 text-white transition"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-sm font-bold bg-blue-700 hover:bg-blue-600 text-white transition"
             >
               <MessageCircle className="w-4 h-4" />
               WhatsApp
@@ -402,7 +402,7 @@ export default function DevelopmentContent({
           className="absolute -top-40 left-1/2 -translate-x-1/2 w-[640px] h-[640px] rounded-full pointer-events-none"
           style={{
             background:
-              "radial-gradient(circle, rgba(59,130,246,0.22), transparent 65%)",
+              "radial-gradient(circle, rgba(59,130,246,0.12), transparent 65%)",
           }}
         />
 
@@ -441,7 +441,7 @@ export default function DevelopmentContent({
 
             <a
               href="#packages"
-              className="mt-8 inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
+              className="mt-8 inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
             >
               View packages
               <ArrowRight className="w-4 h-4" />
@@ -455,7 +455,7 @@ export default function DevelopmentContent({
               className="absolute -inset-4 rounded-3xl blur-2xl opacity-40"
               style={{
                 background:
-                  "linear-gradient(135deg, rgba(59,130,246,0.5), rgba(14,165,233,0.2))",
+                  "linear-gradient(135deg, rgba(59,130,246,0.25), rgba(14,165,233,0.1))",
               }}
             />
             <div className="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shadow-2xl">
@@ -524,7 +524,7 @@ export default function DevelopmentContent({
                 onClick={() => setTab(t.key)}
                 className={`px-4 md:px-6 py-2.5 rounded-lg text-sm md:text-base font-bold transition ${
                   tab === t.key
-                    ? "bg-blue-500 text-white shadow"
+                    ? "bg-blue-700 text-white shadow"
                     : "text-slate-300 hover:bg-white/5"
                 }`}
               >
@@ -562,7 +562,7 @@ export default function DevelopmentContent({
             {WHY.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 80} className="h-full">
                 <div className="group h-full bg-slate-800/50 rounded-2xl p-6 border border-slate-700/70 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/50">
-                  <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4 group-hover:bg-blue-500 group-hover:text-white transition">
+                  <div className="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4 group-hover:bg-blue-700 group-hover:text-white transition">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-bold text-white text-lg">{title}</h3>
@@ -635,10 +635,10 @@ export default function DevelopmentContent({
       </section>
 
       {/* ── CTA ── */}
-      <section className="bg-gradient-to-br from-blue-700 via-blue-600 to-sky-500 text-white py-14 md:py-16">
+      <section className="bg-gradient-to-br from-[#0B1B3F] via-[#10265A] to-[#0F172A] border-y border-blue-500/20 text-white py-14 md:py-16">
         <Reveal className="max-w-2xl mx-auto px-4 text-center">
           <h2 className="text-2xl md:text-3xl font-bold">Which package is right for your business?</h2>
-          <p className="mt-3 text-blue-50/90">Talk to us — we will recommend the right package after hearing your needs.</p>
+          <p className="mt-3 text-slate-300">Talk to us — we will recommend the right package after hearing your needs.</p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href={`https://wa.me/${whatsapp}`}
@@ -652,7 +652,7 @@ export default function DevelopmentContent({
             </a>
             <a
               href={`tel:${phone}`}
-              className="inline-flex items-center justify-center gap-2 bg-slate-900/30 hover:bg-slate-900/50 border border-white/30 font-bold px-6 py-3 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/20 font-bold px-6 py-3 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
             >
               <Phone className="w-5 h-5" />
               {phoneDisplay}
