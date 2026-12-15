@@ -35,7 +35,7 @@ export const siteConfig = {
   domain: {
     url: "https://farmerkamol.com",
     host: "farmerkamol.com",
-    ogImage: "/uploads/og-image.jpg",
+    ogImage: "/uploads/og-image-v2.jpg",
     logo: "/uploads/logo.png",
   },
 

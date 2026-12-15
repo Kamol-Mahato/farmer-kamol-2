@@ -471,7 +471,7 @@ export default function DevelopmentContent({
                 </div>
               </div>
               <Image
-                src="/uploads/og-image.jpg"
+                src="/uploads/og-image-v2.jpg"
                 alt="farmerkamol.com homepage"
                 width={1200}
                 height={630}
