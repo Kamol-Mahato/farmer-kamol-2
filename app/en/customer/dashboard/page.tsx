@@ -1,25 +1,86 @@
 "use client";
+
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { ShoppingBag, Truck, UserCog, Sprout, Package } from "lucide-react";
 import { generateCustomId } from "@/lib/orderIdUtils";
 
 interface OrderItem {
   id: number;
   quantity: number;
-  product: { name: string; unit: string };
+  product: { name: string; nameEn?: string | null; unit: string };
 }
-interface CourierSummary {
-  courierStatus: string;
-}
+
 interface Order {
   id: number;
   createdAt: string;
   finalCodAmount: number;
   orderStatus: string;
   dailySeq: number;
-  courierSummary: CourierSummary | null;
+  courierSummary: { courierStatus: string } | null;
   orderItems: OrderItem[];
+}
+
+const STATUS_LABEL: Record<string, string> = {
+  PENDING: "Pending",
+  CONFIRMED: "Confirmed",
+  DELIVERY_ONGOING: "Out for Delivery",
+  DELIVERED: "Delivered",
+  PAID_RETURN: "Paid Return",
+  PARTIAL_DELIVERY: "Partial Delivery",
+  RETURNED: "Returned",
+  CANCELLED: "Cancelled",
+  REFUNDED: "Refunded",
+  LOST: "Lost",
+  DAMAGED: "Damaged",
+};
+
+const STATUS_COLOR: Record<string, string> = {
+  PENDING: "bg-yellow-50 text-yellow-800 border-yellow-200",
+  CONFIRMED: "bg-blue-50 text-blue-700 border-blue-200",
+  DELIVERY_ONGOING: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  DELIVERED: "bg-green-50 text-green-700 border-green-200",
+  PAID_RETURN: "bg-orange-50 text-orange-700 border-orange-200",
+  PARTIAL_DELIVERY: "bg-orange-50 text-orange-700 border-orange-200",
+  RETURNED: "bg-red-50 text-red-700 border-red-200",
+  CANCELLED: "bg-red-50 text-red-700 border-red-200",
+  REFUNDED: "bg-gray-50 text-gray-700 border-gray-200",
+  LOST: "bg-red-50 text-red-700 border-red-200",
+  DAMAGED: "bg-red-50 text-red-700 border-red-200",
+};
+
+const productName = (item: OrderItem) => item.product.nameEn || item.product.name;
+
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+function StatusBadge({ status }: { status: string }) {
+  return (
+    <span
+      className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-bold ${
+        STATUS_COLOR[status] || "bg-gray-50 text-gray-700 border-gray-200"
+      }`}
+    >
+      {STATUS_LABEL[status] || status}
+    </span>
+  );
+}
+
+// কুরিয়ারের নাম শুধু ডেলিভারি চলাকালীন দেখাবে
+function CourierTag({ order }: { order: Order }) {
+  if (order.orderStatus !== "DELIVERY_ONGOING" || !order.courierSummary) {
+    return null;
+  }
+  return (
+    <span className="mt-1.5 flex items-center gap-1 text-xs font-bold text-orange-700">
+      <Truck size={13} /> {order.courierSummary.courierStatus}
+    </span>
+  );
 }
 
 export default function CustomerDashboardEn() {
@@ -44,153 +105,171 @@ export default function CustomerDashboardEn() {
       router.replace("/en/login");
       return;
     }
-    const userObj = JSON.parse(storedUser);
-    setCustomer(userObj);
+    setCustomer(JSON.parse(storedUser));
 
     async function fetchCustomerOrders() {
       try {
         const res = await fetch(`/api/customer/orders`);
-        const myOrders: Order[] = await res.json();
-        if (res.ok) {
-          setOrders(myOrders);
-        } else {
+        if (!res.ok) {
           router.replace("/en/login");
+          return;
         }
+        setOrders(await res.json());
       } catch (error) {
         console.error("Order load failed", error);
       } finally {
         setLoading(false);
       }
     }
+
     fetchCustomerOrders();
   }, [router]);
 
   if (loading)
     return (
-      <div className="text-center py-20 text-gray-500 font-medium">
+      <div className="min-h-[60vh] text-center py-20 text-gray-600 font-medium">
         Loading your dashboard...
       </div>
     );
 
+  const actions = [
+    { href: "/en/shop", label: "Order Now", Icon: ShoppingBag, primary: true },
+    { href: "/en/track", label: "Track", Icon: Truck },
+    { href: "/en/customer/settings", label: "My Info", Icon: UserCog },
+    ...(showInvestor
+      ? [{ href: "/en/customer/investor", label: "Invest", Icon: Sprout }]
+      : []),
+  ];
+
   return (
-    <div className="max-w-5xl mx-auto px-4 py-12">
-      <div className="bg-green-50 rounded-2xl p-6 mb-8 border border-green-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-green-800">
-            Welcome, {customer?.name}!
-          </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Welcome to your account. Track your order status live from here.
-          </p>
-        </div>
-        <div className="flex gap-2">
+    <div className="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-8">
+      {/* প্রোফাইল কার্ড */}
+      <div className="rounded-2xl bg-green-800 p-4 sm:p-6 text-white">
+        <h1 className="text-lg sm:text-2xl font-bold break-words">
+          Welcome, {customer?.name}!
+        </h1>
+        <p className="mt-1 text-sm text-green-100">
+          Check the status of your orders here.
+        </p>
+      </div>
+
+      {/* অ্যাকশন বাটন */}
+      <nav
+        className={`mt-3 grid gap-2 sm:gap-3 ${
+          actions.length === 4 ? "grid-cols-4" : "grid-cols-3"
+        }`}
+      >
+        {actions.map(({ href, label, Icon, primary }) => (
           <Link
-            href="/en/customer/settings"
-            className="bg-white text-green-800 border border-green-200 px-5 py-2.5 rounded-xl font-bold text-sm text-center hover:bg-green-50 transition"
-          >
-            ⚙️ My Info
-          </Link>
-          <Link
-            href="/en/customer/investor"
-            className={`bg-white text-green-800 border border-green-200 px-5 py-2.5 rounded-xl font-bold text-sm text-center hover:bg-green-50 transition ${
-              showInvestor ? "" : "hidden"
+            key={href}
+            href={href}
+            className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 rounded-xl border px-1 py-3 text-center text-xs sm:text-sm font-bold leading-tight transition ${
+              primary
+                ? "bg-green-700 border-green-700 text-white hover:bg-green-600"
+                : "bg-white border-green-200 text-green-800 hover:bg-green-50"
             }`}
           >
-            🌱 Investor
+            <Icon size={20} className="shrink-0" />
+            <span>{label}</span>
           </Link>
+        ))}
+      </nav>
+
+      <h2 className="mt-5 mb-3 text-base sm:text-xl font-bold text-gray-900">
+        My Orders ({orders.length})
+      </h2>
+
+      {orders.length === 0 ? (
+        <div className="rounded-2xl border border-gray-200 bg-white px-4 py-8 text-center">
+          <Package size={32} className="mx-auto text-green-700" />
+          <p className="mt-2 font-medium text-gray-700">You haven't placed any orders yet.</p>
           <Link
             href="/en/shop"
-            className="bg-green-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm text-center hover:bg-green-600 transition"
+            className="mt-4 inline-block rounded-xl bg-green-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-green-600"
           >
-            🛒 Order New Products
+            Order Now
           </Link>
         </div>
-      </div>
-      <h2 className="text-xl font-bold text-gray-800 mb-6">My Order History</h2>
-      <div className="bg-white rounded-xl shadow overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm text-gray-500">
-            <thead className="bg-gray-50 text-xs uppercase text-gray-700 border-b">
-              <tr>
-                <th className="px-6 py-4 font-medium">Order ID</th>
-                <th className="px-6 py-4 font-medium">Products</th>
-                <th className="px-6 py-4 font-medium">Total Bill</th>
-                <th className="px-6 py-4 font-medium">Order Status</th>
-                <th className="px-6 py-4 font-medium">
-                  Courier Tracking (3PL)
-                </th>
-                <th className="px-6 py-4 font-medium">Date</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {orders.length === 0 ? (
+      ) : (
+        <>
+          {/* মোবাইল: অর্ডার কার্ড */}
+          <ul className="space-y-3 md:hidden">
+            {orders.map((order) => (
+              <li
+                key={order.id}
+                className="rounded-2xl border border-gray-200 bg-white p-3.5 shadow-sm"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-gray-900 break-all">
+                      {generateCustomId(order.createdAt, order.dailySeq)}
+                    </p>
+                    <p className="text-xs text-gray-600">
+                      {formatDate(order.createdAt)}
+                    </p>
+                  </div>
+                  <StatusBadge status={order.orderStatus} />
+                </div>
+                <div className="my-2.5 border-y border-gray-100 py-2 text-sm font-medium text-gray-800">
+                  {order.orderItems.map((item) => (
+                    <p key={item.id}>
+                      {productName(item)} × {item.quantity}
+                    </p>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Total Bill</span>
+                  <span className="text-base font-bold text-green-700">
+                    ৳ {order.finalCodAmount}
+                  </span>
+                </div>
+                <CourierTag order={order} />
+              </li>
+            ))}
+          </ul>
+
+          {/* পিসি: টেবিল */}
+          <div className="hidden md:block overflow-x-auto rounded-xl border border-gray-200 bg-white">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-gray-50 text-xs uppercase text-gray-700 border-b">
                 <tr>
-                  <td
-                    colSpan={6}
-                    className="text-center py-12 text-gray-500 font-medium"
-                  >
-                    You haven't placed any orders yet.
-                  </td>
+                  <th className="px-4 py-3">Order ID</th>
+                  <th className="px-4 py-3">Products</th>
+                  <th className="px-4 py-3">Total Bill</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3">Date</th>
                 </tr>
-              ) : (
-                orders.map((order) => (
-                  <tr key={order.id} className="hover:bg-gray-50/50 transition">
-                    <td className="px-6 py-4 font-bold text-gray-900 tracking-wider">
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {orders.map((order) => (
+                  <tr key={order.id} className="hover:bg-gray-50">
+                    <td className="px-4 py-3 font-bold text-gray-900">
                       {generateCustomId(order.createdAt, order.dailySeq)}
                     </td>
-                    <td className="px-6 py-4 text-gray-700">
+                    <td className="px-4 py-3 font-medium text-gray-800">
                       {order.orderItems.map((item) => (
-                        <div key={item.id} className="font-medium">
-                          {item.product.name} × {item.quantity}
+                        <div key={item.id}>
+                          {productName(item)} × {item.quantity}
                         </div>
                       ))}
                     </td>
-                    <td className="px-6 py-4 font-bold text-green-700">
+                    <td className="px-4 py-3 font-bold text-green-700 whitespace-nowrap">
                       ৳ {order.finalCodAmount}
                     </td>
-                    <td className="px-6 py-4">
-                      <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                          order.orderStatus === "PENDING"
-                            ? "bg-yellow-50 text-yellow-700"
-                            : order.orderStatus === "SHIPPED"
-                              ? "bg-blue-50 text-blue-700"
-                              : order.orderStatus === "DELIVERED"
-                                ? "bg-green-50 text-green-700"
-                                : "bg-red-50 text-red-700"
-                        }`}
-                      >
-                        {order.orderStatus === "PENDING"
-                          ? "Pending"
-                          : order.orderStatus === "SHIPPED"
-                            ? "Shipped"
-                            : order.orderStatus === "DELIVERED"
-                              ? "Delivered"
-                              : "Cancelled"}
-                      </span>
+                    <td className="px-4 py-3">
+                      <StatusBadge status={order.orderStatus} />
+                      <CourierTag order={order} />
                     </td>
-                    <td className="px-6 py-4">
-                      {order.courierSummary &&
-                      order.orderStatus === "SHIPPED" ? (
-                        <span className="text-xs font-bold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-lg border border-orange-100">
-                          🚚 {order.courierSummary.courierStatus}
-                        </span>
-                      ) : (
-                        <span className="text-xs text-gray-500 font-medium">
-                          —
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-6 py-4 text-xs text-gray-500">
-                      {new Date(order.createdAt).toLocaleDateString("en-US")}
+                    <td className="px-4 py-3 text-gray-600 whitespace-nowrap">
+                      {formatDate(order.createdAt)}
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
     </div>
   );
 }
