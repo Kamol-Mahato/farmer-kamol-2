@@ -132,14 +132,13 @@ export default function CustomerDashboard() {
       </div>
     );
 
-  const actions = [
-    { href: "/shop", label: "অর্ডার করুন", Icon: ShoppingBag, primary: true },
-    { href: "/track", label: "ট্র্যাক", Icon: Truck },
-    { href: "/customer/settings", label: "আমার তথ্য", Icon: UserCog },
-    ...(showInvestor
-      ? [{ href: "/customer/investor", label: "বিনিয়োগ", Icon: Sprout }]
-      : []),
-  ];
+    const actions = [
+      { href: "/shop", label: "অর্ডার করুন", Icon: ShoppingBag, primary: true },
+      { href: "/customer/settings", label: "আমার তথ্য", Icon: UserCog },
+      ...(showInvestor
+        ? [{ href: "/customer/investor", label: "বিনিয়োগ", Icon: Sprout }]
+        : []),
+    ];
 
   return (
     <div className="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-8">

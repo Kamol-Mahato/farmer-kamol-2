@@ -127,6 +127,7 @@ function OrderForm() {
         setForm((prev) => ({
           ...prev,
           name: data.name || prev.name,
+          phone: data.phone || prev.phone,
           district: data.district || prev.district,
           upazila: data.upazila || prev.upazila,
           address: data.address || prev.address,

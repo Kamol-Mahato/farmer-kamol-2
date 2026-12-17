@@ -134,7 +134,6 @@ export default function CustomerDashboardEn() {
 
   const actions = [
     { href: "/en/shop", label: "Order Now", Icon: ShoppingBag, primary: true },
-    { href: "/en/track", label: "Track", Icon: Truck },
     { href: "/en/customer/settings", label: "My Info", Icon: UserCog },
     ...(showInvestor
       ? [{ href: "/en/customer/investor", label: "Invest", Icon: Sprout }]
