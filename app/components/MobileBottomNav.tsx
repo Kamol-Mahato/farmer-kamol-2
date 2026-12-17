@@ -149,8 +149,16 @@ export default function MobileBottomNav() {
         </button>
 
         <Link
-          href={href("/track")}
-          className={`flex flex-col items-center text-xs gap-1 px-3 py-1 ${isActive(href("/track")) ? "text-yellow-400" : "text-white"}`}
+          href={
+            user
+              ? href("/customer/dashboard")
+              : href("/track")
+          }
+          className={`flex flex-col items-center text-xs gap-1 px-3 py-1 ${
+            user
+              ? (pathname?.includes("/customer/dashboard") ? "text-yellow-400" : "text-white")
+              : (isActive(href("/track")) ? "text-yellow-400" : "text-white")
+          }`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

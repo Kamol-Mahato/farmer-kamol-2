@@ -37,17 +37,17 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 const STATUS_COLOR: Record<string, string> = {
-  PENDING: "bg-yellow-50 text-yellow-800 border-yellow-200",
-  CONFIRMED: "bg-blue-50 text-blue-700 border-blue-200",
-  DELIVERY_ONGOING: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  DELIVERED: "bg-green-50 text-green-700 border-green-200",
-  PAID_RETURN: "bg-orange-50 text-orange-700 border-orange-200",
-  PARTIAL_DELIVERY: "bg-orange-50 text-orange-700 border-orange-200",
-  RETURNED: "bg-red-50 text-red-700 border-red-200",
-  CANCELLED: "bg-red-50 text-red-700 border-red-200",
-  REFUNDED: "bg-gray-50 text-gray-700 border-gray-200",
-  LOST: "bg-red-50 text-red-700 border-red-200",
-  DAMAGED: "bg-red-50 text-red-700 border-red-200",
+  PENDING: "bg-yellow-500 text-white border-yellow-600",
+  CONFIRMED: "bg-blue-600 text-white border-blue-700",
+  DELIVERY_ONGOING: "bg-indigo-600 text-white border-indigo-700",
+  DELIVERED: "bg-green-600 text-white border-green-700",
+  PAID_RETURN: "bg-orange-500 text-white border-orange-600",
+  PARTIAL_DELIVERY: "bg-orange-500 text-white border-orange-600",
+  RETURNED: "bg-red-600 text-white border-red-700",
+  CANCELLED: "bg-red-600 text-white border-red-700",
+  REFUNDED: "bg-gray-600 text-white border-gray-700",
+  LOST: "bg-red-600 text-white border-red-700",
+  DAMAGED: "bg-red-600 text-white border-red-700",
 };
 
 const productName = (item: OrderItem) => item.product.name;
@@ -194,9 +194,10 @@ export default function CustomerDashboard() {
           {/* মোবাইল: অর্ডার কার্ড */}
           <ul className="space-y-3 md:hidden">
             {orders.map((order) => (
-              <li
-                key={order.id}
-                className="rounded-2xl border border-gray-200 bg-white p-3.5 shadow-sm"
+              <li key={order.id}>
+              <Link
+                href={`/customer/orders/${order.id}`}
+                className="block rounded-2xl border border-gray-200 bg-white p-3.5 shadow-sm active:scale-[0.99] transition hover:border-green-300 hover:shadow-md"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -223,6 +224,7 @@ export default function CustomerDashboard() {
                   </span>
                 </div>
                 <CourierTag order={order} />
+                </Link>
               </li>
             ))}
           </ul>
@@ -241,7 +243,11 @@ export default function CustomerDashboard() {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {orders.map((order) => (
-                  <tr key={order.id} className="hover:bg-gray-50">
+                  <tr
+                  key={order.id}
+                  className="hover:bg-green-50 cursor-pointer"
+                  onClick={() => router.push(`/customer/orders/${order.id}`)}
+                >
                     <td className="px-4 py-3 font-bold text-gray-900">
                       {generateCustomId(order.createdAt, order.dailySeq)}
                     </td>

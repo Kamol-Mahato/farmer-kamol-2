@@ -116,8 +116,8 @@ export default function FloatingCartButton() {
       if (reshowTimer.current) clearTimeout(reshowTimer.current);
     };
   }, []);
-  // ✅ এখন সব পাবলিক পেজে দেখাবে (home-only restriction তোলা হয়েছে)
-  if (cartCount === 0 && dismissed) return null;
+  // 0 item হলে সম্পূর্ণ hide; dismiss শুধু extra safety
+  if (cartCount === 0) return null;
   return (
     <div ref={wrapperRef} className="fixed right-0 top-1/2 z-[60]">
       <div
