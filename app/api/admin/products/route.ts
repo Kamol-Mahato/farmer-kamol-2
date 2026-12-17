@@ -7,6 +7,7 @@ import { sendPushToCustomers } from "@/lib/webpush";
 import { submitUrls } from "@/lib/indexnow";
 import { siteConfig } from "@/lib/siteConfig";
 import { normalizeSizes } from "@/lib/productSizes";
+import { parseVideoUrl } from "@/lib/videoUrl";
 
 export async function GET() {
   const isAuthorized = await verifyAdminOrAgent();
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
       nameBanglish,
       description,
       descriptionEn,
+      videoUrl,
       discountPrice,
       categoryId,
       pricePerUnit,
@@ -88,6 +90,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "স্টক পরিমাণ আবশ্যক" }, { status: 400 });
     }
 
+    const video = parseVideoUrl(videoUrl);
+    if (!video.ok) {
+      return NextResponse.json({ error: "সঠিক YouTube লিংক দিন" }, { status: 400 });
+    }
+
     const sizeResult = normalizeSizes(sizes);
 
     if (sizeResult.ok === false) {
@@ -104,6 +111,7 @@ export async function POST(request: Request) {
         nameEn: nameEn || null,
         slugEn: slugEn || null,
         nameBanglish: nameBanglish || null,
+        videoUrl: video.url,
         description: description ? sanitizeHtml(description) : description,
         descriptionEn: descriptionEn ? sanitizeHtml(descriptionEn) : null,
         categoryId: categoryId || null,

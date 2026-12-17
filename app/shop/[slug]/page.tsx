@@ -288,6 +288,7 @@ export default async function ProductDetailPage({
                     basePrice: product.pricePerUnit,
                     baseDiscountPrice: product.discountPrice,
                     sizes: product.sizes,
+                    videoUrl: product.videoUrl,
                   }}
                   mainImage={mainImage}
                 >

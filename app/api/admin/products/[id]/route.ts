@@ -6,6 +6,7 @@ import { verifyAdminOrAgent } from "@/lib/adminAuth";
 import { submitUrls } from "@/lib/indexnow";
 import { siteConfig } from "@/lib/siteConfig";
 import { normalizeSizes } from "@/lib/productSizes";
+import { parseVideoUrl } from "@/lib/videoUrl";
 
 export async function GET(
   req: NextRequest,
@@ -50,6 +51,10 @@ export async function PUT(
   try {
     const { id } = await params;
     const body = await req.json();
+    const video = parseVideoUrl(body.videoUrl);
+    if (!video.ok) {
+      return NextResponse.json({ error: "সঠিক YouTube লিংক দিন" }, { status: 400 });
+    }
     const sizeResult = normalizeSizes(body.sizes);
     if (sizeResult.ok === false) {
       return NextResponse.json({ error: sizeResult.error }, { status: 400 });
@@ -63,6 +68,7 @@ export async function PUT(
         nameEn: body.nameEn || null,
         slugEn: body.slugEn || null,
         nameBanglish: body.nameBanglish || null,
+        videoUrl: video.url,
         description: body.description
           ? sanitizeHtml(body.description)
           : body.description,

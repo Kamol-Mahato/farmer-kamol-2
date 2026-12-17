@@ -205,12 +205,14 @@ export default async function LandingPage({
                     key={product.id}
                     product={product}
                     deliveryMode={deliveryMode}
+                    showVideo
                   />
                 ) : (
                   <ProductCard
                     key={product.id}
                     product={product}
                     deliveryMode={deliveryMode}
+                    showVideo
                   />
                 ),
               )}

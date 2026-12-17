@@ -13,6 +13,7 @@ type Props = {
   sizeLabel: string;
   price: number;
   children?: React.ReactNode;
+  videoHref?: string | null;
 };
 
 export default function ProductButtons({
@@ -26,6 +27,7 @@ export default function ProductButtons({
   sizeLabel,
   price,
   children,
+  videoHref,
 }: Props) {
   const isEn = locale === "en";
   const topRef = useRef<HTMLDivElement>(null);
@@ -113,18 +115,34 @@ export default function ProductButtons({
     );
   };
 
+  const withVideo = () => (
+    <div className="flex flex-col lg:flex-row gap-3">
+      <div className="lg:flex-[2]">{row(false)}</div>
+      {videoHref && (
+        <a
+          href={videoHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="lg:flex-1 py-3 px-2 rounded-xl font-bold text-sm flex items-center justify-center text-center border-2 border-red-600 text-red-600 hover:bg-red-50 active:scale-95 transition"
+        >
+          {isEn ? "▶ See how it's made" : "▶ কীভাবে তৈরি হয় দেখুন"}
+        </a>
+      )}
+    </div>
+  );
+
   return (
     <div>
       {/* উপরের বাটন */}
       <div ref={topRef} className="mb-5">
-        {row(false)}
+        {withVideo()}
       </div>
 
       {/* বিবরণ */}
       {children}
 
       {/* নিচের বাটন */}
-      <div ref={bottomRef}>{row(false)}</div>
+      <div ref={bottomRef}>{withVideo()}</div>
 
       {/* মোবাইল স্টিকি বার */}
       <div

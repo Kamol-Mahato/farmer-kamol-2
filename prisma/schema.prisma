@@ -122,6 +122,7 @@ model Product {
   nameEn              String?
   slugEn              String?                  @unique
   isTopSeller         Boolean                  @default(false)
+  videoUrl            String?
   homeOrder           Int?
   orderItems          OrderItem[]
   category            Category?                @relation(fields: [categoryId], references: [id])

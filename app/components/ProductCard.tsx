@@ -21,6 +21,7 @@ type Product = {
   images: { imageUrl: string }[];
   category: { name: string } | null;
   sizes?: PublicSize[];
+  videoUrl?: string | null;
 };
 
 type DeliveryChargeMode = "NORMAL" | "FREE" | "HALF";
@@ -81,9 +82,11 @@ function buildWhatsAppLink(productName: string) {
 export default function ProductCard({
   product,
   deliveryMode = "NORMAL",
+  showVideo = false,
 }: {
   product: Product;
   deliveryMode?: DeliveryChargeMode;
+  showVideo?: boolean;
 }) {
   const pathname = usePathname();
   const locale = getLocaleFromPath(pathname);
@@ -382,6 +385,16 @@ export default function ProductCard({
               অর্ডার করুন
             </Link>
           </div>
+        )}
+        {showVideo && product.videoUrl && (
+          <a
+            href={product.videoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 w-full py-2 rounded-xl font-bold text-xs md:text-sm flex items-center justify-center border-2 border-red-600 text-red-600 hover:bg-red-50 transition"
+          >
+            ▶ ভিডিও দেখুন
+          </a>
         )}
       </div>
     </div>

@@ -15,6 +15,7 @@ type Product = {
   basePrice?: number;
   baseDiscountPrice?: number | null;
   sizes?: PublicSize[];
+  videoUrl?: string | null;
 };
 
 // ✅ একই toast logic যা ProductCard এ আছে
@@ -171,6 +172,7 @@ export default function ProductActions({
         onAddToCart={handleAddToCart}
         sizeLabel={choice.label}
         price={shownPrice}
+        videoHref={product.videoUrl}
       >
         {children}
       </ProductButtons>

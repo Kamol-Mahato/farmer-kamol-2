@@ -30,6 +30,7 @@ export default function NewProductPage() {
     nameBanglish: "",
     description: "",
     descriptionEn: "",
+    videoUrl: "",
     categoryId: "",
     pricePerUnit: "",
     discountPrice: "",
@@ -348,6 +349,20 @@ export default function NewProductPage() {
             value={form.description}
             onChange={handleChange}
             rows={4}
+            className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-green-500"
+          />
+        </div>
+
+        <div className="mb-6">
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            ভিডিও লিংক (YouTube)
+          </label>
+          <input
+            type="url"
+            name="videoUrl"
+            value={form.videoUrl}
+            onChange={handleChange}
+            placeholder="https://youtu.be/..."
             className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-green-500"
           />
         </div>

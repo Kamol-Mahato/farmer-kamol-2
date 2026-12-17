@@ -25,6 +25,7 @@ export default function EditProductPage({
     nameBanglish: "",
     description: "",
     descriptionEn: "",
+    videoUrl: "",
     categoryId: "",
     pricePerUnit: "",
     discountPrice: "",
@@ -82,6 +83,7 @@ export default function EditProductPage({
           nameBanglish: data.nameBanglish || "",
           description: data.description || "",
           descriptionEn: data.descriptionEn || "",
+          videoUrl: data.videoUrl || "",
           categoryId: data.categoryId?.toString() || "",
           pricePerUnit: data.pricePerUnit?.toString() || "",
           discountPrice: data.discountPrice?.toString() || "",
@@ -299,6 +301,20 @@ export default function EditProductPage({
             className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-green-500"
           />
         </div>
+        <div className="mb-6">
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            ভিডিও লিংক (YouTube)
+          </label>
+          <input
+            type="url"
+            name="videoUrl"
+            value={form.videoUrl}
+            onChange={handleChange}
+            placeholder="https://youtu.be/..."
+            className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-green-500"
+          />
+        </div>
+
         <div className="mb-6">
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Description (English)
