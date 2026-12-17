@@ -97,6 +97,7 @@ export default function FloatingCartButton() {
       const delta = scrollY - lastScrollY.current;
       lastScrollY.current = scrollY;
       target.current = Math.max(-18, Math.min(18, -delta * 0.6));
+      if (!rafId.current) rafId.current = requestAnimationFrame(animate);
     }
     function animate() {
       current.current += (target.current - current.current) * 0.12;
@@ -104,10 +105,12 @@ export default function FloatingCartButton() {
       if (wrapperRef.current) {
         wrapperRef.current.style.transform = `translateY(calc(-50% + ${current.current.toFixed(2)}px))`;
       }
-      rafId.current = requestAnimationFrame(animate);
+      // নড়াচড়া প্রায় থেমে গেলে লুপ বন্ধ
+      const moving =
+        Math.abs(current.current) > 0.05 || Math.abs(target.current) > 0.05;
+      rafId.current = moving ? requestAnimationFrame(animate) : null;
     }
     window.addEventListener("scroll", handleScroll, { passive: true });
-    rafId.current = requestAnimationFrame(animate);
     return () => {
       window.removeEventListener("cartUpdated", checkCart);
       window.removeEventListener("storage", checkCart);
@@ -119,7 +122,11 @@ export default function FloatingCartButton() {
   // 0 item হলে সম্পূর্ণ hide; dismiss শুধু extra safety
   if (cartCount === 0) return null;
   return (
-    <div ref={wrapperRef} className="fixed right-0 top-1/2 z-[60]">
+    <div
+      ref={wrapperRef}
+      className="fixed right-0 top-1/2 z-[60]"
+      style={{ transform: "translateY(-50%)" }}
+    >
       <div
         className={`relative transition-transform duration-500 ease-in-out ${
           cartCount === 0 ? "translate-x-[40%] md:translate-x-0" : "translate-x-0"

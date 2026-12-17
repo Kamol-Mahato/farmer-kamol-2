@@ -4,6 +4,7 @@ import {
   useContext,
   useState,
   useEffect,
+  useRef,
   ReactNode,
 } from "react";
 
@@ -21,12 +22,22 @@ const MobileMenuContext = createContext<MobileMenuContextType | undefined>(
 export function MobileMenuProvider({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const pushTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelPush = () => {
+    if (pushTimer.current) clearTimeout(pushTimer.current);
+    pushTimer.current = null;
+  };
+
   const openSidebar = () => {
     setMobileOpen(true);
-    window.history.pushState({ modal: "mobileSidebar" }, "");
+    cancelPush();
+    pushTimer.current = setTimeout(() => {
+      window.history.pushState({ modal: "mobileSidebar" }, "");
+    }, 100);
   };
 
   const closeSidebar = () => {
+    cancelPush();
     if (window.history.state?.modal === "mobileSidebar") {
       window.history.back();
     } else {
@@ -37,6 +48,7 @@ export function MobileMenuProvider({ children }: { children: ReactNode }) {
   // ✅ লিংকে ক্লিক করে নেভিগেট করার সময় ব্যবহার হবে — history.back() কল করে না,
   // যাতে Link এর নিজের নেভিগেশনের সাথে সংঘর্ষ না হয়
   const closeSidebarForNav = () => {
+    cancelPush();
     setMobileOpen(false);
   };
 

@@ -13,6 +13,7 @@ export default function DeferredAnalytics({ gaId }: { gaId: string }) {
 
   useEffect(() => {
     let done = false;
+    let later: ReturnType<typeof setTimeout> | undefined;
     const timer = setTimeout(go, 10000);
 
     function cleanup() {
@@ -23,13 +24,23 @@ export default function DeferredAnalytics({ gaId }: { gaId: string }) {
       if (done) return;
       done = true;
       cleanup();
-      setReady(true);
+      // ইন্টার‍্যাকশন শেষ হওয়ার পর, ব্রাউজার ফাঁকা হলে লোড (INP ভালো থাকে)
+      later = setTimeout(() => {
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(() => setReady(true), { timeout: 2000 });
+        } else {
+          setReady(true);
+        }
+      }, 1500);
     }
 
     EVENTS.forEach((e) =>
       window.addEventListener(e, go, { passive: true }),
     );
-    return cleanup;
+    return () => {
+      cleanup();
+      if (later) clearTimeout(later);
+    };
   }, []);
 
   if (!ready) return null;

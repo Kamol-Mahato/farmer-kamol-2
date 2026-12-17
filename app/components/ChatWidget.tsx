@@ -167,20 +167,17 @@ export default function ChatWidget() {
   }, []);
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const unlock = () => {
-      void unlockVisitorAudio();
+      timer = setTimeout(() => void unlockVisitorAudio(), 300);
     };
-    window.addEventListener("pointerdown", unlock, {
-      once: true,
-      capture: true,
-    });
-    window.addEventListener("touchstart", unlock, {
+    window.addEventListener("pointerup", unlock, {
       once: true,
       capture: true,
     });
     return () => {
-      window.removeEventListener("pointerdown", unlock, true);
-      window.removeEventListener("touchstart", unlock, true);
+      window.removeEventListener("pointerup", unlock, true);
+      if (timer) clearTimeout(timer);
     };
   }, []);
 
