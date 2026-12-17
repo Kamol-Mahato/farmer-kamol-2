@@ -123,7 +123,7 @@ export default function ProductButtons({
           href={videoHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="lg:flex-1 py-3 px-2 rounded-xl font-bold text-sm flex items-center justify-center text-center border-2 border-red-600 text-red-600 hover:bg-red-50 active:scale-95 transition"
+          className="lg:flex-1 py-3 px-2 rounded-xl font-bold text-sm flex items-center justify-center text-center border-2 border-green-600 text-green-700 hover:bg-green-50 active:scale-95 transition"
         >
           {isEn ? "▶ See how it's made" : "▶ কীভাবে তৈরি হয় দেখুন"}
         </a>

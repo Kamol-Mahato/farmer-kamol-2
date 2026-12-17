@@ -391,7 +391,7 @@ export default function ProductCard({
             href={product.videoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 w-full py-2 rounded-xl font-bold text-xs md:text-sm flex items-center justify-center border-2 border-red-600 text-red-600 hover:bg-red-50 transition"
+            className="mt-2 w-full py-2 rounded-xl font-bold text-xs md:text-sm flex items-center justify-center border-2 border-green-600 text-green-700 hover:bg-green-50 transition"
           >
             ▶ ভিডিও দেখুন
           </a>
