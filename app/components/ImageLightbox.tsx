@@ -1,4 +1,5 @@
 "use client";
+import { useBackToClose } from "@/app/components/useBackToClose";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 
@@ -21,6 +22,7 @@ export default function ImageLightbox({
   const count = images.length;
   const startX = useRef<number | null>(null);
   const current = images[index] ?? images[0];
+  useBackToClose(true, onClose);
 
   const prev = () => onIndexChange((index - 1 + count) % count);
   const next = () => onIndexChange((index + 1) % count);

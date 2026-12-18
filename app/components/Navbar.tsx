@@ -146,6 +146,10 @@ export default function Navbar() {
   const [cartCount, setCartCount] = useState<number>(0);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [authMenuOpen, setAuthMenuOpen] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  useEffect(() => {
+    if (!mobileOpen) setConfirmLogout(false);
+  }, [mobileOpen]);
 
   const authRef = useRef<HTMLDivElement>(null);
   const userRef = useRef<HTMLDivElement>(null);
@@ -408,6 +412,66 @@ export default function Navbar() {
               </div>
             );
           })}
+        </div>
+
+        {/* লগইন / আমার অ্যাকাউন্ট + লগআউট (নিশ্চিতকরণসহ) */}
+        <div className="mx-3 mt-1 mb-2">
+          {user ? (
+            <>
+              <Link
+                href={user.role === "ADMIN" ? href("/admin/products") : href("/customer/dashboard")}
+                onClick={() => closeSidebarForNav()}
+                className="flex items-center justify-center gap-2 rounded-2xl border-2 border-green-700 bg-white py-2.5 text-[15px] font-medium text-green-800 active:bg-green-50"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><circle cx="12" cy="8" r="4" /><path strokeLinecap="round" d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
+                {t.myAccount}
+              </Link>
+              {confirmLogout ? (
+                <div className="mt-2 rounded-2xl border border-[#e7e0c8] bg-white p-3 text-center">
+                  <p className="text-sm font-medium text-slate-800">
+                    {locale === "bn" ? "আপনি কি লগআউট করতে চান?" : "Do you want to log out?"}
+                  </p>
+                  <div className="mt-2 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setConfirmLogout(false)}
+                      className="flex-1 rounded-xl bg-green-700 py-2 text-sm font-medium text-white active:bg-green-800"
+                    >
+                      {locale === "bn" ? "থাকি" : "Stay"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setConfirmLogout(false);
+                        closeSidebar();
+                        handleLogout();
+                      }}
+                      className="flex-1 rounded-xl border border-red-300 py-2 text-sm font-medium text-red-700 active:bg-red-50"
+                    >
+                      {locale === "bn" ? "হ্যাঁ, লগআউট" : "Yes, log out"}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmLogout(true)}
+                  className="mt-1 w-full py-1.5 text-sm font-medium text-slate-700 underline underline-offset-2"
+                >
+                  {t.logout}
+                </button>
+              )}
+            </>
+          ) : (
+            <Link
+              href={href("/login")}
+              onClick={() => closeSidebarForNav()}
+              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-green-700 bg-white py-2.5 text-[15px] font-medium text-green-800 active:bg-green-50"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><circle cx="12" cy="8" r="4" /><path strokeLinecap="round" d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
+              {locale === "bn" ? "লগইন / রেজিস্টার" : "Login / Register"}
+            </Link>
+          )}
         </div>
 
         <a

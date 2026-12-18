@@ -8,6 +8,7 @@ import Footer from "./Footer";
 // FloatingCartButton এখন dynamic — উপরের dynamic() দেখো
 import { MobileMenuProvider } from "./MobileMenuContext";
 import MobileBottomNav from "./MobileBottomNav";
+import ScrollTopButton from "./ScrollTopButton";
 import AgentModeBanner from "./AgentModeBanner";
 import OrdersClosedGuard from "./OrdersClosedGuard";
 
@@ -92,6 +93,7 @@ export default function ConditionalLayout({
         <Footer />
       </div>
       <MobileBottomNav />
+      <ScrollTopButton />
       <div className="h-16 md:hidden" />
     </MobileMenuProvider>
   );

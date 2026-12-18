@@ -1,4 +1,5 @@
 "use client";
+import { useBackToClose } from "@/app/components/useBackToClose";
 import { useEffect, useRef, useState } from "react";
 import {
   Truck,
@@ -232,6 +233,7 @@ const projects = [
 export default function MeContent() {
   const cvUrl = "/cv/Kamol-Kumar-Mahato-CV.pdf";
   const [showCall, setShowCall] = useState(false);
+  useBackToClose(showCall, () => setShowCall(false));
   const [copied, setCopied] = useState(false);
 
   const copyNumber = async () => {

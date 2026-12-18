@@ -5,10 +5,11 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Website Development — Landing Page & Ecommerce | Kamol Kumar Mahato",
+      "Agriculture & Farm Website Development in Bangladesh | Kamol Kumar Mahato",
   },
   description:
-    "Professional landing page and full ecommerce website development. Packages, features and pricing at a glance.",
+    "Agriculture, farm and organic food website development in Bangladesh: landing pages and ecommerce sites by Kamol Kumar Mahato, farmer and developer.",
+  keywords: ["কৃষি ওয়েবসাইট তৈরি", "খামারের ওয়েবসাইট", "agriculture website development Bangladesh", "agro ecommerce website", "farm website design", "krishi website banate chai"],
   alternates: {
     canonical: "/en/development",
     languages: {

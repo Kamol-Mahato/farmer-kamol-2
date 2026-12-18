@@ -1,4 +1,5 @@
 "use client";
+import { useBackToClose } from "@/app/components/useBackToClose";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -18,6 +19,7 @@ type GalleryItem = {
 export default function GalleryCard({ item }: { item: GalleryItem }) {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
+  useBackToClose(open, () => setOpen(false));
   const touchX = useRef<number | null>(null);
   const total = item.images.length;
 

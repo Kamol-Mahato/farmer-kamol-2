@@ -20,6 +20,7 @@ import {
   Truck,
 } from "lucide-react";
 import Reveal from "../invest/Reveal";
+import LiveDemoHero from "./LiveDemoHero";
 
 /* ───────────── ডেটা / Data (প্যাকেজ, ফিচার ও দাম এখান থেকেই বদলাবেন) ───────────── */
 
@@ -191,6 +192,10 @@ const STEPS = [
 ];
 
 const FAQS = [
+  {
+    q: "কৃষি বা খামারের ওয়েবসাইট কে বানিয়ে দেয়?",
+    a: "কমল কুমার মাহাতো কৃষি ও খামার ব্যবসার ল্যান্ডিং পেজ এবং ই-কমার্স ওয়েবসাইট বানিয়ে দেন। farmerkamol.com তার নিজের খামারের সাইট, যা তিনি নিজেই বানিয়েছেন।",
+  },
   {
     q: "ল্যান্ডিং পেজ আর ই-কমার্স ওয়েবসাইটের পার্থক্য কী?",
     a: "ল্যান্ডিং পেজ একটা বা অল্প কয়েকটা পণ্য বিক্রির জন্য এক পেজের সাইট, যেখানে সরাসরি অর্ডার ফর্ম থাকে। ই-কমার্স ওয়েবসাইটে অনেক পণ্য, কার্ট, চেকআউট, কাস্টমার অ্যাকাউন্ট ও পূর্ণ অ্যাডমিন প্যানেল থাকে।",
@@ -385,6 +390,8 @@ export default function DevelopmentContent({
         </div>
       </header>
 
+      <LiveDemoHero whatsapp={whatsapp} />
+
       {/* ── hero ── */}
       <section id="top" className="relative overflow-hidden">
         <div
@@ -410,47 +417,6 @@ export default function DevelopmentContent({
         />
 
         <div className="relative max-w-5xl mx-auto px-4 pt-14 pb-14 md:pt-20 md:pb-20">
-          <div className="text-center max-w-3xl mx-auto animate-fadeIn">
-            <span className="inline-block font-mono text-xs font-bold tracking-wide text-blue-300 bg-blue-500/10 border border-blue-500/30 px-4 py-1.5 rounded-full">
-              // ওয়েব ডেভেলপমেন্ট সার্ভিস
-            </span>
-            <h1 className="mt-5 text-3xl md:text-5xl font-bold leading-tight text-white">
-              আপনার ব্যবসার জন্য প্রফেশনাল{" "}
-              <span className="text-blue-400">ল্যান্ডিং পেজ ও ই-কমার্স</span>{" "}
-              ওয়েবসাইট
-            </h1>
-            <p className="mt-4 text-slate-300 text-base md:text-lg leading-relaxed">
-              ডিজাইন থেকে অর্ডার ম্যানেজমেন্ট পর্যন্ত, দ্রুত, নির্ভরযোগ্য ও ব্যবহার-বান্ধব সমাধান। আমার কাজের প্রমাণ হিসেবে দেখতে পারেন{" "}
-              <a
-                href="/"
-                className="inline-flex items-center gap-1 font-semibold text-blue-400 hover:text-blue-300 underline underline-offset-4"
-              >
-                farmerkamol.com
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-              , পুরোটাই নিজ হাতে তৈরি ও পরিচালিত।
-            </p>
-
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              {TECH.map((t) => (
-                <span
-                  key={t}
-                  className="font-mono text-xs text-slate-300 bg-slate-800 border border-slate-700 px-3 py-1 rounded-md"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            <a
-              href="#packages"
-              className="mt-8 inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
-            >
-              প্যাকেজ দেখুন
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-
           {/* browser mockup */}
           <div className="relative mt-14 max-w-4xl mx-auto">
             <div

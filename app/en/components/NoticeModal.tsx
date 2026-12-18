@@ -1,4 +1,5 @@
 "use client";
+import { useBackToClose } from "@/app/components/useBackToClose";
 import { useState, useEffect } from "react";
 
 export default function NoticeModal() {
@@ -29,6 +30,7 @@ export default function NoticeModal() {
     return () => clearTimeout(timer);
   }, [isPaused, isVisible]);
 
+  useBackToClose(isVisible, () => setIsVisible(false));
   if (!isVisible) return null;
 
   return (

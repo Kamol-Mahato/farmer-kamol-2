@@ -1,4 +1,5 @@
 "use client";
+import { useBackToClose } from "@/app/components/useBackToClose";
 
 import { useState, useRef, useCallback } from "react";
 
@@ -24,6 +25,7 @@ export default function ProfileAvatarUpload({
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [cropSrc, setCropSrc] = useState<string | null>(null);
+  useBackToClose(!!cropSrc, () => setCropSrc(null));
   const [zoom, setZoom] = useState(1);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);

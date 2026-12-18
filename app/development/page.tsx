@@ -5,11 +5,15 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata: Metadata = {
   title: {
     absolute:
-      "ওয়েবসাইট ডেভেলপমেন্ট — ল্যান্ডিং পেজ ও ই-কমার্স | Kamol Kumar Mahato",
+      "কৃষি ও খামারের ওয়েবসাইট তৈরি | Agro Website Development | Kamol Kumar Mahato",
   },
   description:
-    "প্রফেশনাল ল্যান্ডিং পেজ ও পূর্ণাঙ্গ ই-কমার্স ওয়েবসাইট ডেভেলপমেন্ট। প্যাকেজ, ফিচার ও মূল্য এক নজরে।",
-  alternates: { canonical: "/development" },
+    "কৃষি, খামার ও অর্গানিক ফুড ব্যবসার ওয়েবসাইট তৈরি: ল্যান্ডিং পেজ ও ই-কমার্স। কৃষক ও ডেভেলপার কমল কুমার মাহাতো।",
+  keywords: ["কৃষি ওয়েবসাইট তৈরি", "খামারের ওয়েবসাইট", "agriculture website development Bangladesh", "agro ecommerce website", "farm website design", "krishi website banate chai"],
+  alternates: {
+    canonical: "/development",
+    languages: { bn: "/development", en: "/en/development" },
+  },
   robots: { index: true, follow: true },
 };
 

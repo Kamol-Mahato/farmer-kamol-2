@@ -1,4 +1,5 @@
 "use client";
+import { useBackToClose } from "@/app/components/useBackToClose";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -213,6 +214,7 @@ export default function AboutPageEn() {
   const TRADE_LICENSE_SRC = "/uploads/trade-license.jpg?v=2";
   const [licenseOk, setLicenseOk] = useState(true);
   const [licenseOpen, setLicenseOpen] = useState(false);
+  useBackToClose(licenseOpen, () => setLicenseOpen(false));
 
   // While the big image is open: Esc closes it and the page behind won't scroll
   useEffect(() => {
