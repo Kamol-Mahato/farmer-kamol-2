@@ -644,18 +644,20 @@ export default function Footer() {
                 ))}
               </div>
             </div>
+          </div>
 
-            {/* উপরে যান — শুধু মোবাইলে, লাইভ চ্যাটের ঠিক উপরে */}
-            <button
-              type="button"
-              aria-label={locale === "en" ? "Back to top" : "উপরে যান"}
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="lg:hidden ml-auto self-end mb-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-800 text-white shadow-md active:scale-90 transition-transform"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="h-5 w-5" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
-              </svg>
-            </button>
+          {/* উপরে যান — শুধু মোবাইলে (নিজের লাইনে) */}
+          <div className="lg:hidden flex justify-end mr-[4px] -mt-10">
+              <button
+                type="button"
+                aria-label={locale === "en" ? "Back to top" : "উপরে যান"}
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-800 text-white shadow-md active:scale-90 transition-transform"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="h-5 w-5" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
+                </svg>
+              </button>
           </div>
         </div>
       </div>

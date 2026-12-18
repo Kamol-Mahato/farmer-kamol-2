@@ -421,7 +421,7 @@ export default function Navbar() {
               <Link
                 href={user.role === "ADMIN" ? href("/admin/products") : href("/customer/dashboard")}
                 onClick={() => closeSidebarForNav()}
-                className="flex items-center justify-center gap-2 rounded-2xl border-2 border-green-700 bg-white py-2.5 text-[15px] font-medium text-green-800 active:bg-green-50"
+                className="flex items-center justify-center gap-2 rounded-2xl border-2 border-green-700 bg-white py-2.5 text-[16px] font-bold text-gray-900 active:bg-green-50"
               >
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><circle cx="12" cy="8" r="4" /><path strokeLinecap="round" d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
                 {t.myAccount}
@@ -466,7 +466,7 @@ export default function Navbar() {
             <Link
               href={href("/login")}
               onClick={() => closeSidebarForNav()}
-              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-green-700 bg-white py-2.5 text-[15px] font-medium text-green-800 active:bg-green-50"
+              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-green-700 bg-white py-2.5 text-[16px] font-bold text-gray-900 active:bg-green-50"
             >
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><circle cx="12" cy="8" r="4" /><path strokeLinecap="round" d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
               {locale === "bn" ? "লগইন / রেজিস্টার" : "Login / Register"}

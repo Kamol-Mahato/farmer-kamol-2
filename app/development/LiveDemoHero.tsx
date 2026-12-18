@@ -1,112 +1,135 @@
 "use client";
 import { useState } from "react";
 import { safeJsonLd } from "@/lib/jsonLd";
+import HeroPhoto from "./HeroPhoto";
 
-const COLORS = ["#15803d", "#b45309", "#0f766e", "#1d4ed8", "#be123c"];
-
-const TYPES = [
-  { id: "ghee-honey", bn: "ঘি-মধু", en: "Ghee & honey", items: [["🍯", "খাঁটি মধু", "Pure honey"], ["🧈", "গাওয়া ঘি", "Cow ghee"], ["🫙", "সরিষার তেল", "Mustard oil"], ["🟤", "খেজুরের গুড়", "Date jaggery"]] },
-  { id: "poultry", bn: "হাঁস-মুরগি", en: "Poultry", items: [["🦆", "হাঁসের বাচ্চা", "Ducklings"], ["🐥", "মুরগির বাচ্চা", "Chicks"], ["🥚", "দেশি ডিম", "Farm eggs"], ["🐓", "দেশি মুরগি", "Local chicken"]] },
-  { id: "fish", bn: "মাছ", en: "Fish", items: [["🐟", "রুই মাছ", "Rohu"], ["🐠", "তেলাপিয়া", "Tilapia"], ["🦐", "চিংড়ি", "Prawn"], ["🎣", "মাছের পোনা", "Fish fry"]] },
-  { id: "nursery", bn: "নার্সারি", en: "Nursery", items: [["🥭", "আমের চারা", "Mango sapling"], ["🌹", "গোলাপ", "Rose plant"], ["🌿", "ঔষধি গাছ", "Herbal plant"], ["🌱", "সবজির বীজ", "Veg seeds"]] },
+const COLORS = ["#166534", "#b45309", "#0f766e", "#1d4ed8", "#be123c"];
+const LOGO_IMG = "/dev/farmer-kamol-logo.webp";
+const LOGOS = ["FK", "🌾", "🍯", "🦆", "🐟", "🐄", "🌱", "🥭"];
+type L = [string, string];
+const TYPES: { id: string; bn: string; en: string; items: [string, L, string][] }[] = [
+  { id: "ghee-honey", bn: "ঘি-মধু", en: "Ghee & honey", items: [["🧈", ["গাওয়া ঘি", "Cow ghee"], "1650"], ["🍯", ["প্রাকৃতিক মধু", "Natural honey"], "900"], ["🫙", ["সরিষার তেল", "Mustard oil"], "420"], ["🟤", ["খেজুরের গুড়", "Date jaggery"], "380"]] },
+  { id: "poultry", bn: "হাঁস-মুরগি", en: "Poultry", items: [["🦆", ["হাঁসের বাচ্চা", "Ducklings"], "75"], ["🐥", ["মুরগির বাচ্চা", "Chicks"], "60"], ["🥚", ["দেশি ডিম (হালি)", "Farm eggs"], "56"], ["🐓", ["দেশি মুরগি", "Local hen"], "650"]] },
+  { id: "fish", bn: "মাছ", en: "Fish", items: [["🐟", ["রুই মাছ", "Rohu"], "320"], ["🐠", ["তেলাপিয়া", "Tilapia"], "230"], ["🦐", ["চিংড়ি", "Prawn"], "750"], ["🎣", ["মাছের পোনা", "Fish fry"], "1"]] },
+  { id: "nursery", bn: "নার্সারি", en: "Nursery", items: [["🥭", ["আমের চারা", "Mango sapling"], "250"], ["🌹", ["গোলাপ", "Rose plant"], "120"], ["🌿", ["ঔষধি গাছ", "Herbal plant"], "150"], ["🌱", ["সবজির বীজ", "Veg seeds"], "40"]] },
 ];
-
 const T = {
   bn: {
-    h1: "কৃষি ও খামার ব্যবসার ওয়েবসাইট ডেভেলপমেন্ট",
-    intro: "আমি কমল, নিজেও কৃষক, আবার ডেভেলপারও। ঘি-মধু, হাঁস-মুরগি, মাছ বা নার্সারি, আপনার খামারের জন্য ল্যান্ডিং পেজ ও ই-কমার্স ওয়েবসাইট বানাই।",
-    name: "আপনার খামারের নাম", sample: "সবুজ খামার", color: "রং বাছুন", type: "ব্যবসার ধরন",
-    order: "অর্ডার করুন", cta: "এই রকম সাইট চাই", note: "এটা নমুনা। আসল ডিজাইন আপনার পণ্য অনুযায়ী হবে।",
-    msg: (n: string, t: string, c: string) => `আসসালামু আলাইকুম, আমি এই রকম সাইট চাই।\nনাম: ${n}\nধরন: ${t}\nরং: ${c}`,
+    h1: "কৃষি ও খামারের ওয়েবসাইট, কৃষকের হাতে বানানো",
+    intro: "আমি কমল, মূলত কৃষক। নিজের খামারের ওয়েবসাইট নিজেই বানিয়ে চালাচ্ছি। আপনার ঘি-মধু, হাঁস-মুরগি, মাছ বা নার্সারির জন্যও ল্যান্ডিং পেজ ও ই-কমার্স ওয়েবসাইট বানিয়ে দিই।",
+    alt: "কৃষক কমল কুমার মাহাতো ল্যাপটপে ওয়েবসাইট বানাচ্ছেন", talk: "WhatsApp-এ কথা বলুন", demo: "ডেমো দেখুন", demoSub: "শুরুতে আমার সাইটই দেখাচ্ছে। নিচে নিজের নাম, ট্যাগলাইন, লোগো ও রং বদলে দেখুন।",
+    name: "খামারের নাম", tag: "ট্যাগলাইন", logo: "লোগো", color: "রং", type: "ব্যবসার ধরন",
+    mobile: "মোবাইল", desktop: "ডেস্কটপ", def: { name: "Farmer Kamol", tag: "খামার থেকে আপনার দরজায়" },
+    cats: ["সব পণ্য"], cart: "Add to Cart", order: "অর্ডার করুন", per: "৳", nav: ["হোম", "মেনু", "সার্চ", "ট্র্যাক", "অ্যাকাউন্ট"], menu: ["হোম", "শপ", "ব্লগ", "যোগাযোগ"],
+    cta: "এই রকম সাইট চাই", note: "এটা নমুনা। আসল ডিজাইন আপনার পণ্য অনুযায়ী হবে।",
+    msg: (n: string, tg: string, ty: string) => `আসসালামু আলাইকুম, আমি এই রকম সাইট চাই।\nনাম: ${n}\nট্যাগলাইন: ${tg}\nধরন: ${ty}`,
   },
   en: {
-    h1: "Website development for farms and agro businesses",
-    intro: "I am Kamol, a farmer and a developer. I build landing pages and ecommerce websites for honey and ghee sellers, poultry farms, fish farms and nurseries.",
-    name: "Your farm name", sample: "Green Farm", color: "Pick a color", type: "Business type",
-    order: "Order", cta: "I want a site like this", note: "This is a sample. The real design follows your products.",
-    msg: (n: string, t: string, c: string) => `Hello, I want a site like this.\nName: ${n}\nType: ${t}\nColor: ${c}`,
+    h1: "Farm and agro websites, built by a farmer",
+    intro: "I am Kamol, a farmer first. I built and run my own farm website myself. I can build a landing page or ecommerce website for your honey and ghee, poultry, fish or nursery business too.",
+    alt: "Farmer Kamol Kumar Mahato building a website on his laptop", talk: "Chat on WhatsApp", demo: "See the demo", demoSub: "It starts with my own site. Change the name, tagline, logo and color below.",
+    name: "Farm name", tag: "Tagline", logo: "Logo", color: "Color", type: "Business type",
+    mobile: "Mobile", desktop: "Desktop", def: { name: "Farmer Kamol", tag: "From the farm to your door" },
+    cats: ["All products"], cart: "Add to Cart", order: "Order now", per: "৳", nav: ["Home", "Menu", "Search", "Track", "Account"], menu: ["Home", "Shop", "Blog", "Contact"],
+    cta: "I want a site like this", note: "This is a sample. The real design follows your products.",
+    msg: (n: string, tg: string, ty: string) => `Hello, I want a site like this.\nName: ${n}\nTagline: ${tg}\nType: ${ty}`,
   },
 };
 
 export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: string; locale?: "bn" | "en" }) {
-  const t = T[locale];
-  const [name, setName] = useState("");
-  const [color, setColor] = useState(COLORS[0]);
-  const [type, setType] = useState(TYPES[0]);
-  const shop = name.trim() || t.sample;
-  const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(t.msg(shop, type[locale], color))}`;
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: t.h1,
-    description: t.intro,
-    serviceType: "Agriculture website development",
-    areaServed: "BD",
-    url: `https://farmerkamol.com${locale === "en" ? "/en" : ""}/development`,
-    provider: { "@type": "Person", name: "Kamol Kumar Mahato", url: "https://farmerkamol.com" },
-  };
+  const t = T[locale], li = locale === "bn" ? 0 : 1;
+  const [name, setName] = useState(""), [tag, setTag] = useState("");
+  const [color, setColor] = useState(COLORS[0]), [logo, setLogo] = useState(LOGOS[0]);
+  const [fkOk, setFkOk] = useState(true);
+  const [type, setType] = useState(TYPES[0]), [view, setView] = useState<"m" | "d">("m");
+  const n = name.trim() || t.def.name, tg = tag.trim() || t.def.tag, desk = view === "d";
+  const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(t.msg(n, tg, type[locale]))}`;
+  const ld = { "@context": "https://schema.org", "@type": "Service", name: t.h1, description: t.intro, serviceType: "Agriculture website development", areaServed: "BD", url: `https://farmerkamol.com${locale === "en" ? "/en" : ""}/development`, provider: { "@type": "Person", name: "Kamol Kumar Mahato", url: "https://farmerkamol.com" } };
+  const lab = "block text-sm font-bold text-slate-100";
+  const inp = "mt-2 w-full rounded-xl bg-slate-800 border border-slate-600 px-4 py-3 text-base text-white outline-none focus:border-green-400";
+  const face = (v: string) =>
+    v === "FK" && fkOk ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={LOGO_IMG} alt="" onError={() => setFkOk(false)} className="h-full w-full rounded-full object-cover" />
+    ) : (
+      v
+    );
+  const Logo = () => (
+    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/95 text-sm font-bold text-green-900 ring-2 ring-yellow-300">{face(logo)}</span>
+  );
+  const Card = ({ it }: { it: (typeof type.items)[number] }) => (
+    <div className="rounded-xl border border-slate-200 bg-white p-2 text-center shadow-sm">
+      <div className="text-3xl">{it[0]}</div>
+      <p className="mt-1 text-xs font-bold text-slate-900">{it[1][li]}</p>
+      <p className="text-[11px] font-bold text-slate-600">{t.per} {it[2]}</p>
+      <p style={{ color }} className="mt-1 rounded-md border py-0.5 text-[10px] font-bold" >{t.cart}</p>
+      <p style={{ background: color }} className="mt-1 rounded-md py-1 text-[10px] font-bold text-white">{t.order}</p>
+    </div>
+  );
 
   return (
-    <section className="max-w-5xl mx-auto px-4 pt-10 md:pt-16">
+    <section className="max-w-5xl mx-auto px-4 pt-6 md:pt-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ld) }} />
-      <h1 className="text-3xl md:text-5xl font-bold leading-tight text-white">{t.h1}</h1>
-      <p className="mt-4 max-w-2xl text-slate-300 md:text-lg leading-relaxed">{t.intro}</p>
-
-      <div className="mt-8 grid md:grid-cols-2 gap-8 items-start">
-        <div className="space-y-5">
-          <label className="block text-sm font-bold text-slate-200">
-            {t.name}
-            <input value={name} maxLength={30} onChange={(e) => setName(e.target.value)} placeholder={t.sample}
-              className="mt-2 w-full rounded-xl bg-slate-800 border border-slate-600 px-4 py-3 text-base text-white outline-none focus:border-blue-400" />
-          </label>
-          <div>
-            <p className="text-sm font-bold text-slate-200">{t.color}</p>
-            <div className="mt-2 flex gap-3">
-              {COLORS.map((c) => (
-                <button key={c} type="button" aria-label={c} aria-pressed={color === c} onClick={() => setColor(c)}
-                  style={{ background: c }} className={`w-10 h-10 rounded-full ${color === c ? "ring-4 ring-white/80" : ""}`} />
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="text-sm font-bold text-slate-200">{t.type}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {TYPES.map((x) => (
-                <button key={x.id} type="button" aria-pressed={type.id === x.id} onClick={() => setType(x)}
-                  className={`px-4 py-2 rounded-lg text-sm font-bold border ${type.id === x.id ? "bg-blue-700 border-blue-500 text-white" : "border-slate-600 text-slate-300"}`}>
-                  {x[locale]}
-                </button>
-              ))}
-            </div>
-          </div>
-          <a href={href} target="_blank" rel="noopener noreferrer"
-            className="block text-center rounded-xl bg-white text-slate-900 font-bold py-3">{t.cta}</a>
+      <div className="relative overflow-hidden rounded-3xl border border-slate-700 bg-slate-900">
+        <div className="relative h-72 md:absolute md:inset-0 md:h-auto">
+          <HeroPhoto src="/dev/kamol-hero.webp" alt={t.alt} />
         </div>
-
-        <div>
-          <div className="mx-auto w-full max-w-[280px] rounded-[2rem] border-8 border-slate-700 bg-white text-slate-800 overflow-hidden">
-            <div style={{ background: color }} className="px-4 py-4 text-center font-bold text-white truncate">{shop}</div>
-            <div className="grid grid-cols-2 gap-3 p-3">
-              {type.items.map(([icon, bn, en]) => (
-                <div key={en} className="rounded-xl border border-slate-200 p-2 text-center">
-                  <div className="text-3xl">{icon}</div>
-                  <p className="mt-1 text-xs font-bold">{locale === "bn" ? bn : en}</p>
-                  <p style={{ background: color }} className="mt-2 rounded-md py-1 text-[11px] font-bold text-white">{t.order}</p>
-                </div>
-              ))}
-            </div>
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-slate-950/95 via-slate-950/70 to-transparent md:block" />
+        <div className="relative p-5 md:flex md:min-h-[460px] md:max-w-[58%] md:flex-col md:justify-center md:p-10">
+          <h1 className="text-3xl font-bold leading-tight text-white md:text-5xl">{t.h1}</h1>
+          <p className="mt-4 text-slate-200 md:text-lg leading-relaxed">{t.intro}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-white px-5 py-3 font-bold text-slate-900">{t.talk}</a>
+            <a href="#demo" className="rounded-xl border border-slate-400 px-5 py-3 font-bold text-white">{t.demo}</a>
           </div>
-          <p className="mt-3 text-center text-xs text-slate-400">{t.note}</p>
         </div>
       </div>
 
-      <pre className="mt-6 overflow-x-auto rounded-xl bg-slate-950 border border-slate-700 p-4 text-sm text-slate-400 font-mono">
-        {"export const siteConfig = {\n"}
-        {([["name", shop], ["color", color], ["type", type.id]] as const).map(([k, v]) => (
-          <span key={k}>{`  ${k}: `}<span key={v} className="text-green-300 animate-pulse [animation-iteration-count:1]">{JSON.stringify(v)}</span>{",\n"}</span>
-        ))}
-        {"};"}
-      </pre>
+      <h2 id="demo" className="mt-12 scroll-mt-24 text-2xl font-bold text-white">{t.demo}</h2>
+      <p className="mt-1 text-slate-300">{t.demoSub}</p>
+      <div className="mt-6 grid gap-8 md:grid-cols-[1fr_1.2fr] items-start">
+        <div className="space-y-5 order-2 md:order-1">
+          <label className="block"><span className={lab}>{t.name}</span>
+            <input value={name} maxLength={30} onChange={(e) => setName(e.target.value)} placeholder={t.def.name} className={inp} /></label>
+          <label className="block"><span className={lab}>{t.tag}</span>
+            <input value={tag} maxLength={40} onChange={(e) => setTag(e.target.value)} placeholder={t.def.tag} className={inp} /></label>
+          <div><p className={lab}>{t.logo}</p>
+            <div className="mt-2 flex flex-wrap gap-2">{LOGOS.map((x) => (
+              <button key={x} type="button" aria-pressed={logo === x} onClick={() => setLogo(x)}
+                className={`grid h-11 w-11 place-items-center rounded-full bg-white text-sm font-bold text-green-900 ${logo === x ? "ring-4 ring-green-400" : ""}`}>{face(x)}</button>))}</div></div>
+          <div><p className={lab}>{t.color}</p>
+            <div className="mt-2 flex gap-3">{COLORS.map((c) => (
+              <button key={c} type="button" aria-label={c} aria-pressed={color === c} onClick={() => setColor(c)} style={{ background: c }}
+                className={`h-10 w-10 rounded-full ${color === c ? "ring-4 ring-white/80" : ""}`} />))}</div></div>
+          <div><p className={lab}>{t.type}</p>
+            <div className="mt-2 flex flex-wrap gap-2">{TYPES.map((x) => (
+              <button key={x.id} type="button" aria-pressed={type.id === x.id} onClick={() => setType(x)}
+                className={`rounded-lg border px-4 py-2 text-sm font-bold ${type.id === x.id ? "border-green-400 bg-green-700 text-white" : "border-slate-500 text-slate-100"}`}>{x[locale]}</button>))}</div></div>
+          <a href={href} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-white py-3 text-center font-bold text-slate-900">{t.cta}</a>
+        </div>
+
+        <div className="order-1 md:order-2">
+          <div className="mb-3 flex justify-center gap-2">{(["m", "d"] as const).map((v) => (
+            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}
+              className={`rounded-full px-4 py-1.5 text-sm font-bold ${view === v ? "bg-white text-slate-900" : "border border-slate-500 text-slate-100"}`}>{v === "m" ? t.mobile : t.desktop}</button>))}</div>
+          <div className={`mx-auto overflow-hidden bg-[#f4fbf4] text-slate-800 transition-all duration-500 ${desk ? "w-full max-w-[560px] rounded-xl border-4 border-slate-600" : "w-full max-w-[280px] rounded-[2rem] border-8 border-slate-600"}`}>
+            <div style={{ background: color }} className="flex items-center gap-2 px-3 py-2.5 text-white">
+              {!desk && <span aria-hidden className="text-lg">☰</span>}
+              <Logo />
+              <div className="min-w-0 flex-1 leading-tight"><p className="truncate text-sm font-bold">{n}</p><p className="truncate text-[10px] font-bold text-yellow-200">{tg}</p></div>
+              {desk && <div className="hidden gap-3 text-[11px] font-bold sm:flex">{t.menu.map((m) => <span key={m}>{m}</span>)}</div>}
+              <span aria-hidden>🛒</span>
+            </div>
+            <div className="flex gap-2 overflow-hidden px-3 pt-3">
+              {type.items.slice(0, desk ? 4 : 3).map((it) => <span key={it[1][0]} className="whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1 text-[11px] font-bold">{it[1][li]}</span>)}
+              <span style={{ background: color }} className="whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold text-white">{t.cats[0]}</span>
+            </div>
+            <div className={`grid gap-3 p-3 ${desk ? "grid-cols-4" : "grid-cols-2"}`}>{type.items.slice(0, desk ? 4 : 2).map((it) => <Card key={it[1][0]} it={it} />)}</div>
+            {!desk && (<div style={{ background: color }} className="grid grid-cols-5 py-2 text-center text-[9px] font-bold text-white">{t.nav.map((x) => <span key={x}>{x}</span>)}</div>)}
+          </div>
+          <p className="mt-3 text-center text-xs text-slate-300">{t.note}</p>
+        </div>
+      </div>
     </section>
   );
 }
