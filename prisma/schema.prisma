@@ -50,6 +50,8 @@ model SystemControlCenter {
   ordersEnabled             Boolean @default(true)
   // হাঁসের বাচ্চার দাম (JSON টেক্সট) — /admin/duck-prices থেকে বদলায়
   duckChickPrices           String?
+  // হোমের স্বাগতম/অফার পপআপ (JSON টেক্সট) — /admin/welcome-popup থেকে বদলায়
+  welcomePopup              String?
 }
 
 model User {

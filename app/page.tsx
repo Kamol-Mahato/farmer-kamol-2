@@ -10,6 +10,7 @@ import { getHomeCategoryGroups } from "@/lib/homeCategories";
 import { getHomeProducts, getHomeBlogs } from "@/lib/homeSections";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";
+import { parseWelcomePopup, pickPopupContent } from "@/lib/welcomePopup";
 
 // 🚀 ভারী কম্পোনেন্টগুলো Dynamic Import (Lazy Load) করা হলো
 const NoticeModal = dynamic(() => import("./components/NoticeModal"));
@@ -99,7 +100,12 @@ export default async function HomePage() {
 
   return (
     <div className="font-[family-name:var(--font-hind-siliguri)]">
-      <NoticeModal />
+      <NoticeModal
+        content={pickPopupContent(
+          parseWelcomePopup(systemSettings?.welcomePopup),
+          "bn",
+        )}
+      />
 
       {/* Hero Slider */}
       <HomeCategoryNav

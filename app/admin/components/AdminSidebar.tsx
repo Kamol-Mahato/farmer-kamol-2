@@ -46,6 +46,7 @@ const navItems = [
   { label: "বাংলার ফসল", href: "/admin/banglar-fosol", agentVisible: false },
   { label: "ভিডিও ম্যানেজমেন্ট", href: "/admin/videos", agentVisible: false },
   { label: "হাঁসের বাচ্চার দাম", href: "/admin/duck-prices", agentVisible: false },
+  { label: "স্বাগতম / অফার পপআপ", href: "/admin/welcome-popup", agentVisible: false },
   {
     label: "গ্যালারি ম্যানেজমেন্ট",
     href: "/admin/images",

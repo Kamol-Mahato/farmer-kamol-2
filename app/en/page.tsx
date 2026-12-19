@@ -9,6 +9,7 @@ import { getHomeCategoryGroups } from "@/lib/homeCategories";
 import { getHomeProducts, getHomeBlogs } from "@/lib/homeSections";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";
+import { parseWelcomePopup, pickPopupContent } from "@/lib/welcomePopup";
 import dynamic from "next/dynamic";
 
 // 🚀 BN হোমপেজের মতোই ভারী কম্পোনেন্টগুলো Lazy Load
@@ -137,7 +138,12 @@ export default async function HomePageEn() {
 
   return (
     <div className="font-[family-name:var(--font-hind-siliguri)]">
-      <NoticeModal />
+      <NoticeModal
+        content={pickPopupContent(
+          parseWelcomePopup(systemSettings?.welcomePopup),
+          "en",
+        )}
+      />
 
       <HomeCategoryNav
         items={categoryGroups.map((g) => ({ id: g.id, label: g.labelEn }))}
