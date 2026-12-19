@@ -23,7 +23,7 @@ const T = {
     mobile: "মোবাইল", desktop: "ডেস্কটপ", def: { name: "Farmer Kamol", tag: "খামার থেকে আপনার দরজায়" },
     cats: ["সব পণ্য"], cart: "Add to Cart", order: "অর্ডার করুন", per: "৳", nav: ["হোম", "মেনু", "সার্চ", "ট্র্যাক", "অ্যাকাউন্ট"], menu: ["হোম", "শপ", "ব্লগ", "যোগাযোগ"],
     cta: "এই রকম সাইট চাই", note: "এটা নমুনা। আসল ডিজাইন আপনার পণ্য অনুযায়ী হবে।",
-    msg: (n: string, tg: string, ty: string) => `আসসালামু আলাইকুম, আমি এই রকম সাইট চাই।\nনাম: ${n}\nট্যাগলাইন: ${tg}\nধরন: ${ty}`,
+    msg: (n: string, tg: string, ty: string) => `Hello Farmer Kamol, আমি এই রকম সাইট চাই।\nনাম: ${n}\nট্যাগলাইন: ${tg}\nধরন: ${ty}`,
   },
   en: {
     h1: "Farm and agro websites, built by a farmer",
