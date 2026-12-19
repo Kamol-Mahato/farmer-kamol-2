@@ -2,10 +2,11 @@
 import { useState } from "react";
 import { safeJsonLd } from "@/lib/jsonLd";
 import HeroPhoto from "./HeroPhoto";
+import Reveal from "../invest/Reveal";
 
 const COLORS = ["#166534", "#b45309", "#0f766e", "#1d4ed8", "#be123c"];
 const LOGO_IMG = "/dev/farmer-kamol-logo.webp";
-const LOGOS = ["FK", "🌾", "🍯", "🦆", "🐟", "��", "🌱", "🥭"];
+const LOGOS = ["FK", "🌾", "🍯", "🦆", "🐟", "🐄", "🌱", "🥭"];
 type L = [string, string];
 const TYPES: { id: string; bn: string; en: string; items: [string, L, string][] }[] = [
   { id: "ghee-honey", bn: "ঘি-মধু", en: "Ghee & honey", items: [["🧈", ["গাওয়া ঘি", "Cow ghee"], "1650"], ["🍯", ["প্রাকৃতিক মধু", "Natural honey"], "900"], ["🫙", ["সরিষার তেল", "Mustard oil"], "420"], ["🟤", ["খেজুরের গুড়", "Date jaggery"], "380"]] },
@@ -94,6 +95,8 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
   return (
     <section className="max-w-5xl mx-auto px-4 pt-6 md:pt-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ld) }} />
+
+      {/* Hero card — ছবি এন্ট্রি অ্যানিমেশন HeroPhoto-তে */}
       <div className="relative overflow-hidden rounded-3xl border border-slate-700 bg-slate-900">
         <div className="relative h-72 md:absolute md:inset-0 md:h-auto">
           <HeroPhoto src="/dev/kamol-hero.webp" alt={t.alt} />
@@ -109,10 +112,14 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
         </div>
       </div>
 
-      <h2 id="demo" className="mt-12 scroll-mt-24 text-2xl font-bold text-white">{t.demo}</h2>
-      <p className="mt-1 text-slate-300">{t.demoSub}</p>
+      {/* ── ডেমো সেকশন — Reveal অ্যানিমেশন ── */}
+      <Reveal>
+        <h2 id="demo" className="mt-12 scroll-mt-24 text-2xl font-bold text-white">{t.demo}</h2>
+        <p className="mt-1 text-slate-300">{t.demoSub}</p>
+      </Reveal>
+
       <div className="mt-6 grid gap-8 md:grid-cols-[1fr_1.2fr] items-start">
-        <div className="space-y-5 order-2 md:order-1 animate-fadeIn">
+        <Reveal delay={80} className="space-y-5 order-2 md:order-1">
           <label className="block">
             <span className={lab}>{t.name}</span>
             <input value={name} maxLength={30} onChange={(e) => setName(e.target.value)} placeholder={t.def.name} className={inp} />
@@ -172,9 +179,9 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
           <a href={href} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-white py-3 text-center font-bold text-slate-900 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg">
             {t.cta}
           </a>
-        </div>
+        </Reveal>
 
-        <div className="order-1 md:order-2">
+        <Reveal delay={140} className="order-1 md:order-2">
           <div className="mb-3 flex justify-center gap-2">
             {(["m", "d"] as const).map((v) => (
               <button
@@ -229,7 +236,7 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
             )}
           </div>
           <p className="mt-3 text-center text-xs text-slate-300">{t.note}</p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
