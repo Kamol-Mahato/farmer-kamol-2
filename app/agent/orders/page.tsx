@@ -109,7 +109,7 @@ export default function AgentOrdersPage() {
   const isFirstRender = useRef(true);
   const [startDate, setStartDate] = useState(() => {
     const d = new Date();
-    d.setMonth(d.getMonth() - 1);
+    d.setMonth(d.getMonth() - 2);
     return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
       .toISOString()
       .slice(0, 16);
@@ -120,6 +120,48 @@ export default function AgentOrdersPage() {
       .toISOString()
       .slice(0, 16);
   });
+
+  const [draftStart, setDraftStart] = useState(startDate);
+  const [draftEnd, setDraftEnd] = useState(endDate);
+  const [activeRange, setActiveRange] = useState("");
+  const [showCustom, setShowCustom] = useState(false);
+  const [customDays, setCustomDays] = useState("");
+
+  function fmtLocal(d: Date) {
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 16);
+  }
+
+  function handleApplyDates() {
+    setStartDate(draftStart);
+    setEndDate(draftEnd);
+  }
+
+  function handleQuickRange(kind: "7" | "15" | "30") {
+    const end = new Date();
+    const start = new Date();
+    if (kind === "30") start.setMonth(start.getMonth() - 1);
+    else start.setDate(start.getDate() - Number(kind));
+    const s = fmtLocal(start);
+    const e = fmtLocal(end);
+    setDraftStart(s);
+    setDraftEnd(e);
+    setStartDate(s);
+    setEndDate(e);
+    setActiveRange(kind);
+    setShowCustom(false);
+  }
+
+  function handleCustomDays(v: string) {
+    setCustomDays(v);
+    const n = parseInt(v, 10);
+    if (!n || n < 1) return;
+    const start = new Date();
+    start.setDate(start.getDate() - n);
+    setDraftStart(fmtLocal(start));
+    setDraftEnd(fmtLocal(new Date()));
+  }
 
   async function fetchOrders(pageArg?: number) {
     const targetPage = pageArg ?? page;
@@ -168,9 +210,6 @@ export default function AgentOrdersPage() {
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    searchId,
-    searchPhone,
-    searchName,
     statusFilter,
     courierFilter,
     startDate,
@@ -178,13 +217,41 @@ export default function AgentOrdersPage() {
     showingLimit,
   ]);
 
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isFirstSearchRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstSearchRender.current) {
+      isFirstSearchRender.current = false;
+      return;
+    }
+    searchTimer.current = setTimeout(() => {
+      searchTimer.current = null;
+      if (page !== 1) setPage(1);
+      else fetchOrders(1);
+    }, 2000);
+    return () => {
+      if (searchTimer.current) clearTimeout(searchTimer.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchId, searchPhone, searchName]);
+
+  function handleSearchKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    if (searchTimer.current) {
+      clearTimeout(searchTimer.current);
+      searchTimer.current = null;
+    }
+    if (page !== 1) setPage(1);
+    else fetchOrders(1);
+  }
+
   function handlePresentDateClick() {
-    const d = new Date();
-    setEndDate(
-      new Date(d.getTime() - d.getTimezoneOffset() * 60000)
-        .toISOString()
-        .slice(0, 16),
-    );
+    const now = fmtLocal(new Date());
+    setDraftEnd(now);
+    setEndDate(now);
+    setActiveRange("");
   }
 
   function renderPaymentBadge(order: Order) {
@@ -452,6 +519,7 @@ export default function AgentOrdersPage() {
                 type="text"
                 value={searchId}
                 onChange={(e) => setSearchId(e.target.value)}
+                onKeyDown={handleSearchKeyDown}
                 placeholder="অর্ডার ID"
                 className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-black"
               />
@@ -464,6 +532,7 @@ export default function AgentOrdersPage() {
                 type="text"
                 value={searchPhone}
                 onChange={(e) => setSearchPhone(e.target.value)}
+                onKeyDown={handleSearchKeyDown}
                 placeholder="মোবাইল নম্বর"
                 className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-black"
               />
@@ -476,6 +545,7 @@ export default function AgentOrdersPage() {
                 type="text"
                 value={searchName}
                 onChange={(e) => setSearchName(e.target.value)}
+                onKeyDown={handleSearchKeyDown}
                 placeholder="কাস্টমার নাম"
                 className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-black"
               />
@@ -517,6 +587,7 @@ export default function AgentOrdersPage() {
                 <option value="">সব কুরিয়ার</option>
                 <option value="Pathao">Pathao</option>
                 <option value="Steadfast">Steadfast</option>
+                <option value="Carry Bee">Carry Bee</option>
                 <option value="RedX">RedX</option>
                 <option value="eCourier">eCourier</option>
               </select>
@@ -528,26 +599,92 @@ export default function AgentOrdersPage() {
               <div className="flex items-center gap-2 w-full md:flex-1">
                 <input
                   type="datetime-local"
-                  value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
+                  value={draftStart}
+                  onChange={(e) => {
+                    setDraftStart(e.target.value);
+                    setActiveRange("");
+                  }}
                   className="flex-1 min-w-0 border border-gray-300 rounded-lg px-2 py-2 text-xs focus:outline-none focus:border-black"
                 />
                 <span className="text-gray-400">-</span>
                 <input
                   type="datetime-local"
-                  value={endDate}
-                  onChange={(e) => setEndDate(e.target.value)}
+                  value={draftEnd}
+                  onChange={(e) => {
+                    setDraftEnd(e.target.value);
+                    setActiveRange("");
+                  }}
                   className="flex-1 min-w-0 border border-gray-300 rounded-lg px-2 py-2 text-xs focus:outline-none focus:border-black"
                 />
-                <button
-                  type="button"
-                  onClick={handlePresentDateClick}
-                  title="Present Date"
-                  className="shrink-0 border border-gray-300 rounded-lg p-2 text-blue-600 hover:bg-gray-50"
-                >
-                  🔄
-                </button>
               </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 md:pl-36">
+              {(
+                [
+                  ["7", "৭ দিন"],
+                  ["15", "১৫ দিন"],
+                  ["30", "১ মাস"],
+                ] as const
+              ).map(([k, label]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => handleQuickRange(k)}
+                  className={
+                    "rounded-full border px-3 py-1.5 text-xs font-bold " +
+                    (activeRange === k
+                      ? "bg-gray-900 text-white border-gray-900"
+                      : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50")
+                  }
+                >
+                  {label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setShowCustom((v) => !v);
+                  setActiveRange("custom");
+                }}
+                className={
+                  "rounded-full border px-3 py-1.5 text-xs font-bold " +
+                  (activeRange === "custom"
+                    ? "bg-gray-900 text-white border-gray-900"
+                    : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50")
+                }
+              >
+                কাস্টম
+              </button>
+              {showCustom && (
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="number"
+                    min={1}
+                    value={customDays}
+                    onChange={(e) => handleCustomDays(e.target.value)}
+                    placeholder="কত দিন"
+                    className="w-24 border border-gray-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:border-black"
+                  />
+                  <span className="text-xs text-gray-600">
+                    দিন (তারপর Apply চাপুন)
+                  </span>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={handlePresentDateClick}
+                title="Present Date"
+                className="shrink-0 border border-gray-300 rounded-lg p-2 text-blue-600 hover:bg-gray-50"
+              >
+                🔄
+              </button>
+              <button
+                type="button"
+                onClick={handleApplyDates}
+                className="shrink-0 bg-gray-900 text-white rounded-lg px-3 py-2 text-xs font-bold hover:bg-black"
+              >
+                Apply
+              </button>
             </div>
           </div>
         </div>
@@ -614,6 +751,7 @@ export default function AgentOrdersPage() {
                 <option value="">কুরিয়ার বাছুন</option>
                 <option value="Steadfast">Steadfast</option>
                 <option value="Pathao">Pathao</option>
+                <option value="Carry Bee">Carry Bee</option>
                 <option value="RedX">RedX</option>
                 <option value="eCourier">eCourier</option>
               </select>
@@ -786,6 +924,7 @@ export default function AgentOrdersPage() {
                             <option value="">কুরিয়ার বাছুন</option>
                             <option value="Steadfast">Steadfast</option>
                             <option value="Pathao">Pathao</option>
+                            <option value="Carry Bee">Carry Bee</option>
                             <option value="RedX">RedX</option>
                             <option value="eCourier">eCourier</option>
                           </select>
