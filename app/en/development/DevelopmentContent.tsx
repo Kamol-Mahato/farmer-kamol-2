@@ -13,16 +13,17 @@ import {
   LayoutDashboard,
   BarChart3,
   ArrowRight,
-  ExternalLink,
   Lock,
   Globe,
   CreditCard,
   Truck,
+  Code2,
+  ShieldCheck,
+  Users,
+  Star,
 } from "lucide-react";
 import Reveal from "../../invest/Reveal";
 import LiveDemoHero from "../../development/LiveDemoHero";
-
-/* ───────────── ডেটা / Data (প্যাকেজ, ফিচার ও দাম এখান থেকেই বদলাবেন) ───────────── */
 
 type Feature = { text: string; included: boolean; highlight?: boolean };
 type Plan = {
@@ -208,18 +209,46 @@ const FAQS = [
     a: "The package price is for development. Domain and hosting costs are separate and will be explained when you contact us.",
   },
   {
+    q: "Do you serve Sirajganj / Raiganj and nearby areas?",
+    a: "Yes. I work from Raiganj, Sirajganj and serve clients across Bangladesh online — from landing pages to full ecommerce.",
+  },
+  {
+    q: "Which package is best for an agro business?",
+    a: "For ghee-honey, poultry, fish or nursery with a few products, start with a landing page. For many products and regular orders, take an ecommerce package.",
+  },
+  {
     q: "How do I take a package?",
     a: "Click the button under any package to talk on WhatsApp. You can also call us.",
   },
 ];
 
-/* ───────────── Helpers ───────────── */
+const WHY_ME = [
+  {
+    icon: Code2,
+    title: "Farmer + developer",
+    text: "I am a farmer myself. I built and run my own farm site — so I understand your business pain.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Real live proof",
+    text: "farmerkamol.com is fully live: shop, orders, payments, courier, admin — all running.",
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile-first",
+    text: "Most buyers in Bangladesh use mobile. Design starts with mobile.",
+  },
+  {
+    icon: Users,
+    title: "Support & handover",
+    text: "After launch I teach you the admin panel. Questions later? I still help.",
+  },
+];
 
 const digits = (s: string | number) => String(s);
-
 const stepNo = (i: number) => digits(String(i + 1).padStart(2, "0"));
 
-const TECH = ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Supabase"];
+const TECH = ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Supabase", "Prisma"];
 
 const PROOF = [
   { icon: Globe, text: "Bilingual site (Bangla & English)" },
@@ -227,8 +256,6 @@ const PROOF = [
   { icon: Truck, text: "Auto courier integration" },
   { icon: MessageCircle, text: "Live chat & push notifications" },
 ];
-
-/* ───────────── Plan card ───────────── */
 
 function PlanCard({
   plan,
@@ -239,7 +266,7 @@ function PlanCard({
   tabLabel: string;
   whatsapp: string;
 }) {
-  const message = `Assalamu Alaikum, I want to know about "${tabLabel} — ${plan.name}".`;
+  const message = `Hello, I want to know about "${tabLabel} — ${plan.name}".`;
   const waHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -250,7 +277,6 @@ function PlanCard({
           : "ring-1 ring-slate-700 shadow-xl"
       }`}
     >
-      {/* header */}
       <div
         className={`px-6 pt-8 pb-6 text-center text-white ${
           plan.featured
@@ -290,7 +316,6 @@ function PlanCard({
         </p>
       </div>
 
-      {/* features */}
       <ul className="flex-1 px-6 py-6 space-y-3">
         {plan.features.map((f) => (
           <li
@@ -317,7 +342,6 @@ function PlanCard({
         ))}
       </ul>
 
-      {/* price & button */}
       <div className="px-6 pb-6 pt-4 border-t border-slate-100 bg-slate-50">
         <p className="text-center text-2xl font-extrabold text-slate-900">
           Price: negotiable
@@ -340,8 +364,6 @@ function PlanCard({
   );
 }
 
-/* ───────────── Main page ───────────── */
-
 export default function DevelopmentContent({
   whatsapp,
   phone,
@@ -355,24 +377,48 @@ export default function DevelopmentContent({
   const tabLabel = TABS.find((t) => t.key === tab)!.label;
 
   return (
-    <div className="min-h-screen bg-[#0F172A] text-slate-100">
-      {/* ── own header (no Farmer Kamol navbar) ── */}
+    <div className="font-[family-name:var(--font-hind-siliguri)] min-h-screen bg-[#0F172A] text-slate-100">
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0F172A]/85 backdrop-blur">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-          <div className="leading-tight">
-            <p className="text-sm sm:text-base font-bold text-white">
+          <div className="leading-tight min-w-0">
+            <p className="text-sm sm:text-base font-bold text-white truncate">
               Kamol Kumar Mahato
             </p>
             <p className="font-mono text-[11px] text-blue-400">
               {"<Web Developer />"}
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center rounded-lg border border-white/15 overflow-hidden text-xs font-bold">
+              <a
+                href="/development"
+                className="px-2.5 py-1.5 text-slate-300 hover:bg-white/10 transition"
+              >
+                BN
+              </a>
+              <span className="px-2.5 py-1.5 bg-white/15 text-white">EN</span>
+            </div>
             <a
-              href="/development"
-              className="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/15 text-slate-300 hover:bg-white/10 transition"
+              href="https://www.facebook.com/komolmahato67"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 hover:text-white transition"
             >
-              বাংলা
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/Kamol-Mahato"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 hover:text-white transition"
+            >
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+              </svg>
             </a>
             <a
               href={`https://wa.me/${whatsapp}`}
@@ -381,7 +427,7 @@ export default function DevelopmentContent({
               className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-sm font-bold bg-blue-700 hover:bg-blue-600 text-white transition"
             >
               <MessageCircle className="w-4 h-4" />
-              WhatsApp
+              <span className="hidden sm:inline">WhatsApp</span>
             </a>
           </div>
         </div>
@@ -389,7 +435,46 @@ export default function DevelopmentContent({
 
       <LiveDemoHero whatsapp={whatsapp} locale="en" />
 
-      {/* ── hero ── */}
+      <section className="max-w-5xl mx-auto px-4 py-10 md:py-12">
+        <Reveal>
+          <p className="text-center font-mono text-xs text-slate-400 mb-4">
+            // tech stack & live proof
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
+            {TECH.map((t) => (
+              <span
+                key={t}
+                className="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800 border border-slate-600 text-slate-200 transition hover:border-blue-500/50 hover:text-white"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {PROOF.map(({ icon: Icon, text }) => (
+              <div
+                key={text}
+                className="flex items-center gap-2.5 rounded-xl bg-slate-800/60 border border-slate-700/70 px-3.5 py-3 transition hover:border-blue-500/40"
+              >
+                <Icon className="w-4 h-4 shrink-0 text-blue-400" />
+                <span className="text-[13px] leading-snug text-slate-200">{text}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-sm text-slate-400">
+            I built this site myself —{" "}
+            <a
+              href="https://farmerkamol.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-400 hover:text-blue-300 font-semibold underline-offset-2 hover:underline"
+            >
+              farmerkamol.com
+            </a>
+          </p>
+        </Reveal>
+      </section>
+
       <section id="top" className="relative overflow-hidden">
         <div
           aria-hidden
@@ -404,18 +489,8 @@ export default function DevelopmentContent({
               "radial-gradient(ellipse at top, black 30%, transparent 75%)",
           }}
         />
-        <div
-          aria-hidden
-          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[640px] h-[640px] rounded-full pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(59,130,246,0.12), transparent 65%)",
-          }}
-        />
-
-        <div className="relative max-w-5xl mx-auto px-4 pt-14 pb-14 md:pt-20 md:pb-20">
-          {/* browser mockup */}
-          <div className="relative mt-14 max-w-4xl mx-auto">
+        <div className="relative max-w-5xl mx-auto px-4 pb-14 md:pb-20">
+          <div className="relative max-w-4xl mx-auto">
             <div
               aria-hidden
               className="absolute -inset-4 rounded-3xl blur-2xl opacity-40"
@@ -438,7 +513,7 @@ export default function DevelopmentContent({
               </div>
               <Image
                 src="/uploads/og-image-v2.jpg"
-                alt="farmerkamol.com homepage"
+                alt="Homepage of farmerkamol.com"
                 width={1200}
                 height={630}
                 priority
@@ -448,30 +523,9 @@ export default function DevelopmentContent({
               />
             </div>
           </div>
-
-          {/* proof strip */}
-          <div className="mt-12 max-w-4xl mx-auto">
-            <p className="text-center font-mono text-xs text-slate-400">
-              // Running live on farmerkamol.com
-            </p>
-            <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
-              {PROOF.map(({ icon: Icon, text }) => (
-                <div
-                  key={text}
-                  className="flex items-center gap-2.5 rounded-xl bg-slate-800/60 border border-slate-700/70 px-3.5 py-3"
-                >
-                  <Icon className="w-4 h-4 shrink-0 text-blue-400" />
-                  <span className="text-[13px] leading-snug text-slate-200">
-                    {text}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* ── packages ── */}
       <section
         id="packages"
         className="scroll-mt-16 bg-slate-950 border-y border-white/5 py-14 md:py-20"
@@ -516,7 +570,6 @@ export default function DevelopmentContent({
         </div>
       </section>
 
-      {/* ── what you get ── */}
       <section className="py-14 md:py-20">
         <div className="max-w-6xl mx-auto px-4">
           <Reveal className="text-center">
@@ -532,9 +585,7 @@ export default function DevelopmentContent({
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-bold text-white text-lg">{title}</h3>
-                  <p className="mt-2 text-sm text-slate-400 leading-relaxed">
-                    {text}
-                  </p>
+                  <p className="mt-2 text-sm text-slate-400 leading-relaxed">{text}</p>
                 </div>
               </Reveal>
             ))}
@@ -542,12 +593,34 @@ export default function DevelopmentContent({
         </div>
       </section>
 
-      {/* ── how it works ── */}
       <section className="bg-slate-950 border-y border-white/5 py-14 md:py-20">
+        <div className="max-w-6xl mx-auto px-4">
+          <Reveal className="text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-white">
+              Why choose me
+            </h2>
+          </Reveal>
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {WHY_ME.map(({ icon: Icon, title, text }, i) => (
+              <Reveal key={title} delay={i * 70} className="h-full">
+                <div className="h-full rounded-2xl p-6 border border-slate-700/70 bg-slate-800/40 transition hover:border-blue-500/40">
+                  <div className="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center mb-3">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-white">{title}</h3>
+                  <p className="mt-2 text-sm text-slate-400 leading-relaxed">{text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 md:py-20">
         <div className="max-w-3xl mx-auto px-4">
           <Reveal className="text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-white">
-              How the work is done
+              How it works
             </h2>
           </Reveal>
           <div className="relative mt-10 space-y-8">
@@ -572,7 +645,22 @@ export default function DevelopmentContent({
         </div>
       </section>
 
-      {/* ── FAQ ── */}
+      <section className="bg-slate-950 border-y border-white/5 py-14 md:py-16">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <Reveal>
+            <div className="inline-flex items-center gap-1 text-amber-400 mb-4">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <Star key={i} className="w-4 h-4 fill-current" />
+              ))}
+            </div>
+            <blockquote className="text-lg md:text-xl text-slate-200 leading-relaxed italic">
+              “Client reviews will be added soon. You’re welcome to share your experience too.”
+            </blockquote>
+            <p className="mt-4 text-sm text-slate-500 font-mono">— placeholder</p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="py-14 md:py-20">
         <div className="max-w-3xl mx-auto px-4">
           <Reveal className="text-center">
@@ -590,9 +678,7 @@ export default function DevelopmentContent({
                       +
                     </span>
                   </summary>
-                  <p className="px-5 pb-4 text-slate-400 leading-relaxed">
-                    {faq.a}
-                  </p>
+                  <p className="px-5 pb-4 text-slate-400 leading-relaxed">{faq.a}</p>
                 </details>
               </Reveal>
             ))}
@@ -600,11 +686,14 @@ export default function DevelopmentContent({
         </div>
       </section>
 
-      {/* ── CTA ── */}
       <section className="bg-gradient-to-br from-[#0B1B3F] via-[#10265A] to-[#0F172A] border-y border-blue-500/20 text-white py-14 md:py-16">
         <Reveal className="max-w-2xl mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold">Which package is right for your business?</h2>
-          <p className="mt-3 text-slate-300">Talk to us — we will recommend the right package after hearing your needs.</p>
+          <h2 className="text-2xl md:text-3xl font-bold">
+            Which package is right for your business?
+          </h2>
+          <p className="mt-3 text-slate-300">
+            Talk to us — we will recommend the right package after hearing your needs.
+          </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href={`https://wa.me/${whatsapp}`}
@@ -627,18 +716,24 @@ export default function DevelopmentContent({
         </Reveal>
       </section>
 
-      {/* ── own footer ── */}
       <footer className="bg-slate-950 border-t border-white/10">
         <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-400">
           <p>
             © {digits(new Date().getFullYear())} Kamol Kumar Mahato. All rights reserved.
           </p>
-          <a
-            href="/en"
-            className="font-semibold text-slate-300 hover:text-white transition"
-          >
-            ← Farmer Kamol
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://github.com/Kamol-Mahato"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition"
+            >
+              GitHub
+            </a>
+            <a href="/en" className="font-semibold text-slate-300 hover:text-white transition">
+              ← Farmer Kamol
+            </a>
+          </div>
         </div>
       </footer>
     </div>

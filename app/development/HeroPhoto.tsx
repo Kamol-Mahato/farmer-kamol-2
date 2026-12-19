@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 // ছবির ওপর জলের ঢেউ: মাউস/আঙুল নাড়ালে বা ট্যাপ করলে গোল ঢেউ ওঠে।
 // পেজ লোডে প্রথম ৬০ সেকেন্ড টাচ-লেভেল অটো ঢেউ, তারপর হালকা অটো।
 const POS_X = 0.72;
-const BOOST_MS = 60_000; // ১ মিনিট
+const BOOST_MS = 5_000; // ১ মিনিট
 const VS = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
 const FS = `precision mediump float;varying vec2 v;uniform sampler2D tex;uniform vec4 map;uniform float ca;uniform float t;uniform vec3 r[8];uniform float act;
 void main(){
