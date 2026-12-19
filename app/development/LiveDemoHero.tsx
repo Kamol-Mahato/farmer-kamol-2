@@ -5,7 +5,7 @@ import HeroPhoto from "./HeroPhoto";
 
 const COLORS = ["#166534", "#b45309", "#0f766e", "#1d4ed8", "#be123c"];
 const LOGO_IMG = "/dev/farmer-kamol-logo.webp";
-const LOGOS = ["FK", "🌾", "🍯", "🦆", "🐟", "🐄", "🌱", "🥭"];
+const LOGOS = ["FK", "🌾", "🍯", "🦆", "🐟", "��", "🌱", "🥭"];
 type L = [string, string];
 const TYPES: { id: string; bn: string; en: string; items: [string, L, string][] }[] = [
   { id: "ghee-honey", bn: "ঘি-মধু", en: "Ghee & honey", items: [["🧈", ["গাওয়া ঘি", "Cow ghee"], "1650"], ["🍯", ["প্রাকৃতিক মধু", "Natural honey"], "900"], ["🫙", ["সরিষার তেল", "Mustard oil"], "420"], ["🟤", ["খেজুরের গুড়", "Date jaggery"], "380"]] },
@@ -44,9 +44,33 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
   const [type, setType] = useState(TYPES[0]), [view, setView] = useState<"m" | "d">("m");
   const n = name.trim() || t.def.name, tg = tag.trim() || t.def.tag, desk = view === "d";
   const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(t.msg(n, tg, type[locale]))}`;
-  const ld = { "@context": "https://schema.org", "@type": "Service", name: t.h1, description: t.intro, serviceType: "Agriculture website development", areaServed: "BD", url: `https://farmerkamol.com${locale === "en" ? "/en" : ""}/development`, provider: { "@type": "Person", name: "Kamol Kumar Mahato", url: "https://farmerkamol.com" } };
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: t.h1,
+    description: t.intro,
+    serviceType: "Agriculture website development",
+    areaServed: { "@type": "Country", name: "Bangladesh" },
+    url: `https://farmerkamol.com${locale === "en" ? "/en" : ""}/development`,
+    provider: {
+      "@type": "Person",
+      name: "Kamol Kumar Mahato",
+      url: "https://farmerkamol.com",
+      sameAs: [
+        "https://www.facebook.com/komolmahato67",
+        "https://github.com/Kamol-Mahato",
+      ],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Raiganj",
+        addressRegion: "Sirajganj",
+        addressCountry: "BD",
+      },
+    },
+  };
   const lab = "block text-sm font-bold text-slate-100";
-  const inp = "mt-2 w-full rounded-xl bg-slate-800 border border-slate-600 px-4 py-3 text-base text-white outline-none focus:border-green-400";
+  const inp =
+    "mt-2 w-full rounded-xl bg-slate-800 border border-slate-600 px-4 py-3 text-base text-white outline-none transition duration-200 focus:border-green-400 focus:ring-2 focus:ring-green-400/20";
   const face = (v: string) =>
     v === "FK" && fkOk ? (
       // eslint-disable-next-line @next/next/no-img-element
@@ -58,11 +82,11 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/95 text-sm font-bold text-green-900 ring-2 ring-yellow-300">{face(logo)}</span>
   );
   const Card = ({ it }: { it: (typeof type.items)[number] }) => (
-    <div className="rounded-xl border border-slate-200 bg-white p-2 text-center shadow-sm">
+    <div className="rounded-xl border border-slate-200 bg-white p-2 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
       <div className="text-3xl">{it[0]}</div>
       <p className="mt-1 text-xs font-bold text-slate-900">{it[1][li]}</p>
       <p className="text-[11px] font-bold text-slate-600">{t.per} {it[2]}</p>
-      <p style={{ color }} className="mt-1 rounded-md border py-0.5 text-[10px] font-bold" >{t.cart}</p>
+      <p style={{ color }} className="mt-1 rounded-md border py-0.5 text-[10px] font-bold">{t.cart}</p>
       <p style={{ background: color }} className="mt-1 rounded-md py-1 text-[10px] font-bold text-white">{t.order}</p>
     </div>
   );
@@ -79,8 +103,8 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
           <h1 className="text-3xl font-bold leading-tight text-white md:text-5xl">{t.h1}</h1>
           <p className="mt-4 text-slate-200 md:text-lg leading-relaxed">{t.intro}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-white px-5 py-3 font-bold text-slate-900">{t.talk}</a>
-            <a href="#demo" className="rounded-xl border border-slate-400 px-5 py-3 font-bold text-white">{t.demo}</a>
+            <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-white px-5 py-3 font-bold text-slate-900 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg">{t.talk}</a>
+            <a href="#demo" className="rounded-xl border border-slate-400 px-5 py-3 font-bold text-white transition duration-200 hover:bg-white/10">{t.demo}</a>
           </div>
         </div>
       </div>
@@ -88,44 +112,121 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
       <h2 id="demo" className="mt-12 scroll-mt-24 text-2xl font-bold text-white">{t.demo}</h2>
       <p className="mt-1 text-slate-300">{t.demoSub}</p>
       <div className="mt-6 grid gap-8 md:grid-cols-[1fr_1.2fr] items-start">
-        <div className="space-y-5 order-2 md:order-1">
-          <label className="block"><span className={lab}>{t.name}</span>
-            <input value={name} maxLength={30} onChange={(e) => setName(e.target.value)} placeholder={t.def.name} className={inp} /></label>
-          <label className="block"><span className={lab}>{t.tag}</span>
-            <input value={tag} maxLength={40} onChange={(e) => setTag(e.target.value)} placeholder={t.def.tag} className={inp} /></label>
-          <div><p className={lab}>{t.logo}</p>
-            <div className="mt-2 flex flex-wrap gap-2">{LOGOS.map((x) => (
-              <button key={x} type="button" aria-pressed={logo === x} onClick={() => setLogo(x)}
-                className={`grid h-11 w-11 place-items-center rounded-full bg-white text-sm font-bold text-green-900 ${logo === x ? "ring-4 ring-green-400" : ""}`}>{face(x)}</button>))}</div></div>
-          <div><p className={lab}>{t.color}</p>
-            <div className="mt-2 flex gap-3">{COLORS.map((c) => (
-              <button key={c} type="button" aria-label={c} aria-pressed={color === c} onClick={() => setColor(c)} style={{ background: c }}
-                className={`h-10 w-10 rounded-full ${color === c ? "ring-4 ring-white/80" : ""}`} />))}</div></div>
-          <div><p className={lab}>{t.type}</p>
-            <div className="mt-2 flex flex-wrap gap-2">{TYPES.map((x) => (
-              <button key={x.id} type="button" aria-pressed={type.id === x.id} onClick={() => setType(x)}
-                className={`rounded-lg border px-4 py-2 text-sm font-bold ${type.id === x.id ? "border-green-400 bg-green-700 text-white" : "border-slate-500 text-slate-100"}`}>{x[locale]}</button>))}</div></div>
-          <a href={href} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-white py-3 text-center font-bold text-slate-900">{t.cta}</a>
+        <div className="space-y-5 order-2 md:order-1 animate-fadeIn">
+          <label className="block">
+            <span className={lab}>{t.name}</span>
+            <input value={name} maxLength={30} onChange={(e) => setName(e.target.value)} placeholder={t.def.name} className={inp} />
+          </label>
+          <label className="block">
+            <span className={lab}>{t.tag}</span>
+            <input value={tag} maxLength={40} onChange={(e) => setTag(e.target.value)} placeholder={t.def.tag} className={inp} />
+          </label>
+          <div>
+            <p className={lab}>{t.logo}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {LOGOS.map((x) => (
+                <button
+                  key={x}
+                  type="button"
+                  aria-pressed={logo === x}
+                  onClick={() => setLogo(x)}
+                  className={`grid h-11 w-11 place-items-center rounded-full bg-white text-sm font-bold text-green-900 transition duration-200 hover:scale-110 ${logo === x ? "ring-4 ring-green-400 scale-105" : "hover:ring-2 hover:ring-green-300/50"}`}
+                >
+                  {face(x)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className={lab}>{t.color}</p>
+            <div className="mt-2 flex gap-3">
+              {COLORS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-label={c}
+                  aria-pressed={color === c}
+                  onClick={() => setColor(c)}
+                  style={{ background: c }}
+                  className={`h-10 w-10 rounded-full transition duration-200 hover:scale-110 ${color === c ? "ring-4 ring-white/80 scale-105" : "hover:ring-2 hover:ring-white/40"}`}
+                />
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className={lab}>{t.type}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {TYPES.map((x) => (
+                <button
+                  key={x.id}
+                  type="button"
+                  aria-pressed={type.id === x.id}
+                  onClick={() => setType(x)}
+                  className={`rounded-lg border px-4 py-2 text-sm font-bold transition duration-200 hover:-translate-y-0.5 ${type.id === x.id ? "border-green-400 bg-green-700 text-white shadow-md" : "border-slate-500 text-slate-100 hover:border-slate-300 hover:bg-white/5"}`}
+                >
+                  {x[locale]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <a href={href} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-white py-3 text-center font-bold text-slate-900 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+            {t.cta}
+          </a>
         </div>
 
         <div className="order-1 md:order-2">
-          <div className="mb-3 flex justify-center gap-2">{(["m", "d"] as const).map((v) => (
-            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}
-              className={`rounded-full px-4 py-1.5 text-sm font-bold ${view === v ? "bg-white text-slate-900" : "border border-slate-500 text-slate-100"}`}>{v === "m" ? t.mobile : t.desktop}</button>))}</div>
+          <div className="mb-3 flex justify-center gap-2">
+            {(["m", "d"] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={view === v}
+                onClick={() => setView(v)}
+                className={`rounded-full px-4 py-1.5 text-sm font-bold transition duration-200 ${view === v ? "bg-white text-slate-900 shadow" : "border border-slate-500 text-slate-100 hover:bg-white/10"}`}
+              >
+                {v === "m" ? t.mobile : t.desktop}
+              </button>
+            ))}
+          </div>
           <div className={`mx-auto overflow-hidden bg-[#f4fbf4] text-slate-800 transition-all duration-500 ${desk ? "w-full max-w-[560px] rounded-xl border-4 border-slate-600" : "w-full max-w-[280px] rounded-[2rem] border-8 border-slate-600"}`}>
             <div style={{ background: color }} className="flex items-center gap-2 px-3 py-2.5 text-white">
               {!desk && <span aria-hidden className="text-lg">☰</span>}
               <Logo />
-              <div className="min-w-0 flex-1 leading-tight"><p className="truncate text-sm font-bold">{n}</p><p className="truncate text-[10px] font-bold text-yellow-200">{tg}</p></div>
-              {desk && <div className="hidden gap-3 text-[11px] font-bold sm:flex">{t.menu.map((m) => <span key={m}>{m}</span>)}</div>}
+              <div className="min-w-0 flex-1 leading-tight">
+                <p className="truncate text-sm font-bold">{n}</p>
+                <p className="truncate text-[10px] font-bold text-yellow-200">{tg}</p>
+              </div>
+              {desk && (
+                <div className="hidden gap-3 text-[11px] font-bold sm:flex">
+                  {t.menu.map((m) => (
+                    <span key={m}>{m}</span>
+                  ))}
+                </div>
+              )}
               <span aria-hidden>🛒</span>
             </div>
             <div className="flex gap-2 overflow-hidden px-3 pt-3">
-              {type.items.slice(0, desk ? 4 : 3).map((it) => <span key={it[1][0]} className="whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1 text-[11px] font-bold">{it[1][li]}</span>)}
-              <span style={{ background: color }} className="whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold text-white">{t.cats[0]}</span>
+              {type.items.slice(0, desk ? 4 : 3).map((it) => (
+                <span key={it[1][0]} className="whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1 text-[11px] font-bold">
+                  {it[1][li]}
+                </span>
+              ))}
+              <span style={{ background: color }} className="whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold text-white">
+                {t.cats[0]}
+              </span>
             </div>
-            <div className={`grid gap-3 p-3 ${desk ? "grid-cols-4" : "grid-cols-2"}`}>{type.items.slice(0, desk ? 4 : 2).map((it) => <Card key={it[1][0]} it={it} />)}</div>
-            {!desk && (<div style={{ background: color }} className="grid grid-cols-5 py-2 text-center text-[9px] font-bold text-white">{t.nav.map((x) => <span key={x}>{x}</span>)}</div>)}
+            <div className={`grid gap-3 p-3 ${desk ? "grid-cols-4" : "grid-cols-2"}`}>
+              {type.items.slice(0, desk ? 4 : 2).map((it) => (
+                <Card key={it[1][0]} it={it} />
+              ))}
+            </div>
+            {!desk && (
+              <div style={{ background: color }} className="grid grid-cols-5 py-2 text-center text-[9px] font-bold text-white">
+                {t.nav.map((x) => (
+                  <span key={x}>{x}</span>
+                ))}
+              </div>
+            )}
           </div>
           <p className="mt-3 text-center text-xs text-slate-300">{t.note}</p>
         </div>

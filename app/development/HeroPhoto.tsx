@@ -13,9 +13,9 @@ void main(){
     float age=t-r[i].z;
     float delta=length(dd)-age*.32;
     float amp=exp(-age*2.2)*exp(-delta*delta*140.);
-    d+=normalize(dd+vec2(1e-5))*sin(delta*46.)*amp*.03;
+    d+=normalize(dd+vec2(1e-5))*sin(delta*46.)*amp*.014;
   }
-  d+=(.0006+.0045*act)*vec2(sin(uv.y*16.+t*.35),cos(uv.x*12.+t*.3));
+  d+=(.00028+.0032*act)*vec2(sin(uv.y*16.+t*.35),cos(uv.x*12.+t*.3));
   vec2 u=clamp(uv+d,0.,1.);
   gl_FragColor=texture2D(tex,vec2(map.x+u.x*map.z,map.y+u.y*map.w));
 }`;
