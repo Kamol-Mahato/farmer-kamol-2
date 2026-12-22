@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { siteConfig } from "@/lib/siteConfig";
 
 type Props = {
   locale?: "bn" | "en";
@@ -115,15 +116,41 @@ export default function ProductButtons({
     );
   };
 
+  const contactBtn =
+    "py-3 px-1 rounded-xl font-bold text-sm md:text-base leading-6 whitespace-nowrap flex items-center justify-center gap-1 text-center active:scale-95 transition";
+
+  const contactRow = () => (
+    <div className="grid grid-cols-2 gap-3">
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${contactBtn} bg-green-700 text-white hover:bg-green-600`}
+      >
+        💬 WhatsApp Us
+      </a>
+      <a
+        href={`tel:${siteConfig.contact.phone}`}
+        className={`${contactBtn} border-2 border-green-600 text-green-700 hover:bg-green-50`}
+      >
+        <span className="md:hidden">{isEn ? "📞 Call Now" : "📞 কল করুন"}</span>
+        <span className="hidden md:inline">
+          📞 {siteConfig.contact.phoneDisplay}
+        </span>
+      </a>
+    </div>
+  );
+
   const withVideo = () => (
-    <div className="flex flex-col lg:flex-row gap-3">
-      <div className="lg:flex-[2]">{row(false)}</div>
+    <div className="flex flex-col gap-3">
+      {!isNegotiable && row(false)}
+      {contactRow()}
       {videoHref && (
         <a
           href={videoHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="lg:flex-1 py-3 px-2 rounded-xl font-bold text-sm flex items-center justify-center text-center border-2 border-green-600 text-green-700 hover:bg-green-50 active:scale-95 transition"
+          className="py-3 px-2 rounded-xl font-bold text-sm flex items-center justify-center text-center border-2 border-green-600 text-green-700 hover:bg-green-50 active:scale-95 transition"
         >
           {isEn ? "▶ See how it's made" : "▶ কীভাবে তৈরি হয় দেখুন"}
         </a>

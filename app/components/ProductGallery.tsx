@@ -49,8 +49,36 @@ export default function ProductGallery({
 
   return (
     <div>
+      <div className="flex gap-2">
+      {count > 1 && (
+        <div className="relative w-12 md:w-16 flex-shrink-0">
+          <div className="absolute inset-0 flex flex-col overflow-y-auto">
+            <div className="my-auto flex flex-col gap-2">
+              {list.map((src, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setIdx(i)}
+                  aria-label={`${isEn ? "Image" : "ছবি"} ${i + 1}`}
+                  className={`relative w-12 h-12 md:w-16 md:h-16 rounded-lg overflow-hidden flex-shrink-0 border-2 transition ${
+                    i === idx ? "border-green-600" : "border-gray-200"
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt={`${name} ${i + 1}`}
+                    fill
+                    sizes="64px"
+                    className="object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
       <div
-        className="group relative aspect-square w-full rounded-2xl bg-gray-50 overflow-hidden mb-3 cursor-zoom-in"
+        className="group relative aspect-square flex-1 min-w-0 rounded-2xl bg-gray-50 overflow-hidden cursor-zoom-in"
         onClick={onMainClick}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
@@ -108,29 +136,7 @@ export default function ProductGallery({
           </>
         )}
       </div>
-      {count > 1 && (
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {list.map((src, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setIdx(i)}
-              aria-label={`${isEn ? "Image" : "ছবি"} ${i + 1}`}
-              className={`relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 border-2 transition ${
-                i === idx ? "border-green-600" : "border-gray-200"
-              }`}
-            >
-              <Image
-                src={src}
-                alt={`${name} ${i + 1}`}
-                fill
-                sizes="64px"
-                className="object-cover"
-              />
-            </button>
-          ))}
-        </div>
-      )}
+      </div>
       {open && (
         <ImageLightbox
           images={list.map((src, i) => ({ src, alt: `${name} ${i + 1}` }))}
