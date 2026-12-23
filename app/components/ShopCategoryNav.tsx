@@ -85,7 +85,7 @@ export default function ShopCategoryNav({
 
   return (
     <>
-      <div className="bg-green-50 h-4 md:h-2" aria-hidden />
+      <div className="bg-green-50 h-1 md:h-2" aria-hidden />
 
       {/* মোবাইলে (আর চিপ না থাকলে সব জায়গায়) সাধারণ লাইন, আটকায় না */}
       <div className={`bg-green-50 px-2 pb-1 ${hasChips ? "md:hidden" : ""}`}>

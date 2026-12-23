@@ -7,7 +7,7 @@ interface BreadcrumbItem {
 
 export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav className="bg-green-50 px-2 py-2 pt-8 md:pt-5">
+    <nav className="bg-green-50 px-2 py-2 md:pt-5">
       <div className="max-w-7xl mx-auto">
         <ol className="flex items-center flex-wrap gap-1 text-base text-xl">
           {items.map((item, index) => {

@@ -79,7 +79,7 @@ export default function ProductButtons({
 
   const row = (compact: boolean) => {
     if (isNegotiable) return whatsappBtn(compact);
-    const pad = compact ? "py-2 text-sm" : "py-3 text-base";
+    const pad = compact ? "py-2 text-sm" : "py-2 text-base";
     return (
       <div className="flex gap-3 w-full">
         <button
@@ -117,7 +117,7 @@ export default function ProductButtons({
   };
 
   const contactBtn =
-    "py-3 px-1 rounded-xl font-bold text-sm md:text-base leading-6 whitespace-nowrap flex items-center justify-center gap-1 text-center active:scale-95 transition";
+    "py-2 px-1 rounded-xl font-bold text-sm md:text-base leading-6 whitespace-nowrap flex items-center justify-center gap-1 text-center active:scale-95 transition";
 
   const contactRow = () => (
     <div className="grid grid-cols-2 gap-3">
@@ -150,7 +150,7 @@ export default function ProductButtons({
           href={videoHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-3 px-2 rounded-xl font-bold text-sm flex items-center justify-center text-center border-2 border-green-600 text-green-700 hover:bg-green-50 active:scale-95 transition"
+          className="py-1.5 px-2 rounded-xl font-bold text-sm flex items-center justify-center text-center border-2 border-green-600 text-green-700 hover:bg-green-50 active:scale-95 transition"
         >
           {isEn ? "▶ See how it's made" : "▶ কীভাবে তৈরি হয় দেখুন"}
         </a>
