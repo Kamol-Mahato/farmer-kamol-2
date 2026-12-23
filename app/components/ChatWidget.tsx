@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { siteConfig } from "@/lib/siteConfig";
+import ChatTextarea from "./ChatTextarea";
+import MobileContactMenu from "./MobileContactMenu";
 import { connectChatSocket } from "@/lib/chatSocket";
 import {
   CHAT_WELCOME_TEXT,
@@ -123,7 +125,14 @@ export default function ChatWidget() {
     return () => mq.removeEventListener("change", update);
   }, []);
   // 💬 "লাইভ চ্যাট – কিছু জানতে চান?" বাবল মিনিমাইজ অবস্থাতেও আসবে; রিপ্লাই এলে মোবাইলে প্রিভিউ দেখাবে
-  const bubbleVisible = (showTooltip || unread > 0) && !isOpen;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const bubbleVisible = (showTooltip || unread > 0) && !isOpen && !menuOpen;
+
+  // 📱 মোবাইলে অন্য পেজে গেলে শুরুর অবস্থায়
+  useEffect(() => {
+    setMenuOpen(false);
+    if (window.matchMedia("(max-width: 767px)").matches) setIsOpen(false);
+  }, [pathname]);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const wsRef = useRef<WebSocket | null>(null);
@@ -514,7 +523,7 @@ export default function ChatWidget() {
   if (minimized === null) return null;
 
   return (
-    <div className="fixed right-4 bottom-[9.75rem] md:bottom-24 z-[60]">
+    <div className="fixed right-4 bottom-20 md:bottom-24 z-[60]">
       {isOpen && (
         <div className="bg-white w-[calc(100vw-2rem)] max-w-[360px] h-[min(470px,72vh)] rounded-3xl shadow-2xl flex flex-col border border-gray-100 overflow-hidden mb-3 transition-all duration-300">
           <div className="relative overflow-hidden bg-gradient-to-br from-[#055a36] to-[#034026] text-white px-4 py-3.5 flex justify-between items-center shadow-md">
@@ -617,14 +626,11 @@ export default function ChatWidget() {
             onSubmit={handleSendMessage}
             className="p-3 bg-white border-t border-gray-100 flex items-center gap-2"
           >
-            <input
-              type="text"
+            <ChatTextarea
               value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              placeholder={
-                isEn ? "Type your question..." : "আপনার প্রশ্নটি লিখুন..."
-              }
-              className="flex-1 border border-gray-200 bg-gray-50 rounded-full px-4 py-2 text-xs sm:text-[13px] focus:outline-none focus:bg-white focus:border-[#055a36] text-gray-800 transition"
+              onChange={setInputText}
+              placeholder={isEn ? "Type your question..." : "আপনার প্রশ্নটি লিখুন..."}
+              className="flex-1 min-w-0 border border-gray-200 bg-gray-50 rounded-2xl px-4 py-2 text-xs sm:text-[13px] focus:outline-none focus:bg-white focus:border-[#055a36] text-gray-800"
             />
             <button
               type="submit"
@@ -647,7 +653,7 @@ export default function ChatWidget() {
         {/* 💬 স্পিচ বাবল (মিনিমাইজ হলে ট্যাবের পাশে সরে যায়) */}
         <div
           className={`absolute right-full mr-3 transition-transform duration-500 ease-in-out motion-reduce:transition-none ${
-            minimized ? "translate-x-[48px] md:translate-x-[164px]" : "translate-x-0"
+            minimized ? "md:translate-x-[164px]" : "translate-x-0"
           }`}
         >
           <button
@@ -702,7 +708,7 @@ export default function ChatWidget() {
           onClick={restoreChat}
           tabIndex={minimized ? 0 : -1}
           aria-label={isEn ? "Show live chat" : "লাইভ চ্যাট দেখান"}
-          className={`absolute -right-4 top-1/2 -mt-6 flex h-12 w-7 items-center justify-center rounded-l-full bg-[#055a36] text-white shadow-lg cursor-pointer transition-all duration-500 ease-in-out hover:w-9 motion-reduce:transition-none ${
+          className={`max-md:hidden absolute -right-4 top-1/2 -mt-6 flex h-12 w-7 items-center justify-center rounded-l-full bg-[#055a36] text-white shadow-lg cursor-pointer transition-all duration-500 ease-in-out hover:w-9 motion-reduce:transition-none ${
             minimized
               ? "translate-x-0 opacity-100"
               : "translate-x-full opacity-0 pointer-events-none"
@@ -724,7 +730,7 @@ export default function ChatWidget() {
         {/* মূল বাটন (মিনিমাইজ হলে ডানে স্লাইড করে বেরিয়ে যায়) */}
         <div
           aria-hidden={minimized}
-          className={`relative transition-all duration-500 ease-in-out motion-reduce:transition-none ${
+          className={`max-md:hidden relative transition-all duration-500 ease-in-out motion-reduce:transition-none ${
             minimized
               ? "translate-x-[calc(100%+1rem)] opacity-0 pointer-events-none"
               : "translate-x-0 opacity-100"
@@ -833,6 +839,15 @@ export default function ChatWidget() {
             </button>
           )}
         </div>
+        <MobileContactMenu
+          isEn={isEn}
+          open={menuOpen}
+          setOpen={setMenuOpen}
+          chatOpen={isOpen}
+          onChat={toggleChat}
+          onCloseChat={() => setIsOpen(false)}
+          unread={unread}
+        />
       </div>
     </div>
   );

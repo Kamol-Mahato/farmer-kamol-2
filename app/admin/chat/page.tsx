@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import ChatTextarea from "@/app/components/ChatTextarea";
 import { connectChatSocket } from "@/lib/chatSocket";
 
 type LastMessage = {
@@ -565,15 +566,14 @@ export default function AdminChatPage() {
 
               <form
                 onSubmit={handleReply}
-                className="p-2 sm:p-3 border-t bg-white flex gap-2"
+                className="p-2 sm:p-3 border-t bg-white flex items-end gap-2"
               >
-                <input
-                  type="text"
+                <ChatTextarea
                   value={replyText}
-                  onChange={(e) => setReplyText(e.target.value)}
+                  onChange={setReplyText}
                   placeholder="রিপ্লাই লিখুন..."
-                  disabled={detail.status === "CLOSED"}
-                  className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-green-600 disabled:bg-gray-50 disabled:text-gray-400"
+                  disabled={detail?.status === "CLOSED"}
+                  className="flex-1 min-w-0 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#055a36] disabled:bg-gray-50 disabled:text-gray-400"
                 />
                 <button
                   type="submit"

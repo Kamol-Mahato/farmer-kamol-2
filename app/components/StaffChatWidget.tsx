@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import ChatTextarea from "@/app/components/ChatTextarea";
 import { connectChatSocket } from "@/lib/chatSocket";
 import { useStaffChat } from "./StaffChatProvider";
 
@@ -640,15 +641,14 @@ export default function StaffChatWidget() {
 
               <form
                 onSubmit={handleReply}
-                className="p-2 border-t bg-white flex gap-2 shrink-0"
+                className="p-2 border-t bg-white flex items-end gap-2 shrink-0"
               >
-                <input
-                  type="text"
+                <ChatTextarea
                   value={replyText}
-                  onChange={(e) => setReplyText(e.target.value)}
+                  onChange={setReplyText}
                   placeholder="রিপ্লাই লিখুন..."
                   disabled={detail?.status === "CLOSED"}
-                  className="flex-1 border border-gray-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-[#055a36] disabled:bg-gray-50"
+                  className="flex-1 min-w-0 border border-gray-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-[#055a36] disabled:bg-gray-50 disabled:text-gray-400"
                 />
                 <button
                   type="submit"

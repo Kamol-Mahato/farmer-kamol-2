@@ -3,6 +3,8 @@ import { usePathname } from "next/navigation";
 import { getLocaleFromPath } from "@/lib/i18n";
 import { sendGAEvent } from "@next/third-parties/google";
 import { useEffect, useState } from "react";
+import { siteConfig } from "@/lib/siteConfig";
+import MobileContactMenu from "./MobileContactMenu";
 
 const WA_MIN_KEY = "fk_wa_min_at"; // মিনিমাইজ করার সময়
 const WA_MIN_MS = 24 * 60 * 60 * 1000; // ২৪ ঘণ্টা
@@ -49,10 +51,22 @@ export default function FloatingWhatsAppButton() {
     };
   }, []);
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => setMenuOpen(false), [pathname]);
+
   if (minimized === null) return null;
 
+  // ইনভেস্ট পেজে লাইভ চ্যাট নেই, তাই মোবাইল মেনু এখান থেকে
+  const isInvest = /^(\/en)?\/invest(\/|$)/.test(pathname);
+
   return (
-    <div className="fixed right-4 bottom-20 md:bottom-6 z-[60]">
+    <>
+    {isInvest && (
+      <div className="fixed right-4 bottom-20 z-[60] md:hidden">
+        <MobileContactMenu isEn={locale === "en"} open={menuOpen} setOpen={setMenuOpen} />
+      </div>
+    )}
+    <div className="fixed right-4 bottom-20 md:bottom-6 z-[60] max-md:hidden">
       <div className="relative">
         {/* ◀ মিনিমাইজ অবস্থায় ডান কিনারার ছোট ট্যাব (স্মুথ স্লাইড ইন) */}
         <button
@@ -95,7 +109,7 @@ export default function FloatingWhatsAppButton() {
           />
 
           <a
-            href="https://wa.me/8801737939688"
+            href={"https://wa.me/" + siteConfig.contact.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={minimized ? -1 : 0}
@@ -142,6 +156,7 @@ export default function FloatingWhatsAppButton() {
         </div>
       </div>
     </div>
+    </>
   );
 }
 
