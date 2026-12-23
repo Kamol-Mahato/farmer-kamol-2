@@ -3,6 +3,12 @@
 import { useSyncExternalStore } from "react";
 
 // দর্শকের ফোনের সময় অনুযায়ী দৃশ্য। পরীক্ষার জন্য ঠিকানার শেষে ?sky=night দেওয়া যায়
+// "night|9:05" আকারে দৃশ্য আর সময় একসাথে, তাই মিনিট বদলালেই আপডেট হয়
+function getSnapshot() {
+  const d = new Date();
+  return getPhase() + "|" + (d.getHours() % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0");
+}
+
 function getPhase() {
   const test = new URLSearchParams(window.location.search).get("sky");
   if (test === "morning" || test === "day" || test === "evening" || test === "night") return test;
@@ -15,7 +21,7 @@ function getPhase() {
 }
 
 function subscribe(update: () => void) {
-  const id = setInterval(update, 60000);
+  const id = setInterval(update, 1000);
   return () => clearInterval(id);
 }
 
@@ -41,11 +47,13 @@ const css = [
 ].join("");
 
 export default function FooterScene({ isEn }: { isEn: boolean }) {
-  const phase = useSyncExternalStore(subscribe, getPhase, () => null);
+  const snapshot = useSyncExternalStore(subscribe, getSnapshot, () => null);
 
   // সার্ভারে সময় জানা নেই, তাই আগে শুধু জায়গা রাখা হয়
-  if (!phase) return <div className="h-40 md:hidden" />;
+  if (!snapshot) return <div className="h-40 md:hidden" />;
 
+  const [phase, clock] = snapshot.split("|") as [keyof typeof scenes, string];
+  const time = isEn ? clock : clock.replace(/\d/g, (n) => "০১২৩৪৫৬৭৮৯"[Number(n)]);
   const c = scenes[phase];
   const night = phase === "night";
 
@@ -55,7 +63,7 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
       <style>{css}</style>
       <div className="relative h-24 overflow-hidden" style={{ background: c.sky }}>
         <span className="absolute left-3 top-2 text-sm font-bold" style={{ color: c.ink }}>
-          {isEn ? c.en : c.bn}
+          {isEn ? c.en : c.bn} · {time}
         </span>
         <svg viewBox="0 0 360 96" width="100%" height="100%" style={{ overflow: "visible" }}>
           {/* সূর্য / চাঁদ */}

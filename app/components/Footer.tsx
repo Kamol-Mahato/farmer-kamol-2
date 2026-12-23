@@ -647,27 +647,24 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* উপরে যান — শুধু মোবাইলে (নিজের লাইনে) */}
-          <div className="lg:hidden flex justify-end mr-[4px] -mt-10">
-              <button
-                type="button"
-                aria-label={locale === "en" ? "Back to top" : "উপরে যান"}
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-800 text-white shadow-md active:scale-90 transition-transform"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="h-5 w-5" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
-                </svg>
-              </button>
-          </div>
         </div>
       </div>
 
       {/* কপিরাইট বার */}
       <div className="bg-green-800 text-white border-t border-green-700 pt-3 pb-0 md:py-3 mt-2">
         <div className="max-w-7xl mx-auto px-4 sm:pr-24 flex flex-col sm:flex-row justify-between items-center text-[11px] text-green-200 gap-3 sm:gap-2">
-          <p className="order-2 sm:order-1" suppressHydrationWarning>
+          <p className="relative order-2 w-full text-center sm:order-1 sm:w-auto" suppressHydrationWarning>
             {t.copyright.replace("{year}", yearText)}
+            <button
+              type="button"
+              aria-label={locale === "en" ? "Back to top" : "উপরে যান"}
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="lg:hidden absolute -right-1 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-yellow-400 text-green-900 shadow-md ring-2 ring-white active:scale-90 transition-transform sm:static sm:ml-3 sm:translate-y-0 sm:align-middle"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} className="h-5 w-5" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
+              </svg>
+            </button>
           </p>
           <div className="footer-bottom-links order-1 sm:order-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-8 sm:mr-10">
             <Link
