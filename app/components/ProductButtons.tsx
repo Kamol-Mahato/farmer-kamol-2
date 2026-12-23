@@ -125,13 +125,13 @@ export default function ProductButtons({
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${contactBtn} bg-green-700 text-white hover:bg-green-600`}
+        className={`${contactBtn} border-2 border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100`}
       >
         💬 WhatsApp Us
       </a>
       <a
         href={`tel:${siteConfig.contact.phone}`}
-        className={`${contactBtn} border-2 border-green-600 text-green-700 hover:bg-green-50`}
+        className={`${contactBtn} border-2 border-blue-600 bg-blue-50 text-blue-700 hover:bg-blue-100`}
       >
         <span className="md:hidden">{isEn ? "📞 Call Now" : "📞 কল করুন"}</span>
         <span className="hidden md:inline">
@@ -150,7 +150,7 @@ export default function ProductButtons({
           href={videoHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-1.5 px-2 rounded-xl font-bold text-sm flex items-center justify-center text-center border-2 border-green-600 text-green-700 hover:bg-green-50 active:scale-95 transition"
+          className="py-1.5 px-2 rounded-xl font-bold text-sm flex items-center justify-center text-center border-2 border-amber-500 bg-amber-50 text-amber-800 hover:bg-amber-100 active:scale-95 transition"
         >
           {isEn ? "▶ See how it's made" : "▶ কীভাবে তৈরি হয় দেখুন"}
         </a>
