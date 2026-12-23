@@ -1,4 +1,5 @@
 "use client";
+import FooterScene from "./FooterScene";
 import { useBackToClose } from "@/app/components/useBackToClose";
 import Link from "next/link";
 import { useEffect, useState } from "react"; // ট্রেড লাইসেন্স খসড়া  ছবি বড় করে দেখানোর জন্য
@@ -663,31 +664,31 @@ export default function Footer() {
       </div>
 
       {/* কপিরাইট বার */}
-      <div className="bg-green-800 text-white border-t border-green-700 py-3 mt-2">
+      <div className="bg-green-800 text-white border-t border-green-700 pt-3 pb-0 md:py-3 mt-2">
         <div className="max-w-7xl mx-auto px-4 sm:pr-24 flex flex-col sm:flex-row justify-between items-center text-[11px] text-green-200 gap-3 sm:gap-2">
           <p className="order-2 sm:order-1" suppressHydrationWarning>
             {t.copyright.replace("{year}", yearText)}
           </p>
-          <div className="footer-bottom-links order-1 sm:order-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-8 sm:mr-10">
+          <div className="footer-bottom-links order-1 sm:order-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-8 sm:mr-10">
             <Link
               href={href("/privacy-policy")}
-              className="inline-block px-1 py-1.5 hover:text-yellow-400 transition"
+              className="inline-block px-1 py-3.5 sm:py-1.5 hover:text-yellow-400 transition"
             >
               {t.privacyPolicy}
             </Link>
             <Link
               href={href("/terms")}
-              className="inline-block px-1 py-1.5 hover:text-yellow-400 transition"
+              className="inline-block px-1 py-3.5 sm:py-1.5 hover:text-yellow-400 transition"
             >
               {t.terms}
             </Link>
             <Link
               href={href("/return-policy")}
-              className="inline-block px-1 py-1.5 hover:text-yellow-400 transition"
+              className="inline-block px-1 py-3.5 sm:py-1.5 hover:text-yellow-400 transition"
             >
               {t.returnPolicy}
             </Link>
-            <span className="w-full text-center text-green-300 sm:w-auto">
+            <span className="hidden sm:inline text-green-300">
             Developed by{" "}
               <Link
                 href={href("/development")}
@@ -699,7 +700,17 @@ export default function Footer() {
               </Link>
             </span>
           </div>
+          <Link
+            href={href("/development")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="order-3 sm:hidden block px-4 py-3.5 text-center text-green-300 active:text-yellow-200"
+          >
+            Developed by{" "}
+            <span className="font-semibold text-yellow-300">Kamol Kumar Mahato</span>
+          </Link>
         </div>
+        <FooterScene isEn={locale === "en"} />
       </div>
       {/* ট্রেড লাইসেন্স খসড়া ের বড় ছবি (পপআপ) — বাইরে বা ✕ এ ক্লিক করলে বন্ধ হবে */}
       {licenseOk && licenseOpen && (
