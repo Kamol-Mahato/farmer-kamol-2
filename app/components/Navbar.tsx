@@ -623,7 +623,7 @@ export default function Navbar() {
               aria-label="Language Switch"
               title={t.langSwitch}
             >
-              {locale === "bn" ? "EN" : "বাং"}
+              {locale === "bn" ? "English" : "বাংলা"}
             </Link>
 
             <Link
