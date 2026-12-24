@@ -15,7 +15,7 @@ export default function ScrollTopButton({ hideOnMobile = false }: { hideOnMobile
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const section = window.innerWidth < 768 ? document.getElementById("invest-section") : null;
       // সেকশন না থাকা পেজে আগের মতো ৭০০px স্ক্রলের পর
-      setShow(section ? section.getBoundingClientRect().top <= 80 : window.scrollY > 700);
+      setShow(section ? section.getClientRects().length > 0 && section.getBoundingClientRect().bottom <= 80 : window.scrollY > 700);
       setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
     };
     onScroll();
@@ -29,7 +29,7 @@ export default function ScrollTopButton({ hideOnMobile = false }: { hideOnMobile
       aria-label={label}
       title={label}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`${hideOnMobile ? "hidden md:flex" : "flex"} fixed right-[1.1rem] bottom-[10rem] md:right-6 md:bottom-[11rem] z-[60] h-11 w-11 items-center justify-center rounded-full bg-green-800 text-white shadow-lg transition-all duration-300 hover:bg-green-700 ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      className={`fk-top-btn ${hideOnMobile ? "hidden md:flex" : "flex"} fixed right-[1.1rem] bottom-[11rem] md:right-6 md:bottom-[11rem] z-[60] h-11 w-11 items-center justify-center rounded-full bg-green-800 text-white shadow-lg transition-all duration-300 hover:bg-green-700 ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
       <svg viewBox="0 0 48 48" fill="none" strokeWidth={3} className="absolute -inset-1 h-[52px] w-[52px] -rotate-90" aria-hidden="true">
         <circle cx="24" cy="24" r="22" stroke="#bbf7d0" />

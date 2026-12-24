@@ -104,6 +104,7 @@ export default function InvestSection({
 
   return (
     <section
+      id="invest-section"
       ref={sectionRef}
       className="bg-[#FAF9F6] py-8 md:py-10 px-4 border-y border-green-100/80"
     >

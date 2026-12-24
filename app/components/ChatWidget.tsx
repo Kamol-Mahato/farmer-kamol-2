@@ -524,6 +524,8 @@ export default function ChatWidget() {
 
   return (
     <div className="fixed right-4 bottom-20 md:bottom-24 z-[60]">
+      {/* চ্যাট মেনু বা চ্যাট বক্স খোলা থাকলে উপরে যান বাটন লুকাবে */}
+      {(menuOpen || isOpen) && <style>{".fk-top-btn{display:none !important}"}</style>}
       {isOpen && (
         <div className="bg-white w-[calc(100vw-2rem)] max-w-[360px] h-[min(470px,72vh)] rounded-3xl shadow-2xl flex flex-col border border-gray-100 overflow-hidden mb-3 transition-all duration-300">
           <div className="relative overflow-hidden bg-gradient-to-br from-[#055a36] to-[#034026] text-white px-4 py-3.5 flex justify-between items-center shadow-md">
