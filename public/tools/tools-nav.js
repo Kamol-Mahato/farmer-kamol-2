@@ -6,12 +6,14 @@
       ["🎨 থাম্বনেইল মেকার", "/tools/thumbnail-maker.html", "maker"],
       ["🌱 Daily Post", "/tools/thumbnail-maker.html#daily-post", "post"],
       ["🎞️ Daily Reel", "/tools/daily-reel.html", "reel"],
+      ["📜 পুরনো পাতা", "/tools/old-paper-note.html", "paper"],
       ["🖼️ সহজ থাম্বনেইল", "/tools/thumbnail-simple.html", "simple"]
     ];
   
     function current() {
       var p = location.pathname;
       if (p.indexOf("daily-reel") > -1) return "reel";
+      if (p.indexOf("old-paper") > -1) return "paper";
       if (p.indexOf("thumbnail-simple") > -1) return "simple";
       return location.hash === "#daily-post" ? "post" : "maker";
     }
