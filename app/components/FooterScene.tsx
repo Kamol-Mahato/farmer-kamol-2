@@ -3,16 +3,24 @@
 import { useSyncExternalStore } from "react";
 
 // দর্শকের ফোনের সময় অনুযায়ী দৃশ্য। পরীক্ষার জন্য ঠিকানার শেষে ?sky=night দেওয়া যায়
-// "night|9:05" আকারে দৃশ্য আর সময় একসাথে, তাই মিনিট বদলালেই আপডেট হয়
-function getSnapshot() {
+// "দৃশ্য|সম্ভাষণ|সময়" একসাথে, তাই মিনিট বদলালেই আপডেট হয়
+// পরীক্ষার জন্য ?sky=night (দৃশ্য) বা ?hour=13 (ঘণ্টা) দেওয়া যায়
+function getNow() {
   const d = new Date();
-  return getPhase() + "|" + (d.getHours() % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0");
+  const h = new URLSearchParams(window.location.search).get("hour");
+  if (h && Number(h) >= 0 && Number(h) < 24) d.setHours(Number(h));
+  return d;
 }
 
-function getPhase() {
+function getSnapshot() {
+  const d = getNow();
+  const clock = (d.getHours() % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0");
+  return getPhase(d) + "|" + getSlot(d.getHours()) + "|" + clock;
+}
+
+function getPhase(d: Date) {
   const test = new URLSearchParams(window.location.search).get("sky");
   if (test === "morning" || test === "day" || test === "evening" || test === "night") return test;
-  const d = new Date();
   const m = d.getHours() * 60 + d.getMinutes();
   if (m >= 330 && m < 600) return "morning";
   if (m >= 600 && m < 990) return "day";
@@ -20,28 +28,64 @@ function getPhase() {
   return "night";
 }
 
+// সম্ভাষণের ৬টি সময়
+function getSlot(hour: number) {
+  if (hour >= 4 && hour < 6) return "dawn";
+  if (hour >= 6 && hour < 12) return "morning";
+  if (hour >= 12 && hour < 15) return "noon";
+  if (hour >= 15 && hour < 18) return "afternoon";
+  if (hour >= 18 && hour < 21) return "evening";
+  return "night";
+}
+
+const greetings = {
+  dawn: { bn: "ভোরের শুভেচ্ছা", en: "Good Morning", bnMsg: "দিনের শুরুটা সুন্দর হোক", enMsg: "Wishing you a wonderful start to your day" },
+  morning: { bn: "শুভ সকাল", en: "Good Morning", bnMsg: "আপনার দিনটি ভালো কাটুক", enMsg: "Have a great day ahead" },
+  noon: { bn: "শুভ মধ্যাহ্ন", en: "Good Afternoon", bnMsg: "আশা করি আপনার দিনটি ভালো কাটছে", enMsg: "Hope your day is going well" },
+  afternoon: { bn: "শুভ অপরাহ্ণ", en: "Good Afternoon", bnMsg: "আশা করি আপনার দিনটি ভালো কাটছে", enMsg: "Hope you're having a great afternoon" },
+  evening: { bn: "শুভ সন্ধ্যা", en: "Good Evening", bnMsg: "আশা করি আপনার দিনটি ভালো কেটেছে", enMsg: "Hope you had a wonderful day" },
+  night: { bn: "শুভ রাত্রি", en: "Good Night", bnMsg: "সুন্দর হোক আগামীর সকাল", enMsg: "Good night, wishing you a bright morning ahead" },
+} as const;
+
 function subscribe(update: () => void) {
   const id = setInterval(update, 1000);
   return () => clearInterval(id);
 }
 
 const scenes = {
-  morning: { sky: "linear-gradient(#fbcfe8, #fef3c7)", orb: "#fbbf24", y: 50, ink: "#14532d", land: "#22c55e", bn: "শুভ সকাল", en: "Good Morning" },
-  day: { sky: "linear-gradient(#7dd3fc, #e0f2fe)", orb: "#facc15", y: 26, ink: "#14532d", land: "#22c55e", bn: "শুভ দিন", en: "Good Day" },
-  evening: { sky: "linear-gradient(#7c3aed, #fb923c)", orb: "#f97316", y: 58, ink: "#ffffff", land: "#15803d", bn: "শুভ সন্ধ্যা", en: "Good Evening" },
-  night: { sky: "linear-gradient(#0f172a, #1e3a5f)", orb: "#fef9c3", y: 26, ink: "#fef9c3", land: "#14532d", bn: "শুভ রাত্রি", en: "Good Night" },
+  morning: { sky: "linear-gradient(#fbcfe8, #fef3c7)", orb: "#fbbf24", y: 50, land: "#22c55e" },
+  day: { sky: "linear-gradient(#7dd3fc, #e0f2fe)", orb: "#facc15", y: 26, land: "#22c55e" },
+  evening: { sky: "linear-gradient(#7c3aed, #fb923c)", orb: "#f97316", y: 58, land: "#15803d" },
+  night: { sky: "linear-gradient(#0f172a, #1e3a5f)", orb: "#fef9c3", y: 26, land: "#14532d" },
 } as const;
 
 const css = [
   ".fs-orb{animation:fs-glow 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}",
   ".fs-cloud{animation:fs-drift 16s ease-in-out infinite alternate}",
   ".fs-bird{animation:fs-fly 12s linear infinite}",
-  ".fs-tree{animation:fs-sway 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}",
+  ".fs-gust{animation:fs-gust 6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}",
+  ".fs-leaf{animation:fs-rustle 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}",
+  ".fs-frond{animation:fs-frond 2.8s ease-in-out infinite alternate}",
+  ".fs-grass{animation:fs-grass 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}",
+  ".fs-fall{animation:fs-fall 6s linear infinite;opacity:0}",
+  ".fs-graze{animation:fs-graze 5s ease-in-out infinite}",
+  ".fs-peck{animation:fs-peck 2.2s ease-in-out infinite}",
+  ".fs-waddle{animation:fs-waddle 6s ease-in-out infinite alternate}",
+  ".fs-tail{animation:fs-grass 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top center}",
+  "@keyframes fs-graze{0%,35%,100%{transform:rotate(0deg)}55%,80%{transform:rotate(28deg)}}",
+  "@keyframes fs-peck{0%,50%,70%,100%{transform:rotate(0deg)}60%,80%{transform:rotate(38deg)}}",
+  "@keyframes fs-waddle{to{transform:translateX(12px)}}",
   ".fs-blink{animation:fs-blink 2.4s ease-in-out infinite}",
+  ".fs-msg{display:block;background:linear-gradient(90deg,#fff 40%,#fde047 50%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fs-shine 4s linear infinite}",
+  "@keyframes fs-shine{from{background-position:100% 0}to{background-position:0 0}}",
+  "@keyframes fs-gust{0%,100%{transform:rotate(-1deg)}20%{transform:rotate(4deg)}32%{transform:rotate(1deg)}46%{transform:rotate(6deg)}68%{transform:rotate(0deg)}}",
+  "@keyframes fs-rustle{from{transform:translateX(-1px) rotate(-3deg)}to{transform:translateX(1.5px) rotate(4deg)}}",
+  "@keyframes fs-frond{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}",
+  "@keyframes fs-grass{from{transform:skewX(4deg)}to{transform:skewX(-16deg)}}",
+  "@keyframes fs-fall{0%{transform:translate(0,0) rotate(0deg);opacity:0}10%{opacity:1}55%{transform:translate(45px,8px) rotate(200deg)}100%{transform:translate(100px,28px) rotate(420deg);opacity:0}}",
   "@keyframes fs-glow{50%{transform:scale(1.1)}}",
   "@keyframes fs-drift{to{transform:translateX(50px)}}",
   "@keyframes fs-fly{from{transform:translateX(-60px)}to{transform:translateX(420px)}}",
-  "@keyframes fs-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}",
   "@keyframes fs-blink{50%{opacity:.15}}",
   "@media (prefers-reduced-motion:reduce){.fs *{animation:none!important}}",
 ].join("");
@@ -50,9 +94,10 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, () => null);
 
   // সার্ভারে সময় জানা নেই, তাই আগে শুধু জায়গা রাখা হয়
-  if (!snapshot) return <div className="h-40 md:hidden" />;
+  if (!snapshot) return <div className="h-[11.75rem] md:hidden" />;
 
-  const [phase, clock] = snapshot.split("|") as [keyof typeof scenes, string];
+  const [phase, slot, clock] = snapshot.split("|") as [keyof typeof scenes, keyof typeof greetings, string];
+  const g = greetings[slot];
   const time = isEn ? clock : clock.replace(/\d/g, (n) => "০১২৩৪৫৬৭৮৯"[Number(n)]);
   const c = scenes[phase];
   const night = phase === "night";
@@ -61,11 +106,14 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
     // pb-16 = নিচের মেনু বারের জায়গা, যেন দৃশ্য ঢাকা না পড়ে
     <div className="fs md:hidden mt-1 pb-16" style={{ background: c.land }} aria-hidden="true">
       <style>{css}</style>
-      <div className="relative h-24 overflow-hidden" style={{ background: c.sky }}>
-        <span className="absolute left-3 top-2 text-sm font-bold" style={{ color: c.ink }}>
-          {isEn ? c.en : c.bn} · {time}
-        </span>
-        <svg viewBox="0 0 360 96" width="100%" height="100%" style={{ overflow: "visible" }}>
+      <div className="relative h-[7.5rem] overflow-hidden" style={{ background: c.sky }}>
+        {/* বাঁয়ে সম্ভাষণ ও সময়, ডানে বার্তা; লেখা স্থির, শুধু আলোর ঝিলিক */}
+        <div className="absolute inset-x-0 top-0 z-10 flex h-9 items-center gap-2 px-3 text-sm text-white" style={{ background: "rgba(15,23,42,.5)" }}>
+          <span className="shrink-0 font-bold">{isEn ? g.en : g.bn} · {time}</span>
+          <span className="shrink-0 opacity-50">|</span>
+          <span className="fs-msg min-w-0 flex-1 text-xs leading-4">{isEn ? g.enMsg : g.bnMsg}</span>
+        </div>
+        <svg viewBox="0 -24 360 120" width="100%" height="100%" style={{ overflow: "visible" }}>
           {/* সূর্য / চাঁদ */}
           <circle className="fs-orb" cx="225" cy={c.y} r="13" fill={c.orb} />
           {night && <circle cx="231" cy={c.y - 4} r="11" fill="#14233f" />}
@@ -80,6 +128,11 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
                 <ellipse cx="140" cy="30" rx="18" ry="7" />
                 <ellipse cx="150" cy="25" rx="11" ry="8" />
               </g>
+              <g className="fs-cloud" style={{ animationDelay: "-9s" }} fill="#fff" opacity=".65">
+                <ellipse cx="262" cy="24" rx="17" ry="6" />
+                <ellipse cx="255" cy="20" rx="10" ry="7" />
+              </g>
+              <path className="fs-bird" style={{ animationDelay: "-5s" }} d="M10 24q4-5 8 0q4-5 8 0M32 31q3-4 6 0q3-4 6 0M0 34q3-4 6 0q3-4 6 0" fill="none" stroke="#334155" strokeWidth="1.3" />
               <path className="fs-bird" d="M0 44q5-6 10 0q5-6 10 0M22 36q4-5 8 0q4-5 8 0" fill="none" stroke="#334155" strokeWidth="1.5" />
             </>
           )}
@@ -87,15 +140,93 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
           {/* মাঠ (চওড়া পর্দাতেও দুই পাশ ভরা থাকবে) */}
           <path d="M-400 76H0Q90 66 180 76T360 76H760V97H-400Z" fill={c.land} />
 
-          {/* গাছ */}
-          <g className="fs-tree">
-            <rect x="35" y="58" width="5" height="22" fill="#78350f" />
-            <circle cx="37" cy="52" r="15" fill="#166534" />
+          {/* গাছ: কাণ্ড স্থির, পাতার থোকা বাতাসে দোলে */}
+          {[{ x: 37, y: 52, r: 1, delay: 0 }, { x: 140, y: 57, r: 0.75, delay: 0.7 }].map((t) => (
+            <g key={t.x} transform={`translate(${t.x} ${t.y}) scale(${t.r})`}>
+              <path d="M-3 30L-1.5 4H1.5L3 30ZM0 14L-8 4M0 12L8 3" fill="#78350f" stroke="#78350f" strokeWidth="2" />
+              <g className="fs-gust" style={{ animationDelay: t.delay + "s" }}>
+                {[[-9, 2, 9, "#166534"], [9, 1, 9, "#15803d"], [0, -3, 12, "#166534"], [-5, -10, 8, "#15803d"], [6, -9, 8, "#16a34a"]].map(([x, y, size, color], i) => (
+                  <circle key={i} className="fs-leaf" style={{ animationDelay: -(i * 0.37 + t.delay) + "s" }} cx={x} cy={y} r={size} fill={String(color)} />
+                ))}
+              </g>
+            </g>
+          ))}
+
+          {/* কলাগাছ */}
+          <g transform="translate(300 54)">
+            <path d="M-3 28L-2 0H2L3 28Z" fill="#65a30d" />
+            {[
+              "M0 0Q-14-18-30-6Q-14-8 0 0",
+              "M0 0Q-12-28-20-24Q-12-14 0 0",
+              "M0 0Q-4-26 6-30Q8-14 0 0",
+              "M0 0Q12-24 26-18Q12-12 0 0",
+              "M0 0Q18-10 30 6Q14-4 0 0",
+            ].map((d, i) => (
+              <g key={d} className="fs-frond" style={{ animationDelay: -i * 0.45 + "s", transformOrigin: "0 0" }}>
+                <path d={d} fill={i % 2 ? "#4d7c0f" : "#3f9142"} />
+              </g>
+            ))}
           </g>
-          <g className="fs-tree" style={{ animationDelay: "1s" }}>
-            <rect x="138" y="62" width="4" height="17" fill="#78350f" />
-            <circle cx="140" cy="57" r="11" fill="#166534" />
+
+          {/* ঘাস */}
+          {[18, 55, 122, 158, 215, 255, 280, 325, 348].map((x, i) => (
+            <g key={x} className="fs-grass" style={{ animationDelay: -i * 0.21 + "s" }}>
+              <path d={`M${x} 84q-1-5-4-7q5 1 5 6q0-6 2-9q1 5 0 9q2-4 5-5q-3 3-3 6Z`} fill="#166534" />
+            </g>
+          ))}
+
+          {/* পুকুর */}
+          <ellipse cx="34" cy="90" rx="36" ry="6" fill={night ? "#1e3a8a" : "#38bdf8"} />
+          <path d="M8 91h10M46 93h12M28 87h8" stroke="#e0f2fe" strokeWidth="1" opacity=".6" />
+
+          {/* গরু, হাঁস, মুরগি রাতে ঘরে থাকে */}
+          {!night && (
+            <>
+          {/* গরু */}
+          <g transform="translate(168 74)">
+            <path d="M5 9V18M10 10V18M22 10V18M27 9V18" stroke="#7c2d12" strokeWidth="2.5" />
+            <path className="fs-tail" d="M3 3Q-3 7-2 14" fill="none" stroke="#7c2d12" strokeWidth="1.5" />
+            <rect x="2" y="0" width="28" height="12" rx="6" fill="#b45309" />
+            <ellipse cx="14" cy="4" rx="6" ry="3.5" fill="#fef3c7" />
+            <g transform="translate(28 4)">
+              <g className="fs-graze">
+                <path d="M4-6L3-10M9-6L11-10" stroke="#fef3c7" strokeWidth="1.5" />
+                <path d="M-2-2L5-7L13 1Q13 5 9 5L0 5Z" fill="#b45309" />
+                <circle cx="7" cy="-2" r="1" fill="#1c1917" />
+              </g>
+            </g>
           </g>
+
+              {[[13, 88, 0], [40, 89, -0.6]].map(([x, y, delay]) => (
+                <g key={x} transform={`translate(${x} ${y})`}>
+                  <g className="fs-waddle" style={{ animationDelay: delay + "s" }}>
+                    <path d="M10-4L14-3L10-1Z" fill="#f97316" />
+                    <path d="M-11 5H11" stroke="#e0f2fe" strokeWidth="1" />
+                    <path d="M-9-3Q-6 0-2-1L5-1Q4-8 8-8Q12-7 10-2Q9 5 0 5Q-8 5-9-3Z" fill="#fff" />
+                    <circle cx="8.5" cy="-5" r=".8" fill="#1c1917" />
+                  </g>
+                </g>
+              ))}
+              {[[120, 87, 0, "#dc2626"], [138, 90, -1, "#f59e0b"]].map(([x, y, delay, color]) => (
+                <g key={String(x)} transform={`translate(${x} ${y})`}>
+                  <path d="M-2 2V6M2 2V6" stroke="#facc15" strokeWidth="1.2" />
+                  <path d="M-8-5L-3-2H2Q6 4-1 4Q-7 3-8-5Z" fill={String(color)} />
+                  <g transform="translate(2 -1)">
+                    <g className="fs-peck" style={{ animationDelay: delay + "s" }}>
+                      <circle cx="2" cy="-3" r="3" fill={String(color)} />
+                      <path d="M1-6L3-8L4-5Z" fill="#ef4444" />
+                      <path d="M4.5-4L8-2.5L4.5-1.5Z" fill="#facc15" />
+                    </g>
+                  </g>
+                </g>
+              ))}
+            </>
+          )}
+
+          {/* উড়ে যাওয়া পাতা */}
+          {[[46, 46, 0], [145, 52, 2.5], [308, 40, 4]].map(([x, y, delay]) => (
+            <ellipse key={x} className="fs-fall" style={{ animationDelay: delay + "s", transformBox: "fill-box", transformOrigin: "center" }} cx={x} cy={y} rx="3" ry="1.6" fill="#a3e635" />
+          ))}
 
           {/* কুঁড়েঘর */}
           <rect x="68" y="60" width="42" height="24" fill="#d6a46a" />

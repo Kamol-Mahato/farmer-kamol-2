@@ -62,14 +62,14 @@ export default function MobileContactMenu({ isEn, open, setOpen, chatOpen, onCha
       )}
 
       {!showX && (
-        <span aria-hidden className="pointer-events-none absolute right-[-4px] top-1/2 -mt-[34px] h-[68px] w-[68px] rounded-full bg-[conic-gradient(from_0deg,rgba(251,191,36,0.18)_0deg,#fbbf24_70deg,rgba(251,191,36,0.18)_130deg,rgba(251,191,36,0.18)_360deg)] animate-[spin_4s_linear_infinite] motion-reduce:animate-none" />
+        <span aria-hidden className="pointer-events-none absolute right-[-14px] top-1/2 -mt-[34px] h-[68px] w-[68px] rounded-full bg-[conic-gradient(from_0deg,rgba(251,191,36,0.18)_0deg,#fbbf24_70deg,rgba(251,191,36,0.18)_130deg,rgba(251,191,36,0.18)_360deg)] animate-[spin_4s_linear_infinite] motion-reduce:animate-none" />
       )}
       <button
         type="button"
         onClick={() => (chatOpen ? onCloseChat?.() : setOpen(!open))}
         aria-expanded={open}
         aria-label={isEn ? "Contact us" : "যোগাযোগ করুন"}
-        className="relative flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#055a36] text-2xl text-white shadow-xl active:scale-95 transition-transform"
+        className="relative -right-3 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#055a36] text-2xl text-white shadow-xl active:scale-95 transition-transform"
       >
         {showX ? "✕" : "💬"}
         {!showX && unread > 0 && (

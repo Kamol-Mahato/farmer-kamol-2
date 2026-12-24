@@ -29,7 +29,7 @@ export default function ScrollTopButton({ hideOnMobile = false }: { hideOnMobile
       aria-label={label}
       title={label}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fk-top-btn ${hideOnMobile ? "hidden md:flex" : "flex"} fixed right-[1.1rem] bottom-[11rem] md:right-6 md:bottom-[11rem] z-[60] h-11 w-11 items-center justify-center rounded-full bg-green-800 text-white shadow-lg transition-all duration-300 hover:bg-green-700 ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      className={`fk-top-btn ${hideOnMobile ? "hidden md:flex" : "flex"} fixed right-[0.60rem] bottom-[11rem] md:right-6 md:bottom-[11rem] z-[60] h-11 w-11 items-center justify-center rounded-full bg-green-800 text-white shadow-lg transition-all duration-300 hover:bg-green-700 ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
       <svg viewBox="0 0 48 48" fill="none" strokeWidth={3} className="absolute -inset-1 h-[52px] w-[52px] -rotate-90" aria-hidden="true">
         <circle cx="24" cy="24" r="22" stroke="#bbf7d0" />
