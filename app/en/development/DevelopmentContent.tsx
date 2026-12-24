@@ -321,7 +321,7 @@ function PlanCard({
           <li
             key={f.text}
             className={`flex items-start gap-2.5 text-[15px] leading-snug ${
-              f.included ? "text-slate-700" : "text-slate-400 line-through"
+              f.included ? "text-slate-700" : "text-slate-500 line-through"
             }`}
           >
             {f.included ? (
@@ -424,6 +424,7 @@ export default function DevelopmentContent({
               href={`https://wa.me/${whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="WhatsApp"
               className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-sm font-bold bg-blue-700 hover:bg-blue-600 text-white transition"
             >
               <MessageCircle className="w-4 h-4" />
@@ -433,6 +434,7 @@ export default function DevelopmentContent({
         </div>
       </header>
 
+      <main>
       <LiveDemoHero whatsapp={whatsapp} locale="en" />
 
       <section className="max-w-5xl mx-auto px-4 py-10 md:py-12">
@@ -656,7 +658,7 @@ export default function DevelopmentContent({
             <blockquote className="text-lg md:text-xl text-slate-200 leading-relaxed italic">
               “Client reviews will be added soon. You’re welcome to share your experience too.”
             </blockquote>
-            <p className="mt-4 text-sm text-slate-500 font-mono">— placeholder</p>
+            <p className="mt-4 text-sm text-slate-400 font-mono">— placeholder</p>
           </Reveal>
         </div>
       </section>
@@ -715,6 +717,8 @@ export default function DevelopmentContent({
           </div>
         </Reveal>
       </section>
+
+      </main>
 
       <footer className="bg-slate-950 border-t border-white/10">
         <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-400">

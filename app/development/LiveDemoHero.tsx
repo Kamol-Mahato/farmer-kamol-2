@@ -136,6 +136,7 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
                   key={x}
                   type="button"
                   aria-pressed={logo === x}
+                  aria-label={`${t.logo}: ${x}`}
                   onClick={() => setLogo(x)}
                   className={`grid h-11 w-11 place-items-center rounded-full bg-white text-sm font-bold text-green-900 transition duration-200 hover:scale-110 ${logo === x ? "ring-4 ring-green-400 scale-105" : "hover:ring-2 hover:ring-green-300/50"}`}
                 >
