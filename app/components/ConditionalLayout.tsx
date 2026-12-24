@@ -93,7 +93,7 @@ export default function ConditionalLayout({
         <Footer />
       </div>
       <MobileBottomNav />
-      <ScrollTopButton />
+      <ScrollTopButton hideOnMobile={hideFooterOnMobile} />
       {hideFooterOnMobile && <div className="h-16 md:hidden" />}
     </MobileMenuProvider>
   );

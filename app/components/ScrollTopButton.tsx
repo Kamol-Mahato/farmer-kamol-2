@@ -3,22 +3,25 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getLocaleFromPath } from "@/lib/i18n";
 
-// শুধু পিসিতে: কিছুটা স্ক্রলের পর বাঁ দিকের কোণে ছোট ↑ বাটন
-export default function ScrollTopButton() {
+// ↑ বাটন: পিসিতে কিছুটা স্ক্রলের পর, মোবাইলে "অংশীদার হোন" সেকশন থেকে
+export default function ScrollTopButton({ hideOnMobile = false }: { hideOnMobile?: boolean }) {
   const [show, setShow] = useState(false);
   const [progress, setProgress] = useState(0);
-  const label = getLocaleFromPath(usePathname()) === "en" ? "Back to top" : "উপরে যান";
+  const pathname = usePathname();
+  const label = getLocaleFromPath(pathname) === "en" ? "Back to top" : "উপরে যান";
 
   useEffect(() => {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setShow(window.scrollY > 700);
+      const section = window.innerWidth < 768 ? document.getElementById("invest-section") : null;
+      // সেকশন না থাকা পেজে আগের মতো ৭০০px স্ক্রলের পর
+      setShow(section ? section.getBoundingClientRect().top <= 80 : window.scrollY > 700);
       setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   return (
     <button
@@ -26,7 +29,7 @@ export default function ScrollTopButton() {
       aria-label={label}
       title={label}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`hidden md:flex fixed right-6 bottom-[11rem] z-[60] h-11 w-11 items-center justify-center rounded-full bg-green-800 text-white shadow-lg transition-all duration-300 hover:bg-green-700 ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      className={`${hideOnMobile ? "hidden md:flex" : "flex"} fixed right-[1.1rem] bottom-[10rem] md:right-6 md:bottom-[11rem] z-[60] h-11 w-11 items-center justify-center rounded-full bg-green-800 text-white shadow-lg transition-all duration-300 hover:bg-green-700 ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
       <svg viewBox="0 0 48 48" fill="none" strokeWidth={3} className="absolute -inset-1 h-[52px] w-[52px] -rotate-90" aria-hidden="true">
         <circle cx="24" cy="24" r="22" stroke="#bbf7d0" />
