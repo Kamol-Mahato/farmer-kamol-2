@@ -47,3 +47,9 @@ export default async function ContestDetailPage({
   if (!item || !item.isPublished) notFound();
   return <ContestDetail item={item} locale="bn" />;
 }
+
+
+// ISR: প্রথম ভিজিটে পাতা তৈরি হয়ে ক্যাশে থাকবে
+export async function generateStaticParams() {
+  return [];
+}

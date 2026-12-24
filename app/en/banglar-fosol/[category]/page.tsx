@@ -161,3 +161,9 @@ export default async function FosolCategoryEnPage({
     </div>
   );
 }
+
+
+// ISR: প্রথম ভিজিটে পাতা তৈরি হয়ে ক্যাশে থাকবে
+export async function generateStaticParams() {
+  return [];
+}

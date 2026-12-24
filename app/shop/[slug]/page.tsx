@@ -359,3 +359,9 @@ export default async function ProductDetailPage({
     </>
   );
 }
+
+
+// ISR: প্রথম ভিজিটে পাতা তৈরি হয়ে ক্যাশে থাকবে
+export async function generateStaticParams() {
+  return [];
+}
