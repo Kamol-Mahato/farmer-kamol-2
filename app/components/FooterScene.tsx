@@ -75,6 +75,15 @@ const css = [
   "@keyframes fs-graze{0%,35%,100%{transform:rotate(0deg)}55%,80%{transform:rotate(28deg)}}",
   "@keyframes fs-peck{0%,50%,70%,100%{transform:rotate(0deg)}60%,80%{transform:rotate(38deg)}}",
   "@keyframes fs-waddle{to{transform:translateX(12px)}}",
+  ".fs-hen-front{transform:translate(132px,90px);animation:fs-walk 14s linear infinite,fs-front 14s linear infinite}",
+  ".fs-hen-back{opacity:0;animation:fs-walk 14s linear infinite,fs-back 14s linear infinite}",
+  "@keyframes fs-walk{0%{transform:translate(132px,90px)}18%,24%{transform:translate(96px,90px)}42%{transform:translate(62px,90px)}50%{transform:translate(62px,78px)}88%,92%{transform:translate(132px,78px)}100%{transform:translate(132px,90px)}}",
+  "@keyframes fs-front{0%,46%{opacity:1}46.1%,96%{opacity:0}96.1%,100%{opacity:1}}",
+  "@keyframes fs-back{0%,46%{opacity:0}46.1%,96%{opacity:1}96.1%,100%{opacity:0}}",
+  ".fs-cow{animation:fs-cow 20s linear infinite}",
+  ".fs-cow-face{animation:fs-cow-face 20s linear infinite}",
+  "@keyframes fs-cow{0%{transform:translateX(0)}35%,60%{transform:translateX(60px)}90%,100%{transform:translateX(0)}}",
+  "@keyframes fs-cow-face{0%,48%{transform:translateX(0) scaleX(1)}48.1%,96%{transform:translateX(38px) scaleX(-1)}96.1%,100%{transform:translateX(0) scaleX(1)}}",
   ".fs-blink{animation:fs-blink 2.4s ease-in-out infinite}",
   ".fs-msg{display:block;background:linear-gradient(90deg,#fff 40%,#fde047 50%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fs-shine 4s linear infinite}",
   "@keyframes fs-shine{from{background-position:100% 0}to{background-position:0 0}}",
@@ -89,6 +98,28 @@ const css = [
   "@keyframes fs-blink{50%{opacity:.15}}",
   "@media (prefers-reduced-motion:reduce){.fs *{animation:none!important}}",
 ].join("");
+
+const hens = [
+  { color: "#dc2626", delay: 0 },
+  { color: "#f59e0b", delay: -6 },
+];
+
+// একটি মুরগি (ডান দিকে মুখ করা)
+function Hen({ color }: { color: string }) {
+  return (
+    <>
+      <path d="M-2 2V6M2 2V6" stroke="#facc15" strokeWidth="1.2" />
+      <path d="M-8-5L-3-2H2Q6 4-1 4Q-7 3-8-5Z" fill={color} />
+      <g transform="translate(2 -1)">
+        <g className="fs-peck">
+          <circle cx="2" cy="-3" r="3" fill={color} />
+          <path d="M1-6L3-8L4-5Z" fill="#ef4444" />
+          <path d="M4.5-4L8-2.5L4.5-1.5Z" fill="#facc15" />
+        </g>
+      </g>
+    </>
+  );
+}
 
 export default function FooterScene({ isEn }: { isEn: boolean }) {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, () => null);
@@ -176,14 +207,16 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
           ))}
 
           {/* পুকুর */}
-          <ellipse cx="34" cy="90" rx="36" ry="6" fill={night ? "#1e3a8a" : "#38bdf8"} />
-          <path d="M8 91h10M46 93h12M28 87h8" stroke="#e0f2fe" strokeWidth="1" opacity=".6" />
+          <ellipse cx="28" cy="90" rx="28" ry="6" fill={night ? "#1e3a8a" : "#38bdf8"} />
+          <path d="M8 91h10M38 93h12M24 87h8" stroke="#e0f2fe" strokeWidth="1" opacity=".6" />
 
           {/* গরু, হাঁস, মুরগি রাতে ঘরে থাকে */}
           {!night && (
             <>
           {/* গরু */}
           <g transform="translate(168 74)">
+          <g className="fs-cow">
+          <g className="fs-cow-face">
             <path d="M5 9V18M10 10V18M22 10V18M27 9V18" stroke="#7c2d12" strokeWidth="2.5" />
             <path className="fs-tail" d="M3 3Q-3 7-2 14" fill="none" stroke="#7c2d12" strokeWidth="1.5" />
             <rect x="2" y="0" width="28" height="12" rx="6" fill="#b45309" />
@@ -196,8 +229,10 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
               </g>
             </g>
           </g>
+          </g>
+          </g>
 
-              {[[13, 88, 0], [40, 89, -0.6]].map(([x, y, delay]) => (
+              {[[11, 88, 0], [32, 89, -0.6]].map(([x, y, delay]) => (
                 <g key={x} transform={`translate(${x} ${y})`}>
                   <g className="fs-waddle" style={{ animationDelay: delay + "s" }}>
                     <path d="M10-4L14-3L10-1Z" fill="#f97316" />
@@ -207,17 +242,10 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
                   </g>
                 </g>
               ))}
-              {[[120, 87, 0, "#dc2626"], [138, 90, -1, "#f59e0b"]].map(([x, y, delay, color]) => (
-                <g key={String(x)} transform={`translate(${x} ${y})`}>
-                  <path d="M-2 2V6M2 2V6" stroke="#facc15" strokeWidth="1.2" />
-                  <path d="M-8-5L-3-2H2Q6 4-1 4Q-7 3-8-5Z" fill={String(color)} />
-                  <g transform="translate(2 -1)">
-                    <g className="fs-peck" style={{ animationDelay: delay + "s" }}>
-                      <circle cx="2" cy="-3" r="3" fill={String(color)} />
-                      <path d="M1-6L3-8L4-5Z" fill="#ef4444" />
-                      <path d="M4.5-4L8-2.5L4.5-1.5Z" fill="#facc15" />
-                    </g>
-                  </g>
+              {/* মুরগি: ঘরের পেছন দিয়ে যাওয়ার অংশ */}
+              {hens.map((h) => (
+                <g key={h.color} className="fs-hen-back" style={{ animationDelay: h.delay + "s" }}>
+                  <Hen color={h.color} />
                 </g>
               ))}
             </>
@@ -233,6 +261,16 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
           <path d="M60 62L89 42L118 62Z" fill="#a16207" />
           <rect x="84" y="68" width="10" height="16" fill="#78350f" />
           <rect x="72" y="66" width="8" height="8" fill={night || phase === "evening" ? "#fde047" : "#78350f"} />
+
+          {/* মুরগি: ঘরের সামনে দিয়ে যাওয়ার অংশ */}
+          {!night &&
+            hens.map((h) => (
+              <g key={h.color} className="fs-hen-front" style={{ animationDelay: h.delay + "s" }}>
+                <g transform="scale(-1 1)">
+                  <Hen color={h.color} />
+                </g>
+              </g>
+            ))}
 
           {/* জোনাকি */}
           {night &&

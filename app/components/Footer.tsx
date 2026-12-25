@@ -659,19 +659,19 @@ export default function Footer() {
           <div className="footer-bottom-links order-1 sm:order-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-8 sm:mr-10">
             <Link
               href={href("/privacy-policy")}
-              className="inline-block px-1 py-3.5 sm:py-1.5 hover:text-yellow-400 transition"
+              className="inline-block px-1 py-3.5 sm:py-1.5 max-sm:text-sm max-sm:font-semibold max-sm:text-white hover:text-yellow-400 transition"
             >
               {t.privacyPolicy}
             </Link>
             <Link
               href={href("/terms")}
-              className="inline-block px-1 py-3.5 sm:py-1.5 hover:text-yellow-400 transition"
+              className="inline-block px-1 py-3.5 sm:py-1.5 max-sm:text-sm max-sm:font-semibold max-sm:text-white hover:text-yellow-400 transition"
             >
               {t.terms}
             </Link>
             <Link
               href={href("/return-policy")}
-              className="inline-block px-1 py-3.5 sm:py-1.5 hover:text-yellow-400 transition"
+              className="inline-block px-1 py-3.5 sm:py-1.5 max-sm:text-sm max-sm:font-semibold max-sm:text-white hover:text-yellow-400 transition"
             >
               {t.returnPolicy}
             </Link>
@@ -691,10 +691,10 @@ export default function Footer() {
             href={href("/development")}
             target="_blank"
             rel="noopener noreferrer"
-            className="order-3 sm:hidden block px-4 py-3.5 text-center text-green-300 active:text-yellow-200"
+            className="order-3 sm:hidden block px-4 py-3.5 text-center text-sm font-semibold text-white active:text-yellow-200"
           >
             Developed by{" "}
-            <span className="font-semibold text-yellow-300">Kamol Kumar Mahato</span>
+            <span className="font-bold text-yellow-300">Kamol Kumar Mahato</span>
           </Link>
         </div>
         <FooterScene isEn={locale === "en"} />
