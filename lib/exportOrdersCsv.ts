@@ -21,7 +21,8 @@ export type CsvOrder = {
   orderStatus: string;
   customer: { name: string; phone: string };
   creator?: { name: string | null; phone: string } | null;
-  orderItems: { quantity: number; product: { name: string } }[];
+  orderItems: { quantity: number; sizeLabel?: string | null;
+  product: { name: string } }[];
   courierSummary: { courierStatus: string } | null;
 };
 
@@ -45,7 +46,7 @@ export function downloadOrdersCsv(
     const upazila = `"${(order.upazila || "-").replace(/"/g, '""')}"`;
     const note = `"${(order.customerNote || "-").replace(/"/g, '""')}"`;
     const products = `"${order.orderItems
-      .map((i) => `${i.product.name} x${i.quantity}`)
+      .map((i) => `${i.product.name}${i.sizeLabel ? ` (${i.sizeLabel})` : ""} x${i.quantity}`)
       .join("; ")
       .replace(/"/g, '""')}"`;
     const cod = order.finalCodAmount;

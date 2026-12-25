@@ -9,6 +9,7 @@ import { generateCustomId } from "@/lib/orderIdUtils";
 interface OrderItem {
   id: number;
   quantity: number;
+  sizeLabel?: string | null;
   product: { name: string; nameEn?: string | null; unit: string };
 }
 
@@ -50,7 +51,7 @@ const STATUS_COLOR: Record<string, string> = {
   DAMAGED: "bg-red-600 text-white border-red-700",
 };
 
-const productName = (item: OrderItem) => item.product.nameEn || item.product.name;
+const productName = (item: OrderItem) => (item.product.nameEn || item.product.name) + (item.sizeLabel ? ` (${item.sizeLabel})` : "");
 
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString("en-GB", {

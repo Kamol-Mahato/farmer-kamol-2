@@ -9,6 +9,7 @@ interface OrderItem {
   id: number;
   quantity: number;
   finalPrice: number;
+  sizeLabel?: string | null;
   product: { name: string; unit: string };
 }
 interface Order {
@@ -95,7 +96,7 @@ function A4Invoice({ order, qrUrl }: { order: Order; qrUrl: string }) {
         <tbody>
           {order.orderItems.map((item) => (
             <tr key={item.id} className="border-b border-gray-100">
-              <td className="px-3 py-2 text-gray-700">{item.product.name}</td>
+              <td className="px-3 py-2 text-gray-700">{item.product.name}{item.sizeLabel ? ` (${item.sizeLabel})` : ""}</td>
               <td className="px-3 py-2 text-center text-gray-600">
                 {item.quantity} {item.product.unit}
               </td>
@@ -177,7 +178,7 @@ function POSInvoice({ order, qrUrl }: { order: Order; qrUrl: string }) {
       <div className="border-t border-dashed border-gray-400 my-2" />
       {order.orderItems.map((item) => (
         <p key={item.id} className="text-xs">
-          {item.product.name} × {item.quantity} = ৳ {item.finalPrice}
+          {item.product.name}{item.sizeLabel ? ` (${item.sizeLabel})` : ""} × {item.quantity} = ৳ {item.finalPrice}
         </p>
       ))}
       <div className="border-t border-dashed border-gray-400 my-2" />

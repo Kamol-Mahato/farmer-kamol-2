@@ -36,7 +36,7 @@ export async function POST(
     const amountToCollect =
       order.paymentStatus === "PAID" ? 0 : order.finalCodAmount;
     const itemDescription = order.orderItems
-      .map((i) => `${i.product.name} x${i.quantity}`)
+      .map((i) => `${i.product.name}${i.sizeLabel ? ` (${i.sizeLabel})` : ""} x${i.quantity}`)
       .join(", ");
 
     const result = await createPathaoOrder({

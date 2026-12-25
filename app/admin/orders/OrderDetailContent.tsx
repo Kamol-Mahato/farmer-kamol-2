@@ -64,6 +64,7 @@ interface OrderItemData {
   id: number;
   quantity: number;
   finalPrice: number;
+  sizeLabel?: string | null;
   product: { name: string; unit: string };
 }
 interface EditLogData {
@@ -718,7 +719,7 @@ export default function OrderDetailContent({
                       className="flex justify-between items-center py-1.5 border-b last:border-0 border-gray-200"
                     >
                       <span>
-                        {item.product.name}{" "}
+                        {item.product.name}{item.sizeLabel ? ` (${item.sizeLabel})` : ""}{" "}
                         <span className="text-gray-400">
                           ({item.quantity} {item.product.unit})
                         </span>

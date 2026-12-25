@@ -9,6 +9,7 @@ import { generateCustomId } from "@/lib/orderIdUtils";
 interface OrderItem {
   id: number;
   quantity: number;
+  sizeLabel?: string | null;
   product: { name: string; unit: string };
 }
 
@@ -160,7 +161,7 @@ export default function CustomerOrderDetailPage() {
                 className="flex justify-between text-sm font-medium text-gray-800 border-b border-gray-50 pb-1.5 last:border-0"
               >
                 <span>
-                  {item.product.name} × {item.quantity}
+                  {item.product.name}{item.sizeLabel ? ` (${item.sizeLabel})` : ""} × {item.quantity}
                 </span>
                 <span className="text-gray-500 text-xs">{item.product.unit}</span>
               </li>
