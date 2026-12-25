@@ -75,7 +75,7 @@ export async function applyStockChangeForStatusTransition(
   });
 
   for (const item of orderItems) {
-    const kg = item.quantity * getUnitToKgMultiplier(item.product.unit);
+    const kg = item.quantity * (item.sizeStockKg ?? getUnitToKgMultiplier(item.product.unit));
     if (willRestore) {
       // Active status → Cancelled/Returned: স্টক গুদামে ফেরত
       await tx.product.update({
@@ -121,7 +121,7 @@ export async function applyPartialDeliveryStockRestore(
   const notReceivedRatio = notReceivedRawQty / totalRawQty;
   if (notReceivedRatio <= 0) return;
   for (const item of orderItems) {
-    const itemKg = item.quantity * getUnitToKgMultiplier(item.product.unit);
+    const itemKg = item.quantity * (item.sizeStockKg ?? getUnitToKgMultiplier(item.product.unit));
     const restoreKg = itemKg * notReceivedRatio;
     await tx.product.update({
       where: { id: item.productId },

@@ -86,7 +86,7 @@ export async function PUT(
     const products = await prisma.product.findMany({
       where: { id: { in: productIds } },
     });
-    if (products.length !== items.length) {
+    if (products.length !== new Set(productIds).size) {
       return NextResponse.json(
         { error: "এক বা একাধিক পণ্য খুঁজে পাওয়া যায়নি" },
         { status: 404 },
@@ -101,12 +101,19 @@ export async function PUT(
         where: { id: oldItem.productId },
       });
       const kg =
-        oldItem.quantity * getUnitToKgMultiplier(oldProduct?.unit || "কেজি");
+        oldItem.quantity * (oldItem.sizeStockKg ?? getUnitToKgMultiplier(oldProduct?.unit || "কেজি"));
       stockDelta[oldItem.productId] = (stockDelta[oldItem.productId] || 0) - kg;
     }
-    for (const newItem of items as { productId: number; quantity: number }[]) {
+    // একই পণ্য রাখা হলে আগের প্যাক সাইজ বজায় থাকবে
+    const unused = [...existingOrder.orderItems];
+    const newItems = (items as { productId: number; quantity: number; price: number }[]).map((item) => {
+      const i = unused.findIndex((o) => o.productId === item.productId);
+      const old = i >= 0 ? unused.splice(i, 1)[0] : null;
+      return { ...item, sizeLabel: old?.sizeLabel ?? null, sizeStockKg: old?.sizeStockKg ?? null };
+    });
+    for (const newItem of newItems) {
       const product = products.find((p) => p.id === newItem.productId)!;
-      const kg = newItem.quantity * getUnitToKgMultiplier(product.unit);
+      const kg = newItem.quantity * (newItem.sizeStockKg ?? getUnitToKgMultiplier(product.unit));
       stockDelta[newItem.productId] = (stockDelta[newItem.productId] || 0) + kg;
     }
 
@@ -186,12 +193,12 @@ export async function PUT(
           deliveryCharge,
           finalCodAmount,
           orderItems: {
-            create: (
-              items as { productId: number; quantity: number; price: number }[]
-            ).map((item) => ({
+            create: newItems.map((item) => ({
               productId: item.productId,
               quantity: item.quantity,
               finalPrice: Number(item.price),
+              sizeLabel: item.sizeLabel,
+              sizeStockKg: item.sizeStockKg,
             })),
           },
         },

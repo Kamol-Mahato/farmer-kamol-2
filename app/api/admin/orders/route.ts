@@ -319,12 +319,8 @@ export async function DELETE(request: Request) {
     }
 
     await prisma.$transaction(async (tx) => {
-      for (const item of order.orderItems) {
-        await tx.product.update({
-          where: { id: item.productId },
-          data: { stockQty: { increment: item.quantity } },
-        });
-      }
+      // বাতিল/ফেরত অর্ডারের স্টক আগেই ফেরত এসেছে, তাই দ্বিতীয়বার নয়
+      await applyStockChangeForStatusTransition(tx, orderIdInt, order.orderStatus, "CANCELLED");
       await tx.invoice.deleteMany({ where: { orderId: orderIdInt } });
       await tx.courierSummary.deleteMany({ where: { orderId: orderIdInt } });
       await tx.orderItem.deleteMany({ where: { orderId: orderIdInt } });
