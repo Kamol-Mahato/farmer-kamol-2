@@ -38,6 +38,14 @@ function getCookie(req: IncomingMessage, name: string): string | undefined {
 }
 
 app.prepare().then(async () => {
+  // অ্যাডমিনে কিছু বদলালে Cloudflare ক্যাশ মোছা
+  const { purgeCloudflareCache } = await import("./lib/cloudflare");
+  let purgeTimer: NodeJS.Timeout | undefined;
+  function schedulePurge(delay = 3000) {
+    clearTimeout(purgeTimer); // পরপর অনেক Save হলে একবারই purge
+    purgeTimer = setTimeout(() => void purgeCloudflareCache(), delay);
+  }
+
   const { verifySession } = await import("./lib/session");
   const { verifyVisitorSession } = await import("./lib/visitorSession");
   const { prisma } = await import("./lib/prisma");
@@ -45,6 +53,16 @@ app.prepare().then(async () => {
 
   const server = createServer((req, res) => {
     const parsedUrl = parse(req.url!, true);
+    const path = parsedUrl.pathname || "";
+    const isWrite = ["POST", "PUT", "PATCH", "DELETE"].includes(req.method || "");
+    const changesContent =
+      /^\/api\/(admin|blog)(\/|$)/.test(path) &&
+      !/^\/api\/admin\/(login|logout|chat|notifications|purge-cache|forgot-password|verify-otp|reset-password)/.test(path);
+    if (isWrite && changesContent) {
+      res.on("finish", () => {
+        if (res.statusCode < 400) schedulePurge();
+      });
+    }
     handle(req, res, parsedUrl);
   });
 
@@ -238,6 +256,7 @@ app.prepare().then(async () => {
   }, 30000);
 
   server.listen(port, () => {
+    if (!dev) schedulePurge(60000); // নতুন deploy-এর ১ মিনিট পর পুরনো ক্যাশ মোছা
     console.log(`> Ready on http://${hostname}:${port}`);
     console.log(`> WebSocket on ws://${hostname}:${port}/ws/chat`);
   });
