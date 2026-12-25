@@ -38,12 +38,15 @@ const T = {
 };
 
 export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: string; locale?: "bn" | "en" }) {
-  const t = T[locale], li = locale === "bn" ? 0 : 1;
+  const t = T[locale];
+  const [demoLang, setDemoLang] = useState<"bn" | "en">(locale);
+  const p = T[demoLang], li = demoLang === "bn" ? 0 : 1;
   const [name, setName] = useState(""), [tag, setTag] = useState("");
   const [color, setColor] = useState(COLORS[0]), [logo, setLogo] = useState(LOGOS[0]);
   const [fkOk, setFkOk] = useState(true);
   const [type, setType] = useState(TYPES[0]), [view, setView] = useState<"m" | "d">("m");
   const n = name.trim() || t.def.name, tg = tag.trim() || t.def.tag, desk = view === "d";
+  const pn = name.trim() || p.def.name, ptg = tag.trim() || p.def.tag;
   const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(t.msg(n, tg, type[locale]))}`;
   const ld = {
     "@context": "https://schema.org",
@@ -86,9 +89,9 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
     <div className="rounded-xl border border-slate-200 bg-white p-2 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
       <div className="text-3xl">{it[0]}</div>
       <p className="mt-1 text-xs font-bold text-slate-900">{it[1][li]}</p>
-      <p className="text-[11px] font-bold text-slate-600">{t.per} {it[2]}</p>
-      <p style={{ color }} className="mt-1 rounded-md border py-0.5 text-[10px] font-bold">{t.cart}</p>
-      <p style={{ background: color }} className="mt-1 rounded-md py-1 text-[10px] font-bold text-white">{t.order}</p>
+      <p className="text-[11px] font-bold text-slate-600">{p.per} {it[2]}</p>
+      <p style={{ color }} className="mt-1 rounded-md border py-0.5 text-[10px] font-bold">{p.cart}</p>
+      <p style={{ background: color }} className="mt-1 rounded-md py-1 text-[10px] font-bold text-white">{p.order}</p>
     </div>
   );
 
@@ -183,7 +186,20 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
         </Reveal>
 
         <Reveal delay={140} className="order-1 md:order-2">
-          <div className="mb-3 flex justify-center gap-2">
+          <div className="mb-3 flex flex-wrap justify-center gap-2">
+            <div className="flex overflow-hidden rounded-full border border-slate-500 text-sm font-bold">
+              {(["bn", "en"] as const).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  aria-pressed={demoLang === l}
+                  onClick={() => setDemoLang(l)}
+                  className={`px-3 py-1.5 transition duration-200 ${demoLang === l ? "bg-green-700 text-white" : "text-slate-100 hover:bg-white/10"}`}
+                >
+                  {l.toUpperCase()}
+                </button>
+              ))}
+            </div>
             {(["m", "d"] as const).map((v) => (
               <button
                 key={v}
@@ -201,12 +217,12 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
               {!desk && <span aria-hidden className="text-lg">☰</span>}
               <Logo />
               <div className="min-w-0 flex-1 leading-tight">
-                <p className="truncate text-sm font-bold">{n}</p>
-                <p className="truncate text-[10px] font-bold text-yellow-200">{tg}</p>
+                <p className="truncate text-sm font-bold">{pn}</p>
+                <p className="truncate text-[10px] font-bold text-yellow-200">{ptg}</p>
               </div>
               {desk && (
                 <div className="hidden gap-3 text-[11px] font-bold sm:flex">
-                  {t.menu.map((m) => (
+                  {p.menu.map((m) => (
                     <span key={m}>{m}</span>
                   ))}
                 </div>
@@ -220,7 +236,7 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
                 </span>
               ))}
               <span style={{ background: color }} className="whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold text-white">
-                {t.cats[0]}
+                {p.cats[0]}
               </span>
             </div>
             <div className={`grid gap-3 p-3 ${desk ? "grid-cols-4" : "grid-cols-2"}`}>
@@ -230,7 +246,7 @@ export default function LiveDemoHero({ whatsapp, locale = "bn" }: { whatsapp: st
             </div>
             {!desk && (
               <div style={{ background: color }} className="grid grid-cols-5 py-2 text-center text-[9px] font-bold text-white">
-                {t.nav.map((x) => (
+                {p.nav.map((x) => (
                   <span key={x}>{x}</span>
                 ))}
               </div>
