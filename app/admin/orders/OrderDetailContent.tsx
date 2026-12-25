@@ -419,7 +419,7 @@ export default function OrderDetailContent({
 
   return (
     <div
-      className={`bg-white rounded-2xl w-full max-w-2xl mx-auto shadow-2xl ring-1 ring-black/5 flex flex-col ${isModal ? "max-h-[90vh]" : ""}`}
+      className={`bg-white rounded-2xl w-full max-w-2xl mx-auto shadow-2xl ring-1 ring-black/5 flex flex-col ${isModal ? "max-h-[90vh] sm:max-w-xl sm:max-h-[100vh] sm:[zoom:0.85]" : ""}`}
     >
       {/* হেডার — ফিক্সড */}
       <div className="relative flex items-center justify-center px-6 py-4 bg-green-800 rounded-t-2xl">

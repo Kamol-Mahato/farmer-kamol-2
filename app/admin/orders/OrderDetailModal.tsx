@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import OrderDetailContent, { OrderDetailData } from "./OrderDetailContent";
 
 interface Props {
@@ -41,13 +41,37 @@ export default function OrderDetailModal({
       .finally(() => setLoading(false));
   }, [orderId]);
 
+  const pushedRef = useRef(false);
+
+  // পপ-আপ খুললে হিস্ট্রিতে একটি ধাপ যোগ হয়, যাতে Back দিলে শুধু পপ-আপ বন্ধ হয়
+  useEffect(() => {
+    if (orderId === null) return;
+    if (!pushedRef.current) {
+      window.history.pushState({ ...window.history.state, orderModal: true }, "");
+      pushedRef.current = true;
+    }
+    const handlePop = () => {
+      pushedRef.current = false;
+      onClose();
+    };
+    window.addEventListener("popstate", handlePop);
+    return () => window.removeEventListener("popstate", handlePop);
+  }, [orderId]);
+
+  // ✕ বা বাইরে ক্লিক করলেও ওই ধাপটি সরিয়ে বন্ধ হবে
+  const close = () => {
+    if (!pushedRef.current) return onClose();
+    pushedRef.current = false;
+    window.history.back();
+  };
+
   if (orderId === null) return null;
 
   return (
     <div
       className="fixed inset-0 bg-black/50 flex items-start justify-center z-50 overflow-y-auto px-7 pt-20 pb-8 sm:px-4 sm:pt-20 sm:pb-16"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) close();
       }}
     >
       {loading && (
@@ -59,7 +83,7 @@ export default function OrderDetailModal({
         <div className="bg-white rounded-2xl px-8 py-10 text-center max-w-sm">
           <p className="text-red-500 font-medium mb-4">{error}</p>
           <button
-            onClick={onClose}
+            onClick={close}
             className="text-sm border border-gray-300 px-4 py-2 rounded-lg"
           >
             বন্ধ করুন
@@ -70,10 +94,10 @@ export default function OrderDetailModal({
         <OrderDetailContent
           key={order.id}
           order={order}
-          onClose={onClose}
+          onClose={close}
           onOrderUpdated={onOrderUpdated}
           onDeleted={() => {
-            onClose();
+            close();
             onOrderUpdated?.();
           }}
           role={role}
