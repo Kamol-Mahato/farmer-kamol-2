@@ -279,15 +279,15 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
               <circle key={delay} className="fs-smoke" style={{ animationDelay: delay + "s", transformBox: "fill-box", transformOrigin: "center" }} cx="101.5" cy="41" r="3.5" fill="#e5e7eb" />
             ))}
 
-          {/* সাইনবোর্ড */}
-          <path d="M316 74V89M348 74V89" stroke="#a16207" strokeWidth="3" />
-          <rect x="306" y="62" width="52" height="18" rx="2" fill="#fef3c7" stroke="#78350f" strokeWidth="2" />
-          <text x="332" y="71" textAnchor="middle" fontSize="7" fontWeight="700" fill="#14532d" textLength="45" lengthAdjust="spacingAndGlyphs">Farmer Kamol</text>
-          <text x="332" y="77" textAnchor="middle" fontSize="4.5" fill="#78350f">farmerkamol.com</text>
+          {/* সাইনবোর্ড: বাঁ দিকে পুকুরের পাশে (ডানে চ্যাট বাটন থাকে) */}
+          <path d="M8 76V88M28 76V88" stroke="#a16207" strokeWidth="2.5" />
+          <rect x="2" y="59" width="32" height="20" rx="2" fill="#fef3c7" stroke="#78350f" strokeWidth="2" />
+          <text x="18" y="68" textAnchor="middle" fontSize="8" fontWeight="700" fill="#14532d" textLength="26" lengthAdjust="spacingAndGlyphs">Farmer</text>
+          <text x="18" y="76" textAnchor="middle" fontSize="8" fontWeight="700" fill="#14532d" textLength="24" lengthAdjust="spacingAndGlyphs">Kamol</text>
           {night && (
             <>
-              <circle className="fs-blink" cx="332" cy="57" r="7" fill="#fde047" opacity=".3" />
-              <rect x="329.5" y="54" width="5" height="7" rx="1.5" fill="#fde047" stroke="#1c1917" />
+              <circle className="fs-blink" cx="18" cy="54" r="7" fill="#fde047" opacity=".3" />
+              <rect x="15.5" y="51" width="5" height="7" rx="1.5" fill="#fde047" stroke="#1c1917" />
             </>
           )}
 
