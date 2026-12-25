@@ -96,6 +96,12 @@ const css = [
   "@keyframes fs-drift{to{transform:translateX(50px)}}",
   "@keyframes fs-fly{from{transform:translateX(-60px)}to{transform:translateX(420px)}}",
   "@keyframes fs-blink{50%{opacity:.15}}",
+  ".fs-home{animation:fs-home 15s linear infinite}",
+  "@keyframes fs-home{0%{transform:translate(0,0);opacity:0}4%{transform:translate(0,0);opacity:1}62%{transform:translate(var(--dx),var(--dy));opacity:1}66%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}",
+  ".fs-hen-in{transform:translate(132px,90px);animation:fs-hen-in 14s linear infinite}",
+  "@keyframes fs-hen-in{0%{transform:translate(132px,90px);opacity:0}4%{opacity:1}50%{transform:translate(96px,90px)}62%{transform:translate(89px,78px);opacity:1}66%,100%{transform:translate(89px,78px);opacity:0}}",
+  ".fs-smoke{animation:fs-smoke 4.5s ease-out infinite;opacity:0}",
+  "@keyframes fs-smoke{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:.75}100%{transform:translate(14px,-26px) scale(2);opacity:0}}",
   "@media (prefers-reduced-motion:reduce){.fs *{animation:none!important}}",
 ].join("");
 
@@ -132,6 +138,10 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
   const time = isEn ? clock : clock.replace(/\d/g, (n) => "০১২৩৪৫৬৭৮৯"[Number(n)]);
   const c = scenes[phase];
   const night = phase === "night";
+  const goHome = (dx: number, dy: number) =>
+    phase === "evening"
+      ? { className: "fs-home", style: { "--dx": dx + "px", "--dy": dy + "px" } as React.CSSProperties }
+      : {};
 
   return (
     // pb-16 = নিচের মেনু বারের জায়গা, যেন দৃশ্য ঢাকা না পড়ে
@@ -232,18 +242,8 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
           </g>
           </g>
 
-              {[[11, 88, 0], [32, 89, -0.6]].map(([x, y, delay]) => (
-                <g key={x} transform={`translate(${x} ${y})`}>
-                  <g className="fs-waddle" style={{ animationDelay: delay + "s" }}>
-                    <path d="M10-4L14-3L10-1Z" fill="#f97316" />
-                    <path d="M-11 5H11" stroke="#e0f2fe" strokeWidth="1" />
-                    <path d="M-9-3Q-6 0-2-1L5-1Q4-8 8-8Q12-7 10-2Q9 5 0 5Q-8 5-9-3Z" fill="#fff" />
-                    <circle cx="8.5" cy="-5" r=".8" fill="#1c1917" />
-                  </g>
-                </g>
-              ))}
               {/* মুরগি: ঘরের পেছন দিয়ে যাওয়ার অংশ */}
-              {hens.map((h) => (
+              {phase !== "evening" && hens.map((h) => (
                 <g key={h.color} className="fs-hen-back" style={{ animationDelay: h.delay + "s" }}>
                   <Hen color={h.color} />
                 </g>
@@ -265,12 +265,49 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
           {/* মুরগি: ঘরের সামনে দিয়ে যাওয়ার অংশ */}
           {!night &&
             hens.map((h) => (
-              <g key={h.color} className="fs-hen-front" style={{ animationDelay: h.delay + "s" }}>
+              <g key={h.color} className={phase === "evening" ? "fs-hen-in" : "fs-hen-front"} style={{ animationDelay: h.delay + "s" }}>
                 <g transform="scale(-1 1)">
                   <Hen color={h.color} />
                 </g>
               </g>
             ))}
+
+          {/* রান্নার ধোঁয়া: সকাল ও সন্ধ্যায় */}
+          <rect x="99" y="44" width="5" height="10" fill="#7c2d12" />
+          {(phase === "morning" || phase === "evening") &&
+            [0, 1.5, 3].map((delay) => (
+              <circle key={delay} className="fs-smoke" style={{ animationDelay: delay + "s", transformBox: "fill-box", transformOrigin: "center" }} cx="101.5" cy="41" r="3.5" fill="#e5e7eb" />
+            ))}
+
+          {/* সাইনবোর্ড */}
+          <path d="M316 74V89M348 74V89" stroke="#a16207" strokeWidth="3" />
+          <rect x="306" y="62" width="52" height="18" rx="2" fill="#fef3c7" stroke="#78350f" strokeWidth="2" />
+          <text x="332" y="71" textAnchor="middle" fontSize="7" fontWeight="700" fill="#14532d" textLength="45" lengthAdjust="spacingAndGlyphs">Farmer Kamol</text>
+          <text x="332" y="77" textAnchor="middle" fontSize="4.5" fill="#78350f">farmerkamol.com</text>
+          {night && (
+            <>
+              <circle className="fs-blink" cx="332" cy="57" r="7" fill="#fde047" opacity=".3" />
+              <rect x="329.5" y="54" width="5" height="7" rx="1.5" fill="#fde047" stroke="#1c1917" />
+            </>
+          )}
+
+          {/* হাঁস */}
+          {!night && (
+            <>
+              {[[11, 88, 0], [32, 89, -0.6]].map(([x, y, delay]) => (
+                <g key={x} transform={`translate(${x} ${y})`}>
+                  <g {...goHome(89 - Number(x), 79 - Number(y))}>
+                  <g className="fs-waddle" style={{ animationDelay: delay + "s" }}>
+                    <path d="M10-4L14-3L10-1Z" fill="#f97316" />
+                    <path d="M-11 5H11" stroke="#e0f2fe" strokeWidth="1" />
+                    <path d="M-9-3Q-6 0-2-1L5-1Q4-8 8-8Q12-7 10-2Q9 5 0 5Q-8 5-9-3Z" fill="#fff" />
+                    <circle cx="8.5" cy="-5" r=".8" fill="#1c1917" />
+                  </g>
+                </g>
+                </g>
+              ))}
+            </>
+          )}
 
           {/* জোনাকি */}
           {night &&
