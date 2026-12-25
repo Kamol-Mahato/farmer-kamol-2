@@ -1,3 +1,4 @@
+import { priceOrderLines } from "@/lib/orderGate";
 import { refreshIfSoldOut } from "@/lib/orderGate";
 import { prisma } from "@/lib/prisma";
 import { cookies } from "next/headers";
@@ -179,49 +180,13 @@ export async function POST(request: Request) {
       }
     }
 
-    const productIds = items.map((i: { productId: number }) => i.productId);
-    const products = await prisma.product.findMany({
-      where: { id: { in: productIds } },
-    });
-
-    if (products.length !== items.length) {
-      return NextResponse.json(
-        {
-          error: tr(
-            locale,
-            "এক বা একাধিক পণ্য খুঁজে পাওয়া যায়নি",
-            "One or more products were not found",
-          ),
-        },
-        { status: 404 },
-      );
+    const priced = await priceOrderLines(items);
+    if (priced.error) {
+      const { bn, en, status } = priced.error;
+      return NextResponse.json({ error: tr(locale, bn, en) }, { status });
     }
-
-    for (const item of items) {
-      const product = products.find((p) => p.id === item.productId);
-      const stockDeduction =
-        item.quantity * getUnitToKgMultiplier(product?.unit || "কেজি");
-      if (!product || product.stockQty < stockDeduction) {
-        return NextResponse.json(
-          {
-            error: tr(
-              locale,
-              `দুঃখিত, "${product?.name}" এর পর্যাপ্ত স্টক নেই। উপলব্ধ স্টক: ${product?.stockQty ?? 0} কেজি`,
-              `Sorry, there is not enough stock for "${product?.nameEn || product?.name}". Available stock: ${product?.stockQty ?? 0} kg`,
-            ),
-          },
-          { status: 400 },
-        );
-      }
-    }
-
-    const totalProductPrice = items.reduce(
-      (sum: number, item: { productId: number; quantity: number }) => {
-        const product = products.find((p) => p.id === item.productId)!;
-        return sum + product.pricePerUnit * item.quantity;
-      },
-      0,
-    );
+    const lines = priced.lines;
+    const totalProductPrice = lines.reduce((sum, l) => sum + l.lineTotal, 0);
     const totalQuantity = items.reduce(
       (sum: number, item: { quantity: number }) => sum + item.quantity,
       0,
@@ -263,27 +228,21 @@ export async function POST(request: Request) {
             paymentMethod === "GATEWAY" ? String(trxId).trim() : null,
           dailySeq,
           orderItems: {
-            create: items.map(
-              (item: { productId: number; quantity: number }) => {
-                const product = products.find((p) => p.id === item.productId)!;
-                return {
-                  productId: item.productId,
-                  quantity: item.quantity,
-                  finalPrice: product.pricePerUnit * item.quantity,
-                };
-              },
-            ),
+            create: lines.map((l) => ({
+              productId: l.productId,
+              quantity: l.quantity,
+              finalPrice: l.lineTotal,
+              sizeLabel: l.sizeLabel,
+              sizeStockKg: l.sizeStockKg,
+            })),
           },
         },
       });
 
-      for (const item of items) {
-        const product = products.find((p) => p.id === item.productId)!;
-        const stockDeduction =
-          item.quantity * getUnitToKgMultiplier(product.unit);
+      for (const l of lines) {
         await tx.product.update({
-          where: { id: item.productId },
-          data: { stockQty: { decrement: stockDeduction } },
+          where: { id: l.productId },
+          data: { stockQty: { decrement: l.deductKg } },
         });
       }
 

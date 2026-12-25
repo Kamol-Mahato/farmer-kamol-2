@@ -1,3 +1,4 @@
+import { getUnitToKgMultiplier } from "@/lib/unitKg";
 import { revalidatePath } from "next/cache";
 import { purgeCloudflareCache } from "@/lib/cloudflare";
 import { NextResponse } from "next/server";
@@ -79,10 +80,17 @@ export async function trackOrderSpike() {
 // অর্ডারের পর কোনো পণ্যের স্টক শেষ হলে তবেই পেজ ও Cloudflare ক্যাশ রিফ্রেশ
 export async function refreshIfSoldOut(productIds: number[]) {
   try {
-    const soldOut = await prisma.product.count({
-      where: { id: { in: productIds }, stockQty: { lte: 0 } },
+    const soldOut = await prisma.product.findMany({
+      where: { id: { in: productIds } },
+      include: { sizes: { where: { isActive: true } } },
     });
-    if (!soldOut) return;
+    const anyOut = soldOut.some((p) => {
+      if (p.stockQty <= 0) return true;
+      if (p.sizes.length === 0) return false;
+      const biggest = Math.max(getUnitToKgMultiplier(p.unit), ...p.sizes.map((s) => s.stockKg));
+      return p.stockQty + 1e-9 < biggest;
+    });
+    if (!anyOut) return;
     for (const path of ["/", "/en", "/shop", "/en/shop"]) revalidatePath(path);
     for (const path of ["/shop/[slug]", "/en/shop/[slug]", "/[landing]", "/en/[landing]"]) {
       revalidatePath(path, "page");
@@ -91,4 +99,51 @@ export async function refreshIfSoldOut(productIds: number[]) {
   } catch (error) {
     console.error("STOCK REFRESH ERROR:", error); // অর্ডার যেন আটকে না যায়
   }
+}
+
+// অর্ডারের প্রতিটা লাইনের দাম, ওজন ও স্টক ডাটাবেস থেকে হিসাব
+export async function priceOrderLines(
+  items: { productId: number; quantity: number; sizeId?: number | null }[],
+) {
+  const products = await prisma.product.findMany({
+    where: { id: { in: items.map((i) => Number(i.productId)) } },
+    include: { sizes: { where: { isActive: true } } },
+  });
+  const fail = (bn: string, en: string, status = 400) => ({ error: { bn, en, status }, lines: [] });
+  const lines = [];
+  const usedKg = new Map<number, number>();
+
+  for (const item of items) {
+    const product = products.find((p) => p.id === Number(item.productId));
+    if (!product) return fail("পণ্যটি খুঁজে পাওয়া যায়নি", "Product not found", 404);
+    const quantity = Number(item.quantity);
+    if (!Number.isFinite(quantity) || quantity < 1) return fail("পরিমাণ সঠিক নয়", "Invalid quantity");
+    const size = item.sizeId ? product.sizes.find((s) => s.id === Number(item.sizeId)) : null;
+    if (item.sizeId && !size) {
+      return fail("বাছাই করা সাইজটি এখন পাওয়া যাচ্ছে না", "The selected size is not available");
+    }
+    const price = size ? size.price : product.pricePerUnit;
+    const discount = size ? size.discountPrice : product.discountPrice;
+    const unitPrice = discount && discount < price ? discount : price;
+    const stockKg = size ? size.stockKg : getUnitToKgMultiplier(product.unit);
+
+    const total = (usedKg.get(product.id) || 0) + quantity * stockKg;
+    usedKg.set(product.id, total);
+    if (product.stockQty + 1e-9 < total) {
+      return fail(
+        `দুঃখিত, "${product.name}" এর পর্যাপ্ত স্টক নেই। উপলব্ধ স্টক: ${product.stockQty} কেজি`,
+        `Sorry, there is not enough stock for "${product.nameEn || product.name}". Available stock: ${product.stockQty} kg`,
+      );
+    }
+    lines.push({
+      product,
+      productId: product.id,
+      quantity,
+      lineTotal: unitPrice * quantity,
+      deductKg: quantity * stockKg,
+      sizeLabel: size ? size.label : null,
+      sizeStockKg: size ? size.stockKg : null,
+    });
+  }
+  return { error: null, lines };
 }

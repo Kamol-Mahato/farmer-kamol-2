@@ -1,3 +1,4 @@
+import { priceOrderLines } from "@/lib/orderGate";
 import { refreshIfSoldOut } from "@/lib/orderGate";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
       address,
       productId,
       quantity,
+      sizeId,
       customerNote,
       districtId,
       paymentMethod,
@@ -204,31 +206,15 @@ export async function POST(request: Request) {
       }
     }
 
-    const product = await prisma.product.findUnique({
-      where: { id: productId },
-    });
-    if (!product) {
-      return NextResponse.json(
-        {
-          error: tr(locale, "পণ্যটি খুঁজে পাওয়া যায়নি", "Product not found"),
-        },
-        { status: 404 },
-      );
+    const priced = await priceOrderLines([{ productId, quantity, sizeId }]);
+    if (priced.error) {
+      const { bn, en, status } = priced.error;
+      return NextResponse.json({ error: tr(locale, bn, en) }, { status });
     }
-    const stockDeduction = quantity * getUnitToKgMultiplier(product.unit);
-    if (product.stockQty < stockDeduction) {
-      return NextResponse.json(
-        {
-          error: tr(
-            locale,
-            `দুঃখিত, পর্যাপ্ত স্টক নেই। উপলব্ধ স্টক: ${product.stockQty} কেজি`,
-            `Sorry, not enough stock. Available stock: ${product.stockQty} kg`,
-          ),
-        },
-        { status: 400 },
-      );
-    }
-    const totalProductPrice = product.pricePerUnit * quantity;
+    const line = priced.lines[0];
+    const product = line.product;
+    const stockDeduction = line.deductKg;
+    const totalProductPrice = line.lineTotal;
     const deliveryCharge = await calculateDeliveryCharge(districtId, quantity);
     const finalCodAmount = totalProductPrice + deliveryCharge;
 
@@ -277,6 +263,8 @@ export async function POST(request: Request) {
               productId,
               quantity,
               finalPrice: totalProductPrice,
+              sizeLabel: line.sizeLabel,
+              sizeStockKg: line.sizeStockKg,
             },
           },
         },
@@ -321,7 +309,7 @@ export async function POST(request: Request) {
             `👤 কাস্টমার: ${escapeHtml(finalName)}\n` +
             `📞 ফোন: ${phone}\n` +
             `📍 ঠিকানা: ${escapeHtml(finalAddress)}\n` +
-            `📦 পণ্য: ${escapeHtml(product.name)} × ${quantity}\n` +
+            `📦 পণ্য: ${escapeHtml(product.name)}${line.sizeLabel ? ` (${escapeHtml(line.sizeLabel)})` : ""} × ${quantity}\n` +
             `💰 মোট বিল: ৳ ${finalCodAmount}`,
         );
       }
