@@ -279,18 +279,6 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
               <circle key={delay} className="fs-smoke" style={{ animationDelay: delay + "s", transformBox: "fill-box", transformOrigin: "center" }} cx="101.5" cy="41" r="3.5" fill="#e5e7eb" />
             ))}
 
-          {/* সাইনবোর্ড: বাঁ দিকে পুকুরের পাশে (ডানে চ্যাট বাটন থাকে) */}
-          <path d="M8 76V88M28 76V88" stroke="#a16207" strokeWidth="2.5" />
-          <rect x="2" y="59" width="32" height="20" rx="2" fill="#fef3c7" stroke="#78350f" strokeWidth="2" />
-          <text x="18" y="68" textAnchor="middle" fontSize="8" fontWeight="700" fill="#14532d" textLength="26" lengthAdjust="spacingAndGlyphs">Farmer</text>
-          <text x="18" y="76" textAnchor="middle" fontSize="8" fontWeight="700" fill="#14532d" textLength="24" lengthAdjust="spacingAndGlyphs">Kamol</text>
-          {night && (
-            <>
-              <circle className="fs-blink" cx="18" cy="54" r="7" fill="#fde047" opacity=".3" />
-              <rect x="15.5" y="51" width="5" height="7" rx="1.5" fill="#fde047" stroke="#1c1917" />
-            </>
-          )}
-
           {/* হাঁস */}
           {!night && (
             <>
@@ -314,6 +302,19 @@ export default function FooterScene({ isEn }: { isEn: boolean }) {
             [[125, 70], [175, 64], [205, 82], [52, 74]].map(([x, y], i) => (
               <circle key={i} className="fs-blink" style={{ animationDelay: i * 0.6 + "s" }} cx={x} cy={y} r="2" fill="#bef264" />
             ))}
+        </svg>
+        {/* সাইনবোর্ড: পর্দার বাঁ কিনারায়, পুকুরের ওপরে ডাঙায় */}
+        <svg className="absolute" style={{ left: 6, bottom: "16%" }} width="42" height="42" viewBox="0 0 36 36">
+          {night && (
+            <>
+              <circle className="fs-blink" cx="18" cy="5" r="5" fill="#fde047" opacity=".35" />
+              <rect x="16" y="2" width="4" height="6" rx="1.5" fill="#fde047" stroke="#1c1917" />
+            </>
+          )}
+          <path d="M8 27V36M28 27V36" stroke="#a16207" strokeWidth="3" />
+          <rect x="1" y="9" width="34" height="20" rx="2" fill="#fef3c7" stroke="#78350f" strokeWidth="2" />
+          <text x="18" y="18" textAnchor="middle" fontSize="8" fontWeight="700" fill="#14532d" textLength="27" lengthAdjust="spacingAndGlyphs">Farmer</text>
+          <text x="18" y="26" textAnchor="middle" fontSize="8" fontWeight="700" fill="#14532d" textLength="25" lengthAdjust="spacingAndGlyphs">Kamol</text>
         </svg>
       </div>
     </div>
