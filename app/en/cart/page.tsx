@@ -13,7 +13,11 @@ type CartItem = {
   unit: string;
   image: string;
   quantity: number;
+  sizeId?: number | null;
 };
+
+// একই পণ্যের আলাদা সাইজ আলাদা লাইন
+const keyOf = (i: CartItem) => `${i.id}-${i.sizeId ?? 0}`;
 
 /** English upazila list — ঢাকায় BN/EN mismatch হলে Bangla থেকে (English) অংশ বের করে */
 function getEnglishUpazilas(districtId: number): string[] {
@@ -263,9 +267,9 @@ export default function CartPage() {
     fetchProfileForAutofill();
   }, []);
 
-  function updateQuantity(id: number, delta: number) {
+  function updateQuantity(key: string, delta: number) {
     const updated = cart.map((item) =>
-      item.id === id
+      keyOf(item) === key
         ? { ...item, quantity: Math.max(1, item.quantity + delta) }
         : item,
     );
@@ -275,8 +279,8 @@ export default function CartPage() {
     window.dispatchEvent(new CustomEvent("cartUpdated"));
   }
 
-  function removeItem(id: number) {
-    const updated = cart.filter((item) => item.id !== id);
+  function removeItem(key: string) {
+    const updated = cart.filter((item) => keyOf(item) !== key);
     setCart(updated);
     // ✅ key fix
     localStorage.setItem("farmer_kamol_cart", JSON.stringify(updated));
@@ -368,6 +372,7 @@ export default function CartPage() {
           address: fullAddress,
           items: cart.map((item) => ({
             productId: item.id,
+            sizeId: item.sizeId ?? null,
             quantity: item.quantity,
           })),
           customerNote: form.customerNote,
@@ -440,7 +445,7 @@ export default function CartPage() {
       <div className="space-y-2 mb-4">
         {cart.map((item) => (
           <div
-            key={item.id}
+            key={keyOf(item)}
             className="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3"
           >
             <img
@@ -462,7 +467,7 @@ export default function CartPage() {
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => updateQuantity(item.id, -1)}
+                onClick={() => updateQuantity(keyOf(item), -1)}
                 className="w-7 h-7 bg-green-100 text-green-800 rounded-full text-base font-bold hover:bg-green-200 flex items-center justify-center"
               >
                 −
@@ -472,7 +477,7 @@ export default function CartPage() {
               </span>
               <button
                 type="button"
-                onClick={() => updateQuantity(item.id, 1)}
+                onClick={() => updateQuantity(keyOf(item), 1)}
                 className="w-7 h-7 bg-green-800 text-white rounded-full text-base font-bold hover:bg-green-700 flex items-center justify-center"
               >
                 +
@@ -480,7 +485,7 @@ export default function CartPage() {
             </div>
             <button
               type="button"
-              onClick={() => removeItem(item.id)}
+              onClick={() => removeItem(keyOf(item))}
               className="text-red-400 hover:text-red-600 text-sm ml-1"
             >
               ✕

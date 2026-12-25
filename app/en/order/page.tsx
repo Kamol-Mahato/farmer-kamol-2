@@ -184,6 +184,7 @@ function OrderForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const productId = searchParams.get("productId");
+  const sizeId = searchParams.get("sizeId");
   const [product, setProduct] = useState<ProductData | null>(null);
   const [pageLoading, setPageLoading] = useState(true);
   const [pageError, setPageError] = useState("");
@@ -250,7 +251,7 @@ function OrderForm() {
         return;
       }
       try {
-        const res = await fetch(`/api/products/${productId}`);
+        const res = await fetch(`/api/products/${productId}?sizeId=${sizeId ?? ""}&locale=en`);
         const data = await res.json();
         if (!res.ok) {
           setPageError(data.error || "There was a problem loading the product");
@@ -285,7 +286,7 @@ function OrderForm() {
       }
     }
     fetchProfileForAutofill();
-  }, [productId]);
+  }, [productId, sizeId]);
   function PasswordSetSection({ phone }: { phone: string }) {
     const [password, setPassword] = useState("");
     const [confirm, setConfirm] = useState("");
@@ -443,6 +444,7 @@ function OrderForm() {
           phone: form.phone,
           address: fullAddress,
           productId: parseInt(productId || "0"),
+          sizeId: sizeId ? Number(sizeId) : null,
           quantity: form.quantity,
           customerNote: form.customerNote,
           districtId: selectedDistrictId,
