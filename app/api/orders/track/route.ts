@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { generateCustomId } from "@/lib/orderIdUtils";
 import { resolveOrderIdFromCustomId } from "@/lib/orderUtils";
-import { checkAndIncrementRate } from "@/lib/rateLimiter";
+import { checkAndIncrementRate, getClientIp } from "@/lib/rateLimiter";
 
 export async function GET(req: NextRequest) {
   const orderIdParam = req.nextUrl.searchParams.get("orderId")?.trim();
@@ -12,10 +12,7 @@ export async function GET(req: NextRequest) {
   }
 
   // Rate limit: প্রতি IP-তে ১ মিনিটে সর্বোচ্চ ২০ বার
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") ||
-    "unknown";
+  const ip = getClientIp(req);
 
   const { allowed } = await checkAndIncrementRate(`track:${ip}`, 20, 60);
   if (!allowed) {

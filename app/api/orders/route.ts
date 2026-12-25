@@ -1,3 +1,4 @@
+import { refreshIfSoldOut } from "@/lib/orderGate";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
@@ -307,6 +308,7 @@ export async function POST(request: Request) {
     }
 
     await trackOrderSpike();
+    await refreshIfSoldOut([productId]);
     // ✅ COD অর্ডারেও Telegram অ্যালার্ট — /admin/settings-এর টগল অন থাকলে
     if (paymentMethod !== "GATEWAY") {
       const tgSettings = await prisma.systemControlCenter.findUnique({

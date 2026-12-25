@@ -24,6 +24,8 @@ type Attempt = { count: number; lockedUntil: number | null };
 
 /** Request থেকে client IP বের করা (Render / proxy friendly) */
 export function getClientIp(request: Request): string {
+  const cfIp = request.headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
     return forwarded.split(",")[0]?.trim() || "unknown";

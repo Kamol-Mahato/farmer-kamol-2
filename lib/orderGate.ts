@@ -1,3 +1,5 @@
+import { revalidatePath } from "next/cache";
+import { purgeCloudflareCache } from "@/lib/cloudflare";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { tr, type ApiLocale } from "@/lib/apiLocale";
@@ -71,5 +73,22 @@ export async function trackOrderSpike() {
     }
   } catch {
     // সতর্কবার্তা ফেইল হলেও অর্ডার আটকাবে না
+  }
+}
+
+// অর্ডারের পর কোনো পণ্যের স্টক শেষ হলে তবেই পেজ ও Cloudflare ক্যাশ রিফ্রেশ
+export async function refreshIfSoldOut(productIds: number[]) {
+  try {
+    const soldOut = await prisma.product.count({
+      where: { id: { in: productIds }, stockQty: { lte: 0 } },
+    });
+    if (!soldOut) return;
+    for (const path of ["/", "/en", "/shop", "/en/shop"]) revalidatePath(path);
+    for (const path of ["/shop/[slug]", "/en/shop/[slug]", "/[landing]", "/en/[landing]"]) {
+      revalidatePath(path, "page");
+    }
+    await purgeCloudflareCache();
+  } catch (error) {
+    console.error("STOCK REFRESH ERROR:", error); // অর্ডার যেন আটকে না যায়
   }
 }
