@@ -38,12 +38,12 @@ function A4Invoice({ order, qrUrl }: { order: Order; qrUrl: string }) {
         <div className="flex items-center gap-3">
           <img
             src={siteConfig.domain.logo}
-            alt="Farmer Kamol"
+            alt={siteConfig.brand.name}
             className="w-16 h-16 rounded-full object-cover border-2 border-green-700"
           />
           <div>
             <h1 className="text-2xl font-extrabold text-green-800">
-              Farmer Kamol
+              {siteConfig.brand.name}
             </h1>
             <p className="text-xs text-yellow-600 font-semibold">
               খামার থেকে আপনার দরজায়
@@ -205,7 +205,7 @@ function POSInvoice({ order, qrUrl }: { order: Order; qrUrl: string }) {
       </div>
       <p className="text-center text-xs text-gray-400 mt-2">
         {" "}
-        ধন্যবাদান্তে Farmer Kamol
+        ধন্যবাদান্তে {siteConfig.brand.name}
       </p>
     </div>
   );
@@ -323,7 +323,7 @@ function InvoicePage() {
     return `
       <html>
         <head>
-          <title>Invoice - Farmer Kamol</title>
+          <title>Invoice - ${siteConfig.brand.name}</title>
           ${styleLinks}
           <style>
             * { box-sizing: border-box; }

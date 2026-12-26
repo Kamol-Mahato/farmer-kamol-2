@@ -26,8 +26,8 @@ interface AgreementData {
   };
 }
 
-const OWNER_NAME = "কমল কুমার মাহাতো (Farmer Kamol)";
-const OWNER_ADDRESS = "গ্রাম: সরাইল, জেলা: সিরাজগঞ্জ, বাংলাদেশ";
+const OWNER_NAME = `${siteConfig.brand.founderNameBn} (${siteConfig.brand.name})`;
+const OWNER_ADDRESS = `গ্রাম: ${siteConfig.address.village}, জেলা: ${siteConfig.address.region}, বাংলাদেশ`;
 const OWNER_PHOTO = "/uploads/kamol-mahato-own.jpg";
 const OWNER_SIGNATURE = "/uploads/komol-signature.png";
 
@@ -193,12 +193,12 @@ export default function AgreementPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={siteConfig.domain.logo}
-              alt="Farmer Kamol"
+              alt={siteConfig.brand.name}
               className="w-14 h-14 rounded-full object-cover border-2 border-green-700"
             />
             <div>
               <h1 className="text-xl font-extrabold text-green-800">
-                Farmer Kamol
+                {siteConfig.brand.name}
               </h1>
               <p className="text-xs text-yellow-600 font-semibold">
                 খামার থেকে আপনার দরজায়
@@ -319,7 +319,7 @@ export default function AgreementPage() {
             <li>
               কোনো মতবিরোধ দেখা দিলে তা প্রথমে উভয় পক্ষের পারস্পরিক আলোচনার মাধ্যমে
               সমাধানের চেষ্টা করা হবে। তা সম্ভব না হলে, এই চুক্তি বাংলাদেশের প্রচলিত
-              আইন দ্বারা পরিচালিত হবে এবং এখতিয়ার থাকবে সিরাজগঞ্জ জেলার আদালতে।
+              আইন দ্বারা পরিচালিত হবে এবং এখতিয়ার থাকবে {siteConfig.address.region} জেলার আদালতে।
             </li>
           </ol>
         </div>
@@ -375,7 +375,7 @@ export default function AgreementPage() {
         </div>
       </div>
       <div className="agreement-footer">
-        Farmer Kamol · {data.agreement.agreementNo} · গোপনীয় নথি
+        {siteConfig.brand.name} · {data.agreement.agreementNo} · গোপনীয় নথি
       </div>
 
       <style>{`

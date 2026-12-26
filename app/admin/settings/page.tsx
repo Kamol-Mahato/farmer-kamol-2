@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/lib/siteConfig";
 import { useState, useEffect } from "react";
 
 type Settings = {
@@ -368,7 +369,7 @@ export default function AdminSystemSettingsPage() {
                 setSettings({ ...settings, farmLocation: e.target.value })
               }
               onBlur={(e) => updateField("farmLocation", e.target.value)}
-              placeholder="সারাইল, সিরাজগঞ্জ"
+              placeholder={`${siteConfig.address.village}, ${siteConfig.address.region}`}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
             />
           </div>
@@ -383,7 +384,7 @@ export default function AdminSystemSettingsPage() {
                 setSettings({ ...settings, farmLocationEn: e.target.value })
               }
               onBlur={(e) => updateField("farmLocationEn", e.target.value)}
-              placeholder="Sarail, Sirajganj"
+              placeholder={`${siteConfig.address.villageEn}, ${siteConfig.address.regionEn}`}
               className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
             />
           </div>

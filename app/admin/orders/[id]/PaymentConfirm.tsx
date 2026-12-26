@@ -103,7 +103,7 @@ export default function PaymentConfirm({
       FACEBOOK_LINK +
       "\n▶️ YouTube: " +
       YOUTUBE_LINK +
-      "\n\n— Farmer Kamol 🌾";
+      "\n\n— " + siteConfig.brand.name + " 🌾";
 
     return "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
   }

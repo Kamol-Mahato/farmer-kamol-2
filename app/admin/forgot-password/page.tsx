@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/lib/siteConfig";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -113,7 +114,7 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen bg-gray-50 flex flex-col items-center pt-12 pb-16 px-1">
       <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-green-800">Farmer Kamol</h1>
+          <h1 className="text-2xl font-bold text-green-800">{siteConfig.brand.name}</h1>
           <p className="text-sm text-yellow-600 mt-1">পাসওয়ার্ড রিসেট</p>
         </div>
 
