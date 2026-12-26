@@ -221,7 +221,8 @@ export default function LoginPage() {
       setUser(data.user);
       window.dispatchEvent(new Event("storage"));
       setLoading(false);
-      router.push("/customer/dashboard");
+      const next = new URLSearchParams(window.location.search).get("next") || "";
+      router.push(/^\/(en\/)?(order|cart)(\?|$)/.test(next) ? next : "/customer/dashboard");
     } catch (err) {
       console.error(err);
       setError("সমস্যা হয়েছে, আবার চেষ্টা করুন");

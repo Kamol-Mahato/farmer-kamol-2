@@ -198,7 +198,8 @@ export default function LoginPageEn() {
       setUser(data.user);
       window.dispatchEvent(new Event("storage"));
       setLoading(false);
-      router.push("/en/customer/dashboard");
+      const next = new URLSearchParams(window.location.search).get("next") || "";
+      router.push(/^\/(en\/)?(order|cart)(\?|$)/.test(next) ? next : "/en/customer/dashboard");
     } catch (err) {
       console.error(err);
       setError("Something went wrong, please try again");

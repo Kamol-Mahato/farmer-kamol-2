@@ -1,4 +1,5 @@
 "use client";
+import LoginNotice from "@/app/components/LoginNotice";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { districts, upazilas, upazilasEn } from "@/lib/bd-locations";
@@ -441,6 +442,7 @@ export default function CartPage() {
 
   return (
     <div className="max-w-lg mx-auto px-3 py-4">
+      <LoginNotice en />
       <h1 className="text-xl font-bold text-gray-800 mb-3">Your Cart</h1>
       <div className="space-y-2 mb-4">
         {cart.map((item) => (

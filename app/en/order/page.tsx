@@ -1,4 +1,5 @@
 "use client";
+import LoginNotice from "@/app/components/LoginNotice";
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -534,6 +535,7 @@ function OrderForm() {
     return <OrderFormSkeleton message="Loading your order form, please wait..." />;
   return (
     <div className="max-w-lg mx-auto px-3 py-4">
+      <LoginNotice en />
       <div className="bg-white rounded-xl p-3 mb-3 border border-green-200 shadow-sm">
         <div className="flex items-center gap-3">
           <div className="relative w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-2xl flex-shrink-0 overflow-hidden">
