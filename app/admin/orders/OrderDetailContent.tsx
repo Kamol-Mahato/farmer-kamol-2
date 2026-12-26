@@ -792,6 +792,7 @@ export default function OrderDetailContent({
                     return (
                       <CourierBookButton
                         orderId={order.id}
+                        selected={!!selectedCourier}
                         alreadyBooked={alreadyBooked}
                         trackingId={order.courierTrackingId}
                         onSuccess={refetchOrder}

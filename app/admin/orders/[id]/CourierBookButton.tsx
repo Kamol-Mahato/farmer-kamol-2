@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function CourierBookButton({
@@ -7,12 +7,22 @@ export default function CourierBookButton({
   alreadyBooked,
   trackingId,
   onSuccess,
+  selected,
 }: {
   orderId: number;
   alreadyBooked: boolean;
   trackingId: string | null;
   onSuccess?: () => void;
+  selected?: boolean;
 }) {
+  const [apiOn, setApiOn] = useState(false);
+  useEffect(() => {
+    fetch(`/api/admin/orders/${orderId}/courier`)
+      .then((r) => r.json())
+      .then((d) => setApiOn(Boolean(d.enabled)))
+      .catch(() => {});
+  }, [orderId]);
+
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -46,6 +56,14 @@ export default function CourierBookButton({
           Consignment ID: {trackingId}
         </p>
       </div>
+    );
+  }
+
+  if (!apiOn) {
+    return (
+      <span className="inline-block px-3 py-1.5 rounded-full text-sm font-bold bg-gray-100 text-gray-800 border border-gray-200">
+        {selected ? "Pathao" : "কুরিয়ার বাছা হয়নি"}
+      </span>
     );
   }
 

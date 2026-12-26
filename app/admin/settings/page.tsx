@@ -55,7 +55,7 @@ function ToggleRow({
           {label}
           {comingSoon && (
             <span className="text-[10px] bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full font-semibold">
-              ⚙️ নির্মাণাধীন
+              ⏸️ পরে
             </span>
           )}
         </p>
@@ -160,66 +160,9 @@ export default function AdminSystemSettingsPage() {
         <p className="text-green-600 text-sm mb-4 font-semibold">{success}</p>
       )}
 
-      {/* গ্রুপ ১ — বড় ফিচার টগল (এখনো নির্মাণাধীন) */}
+      {/* গ্রুপ ১ — চালু ফিচার */}
       <div className="bg-white rounded-xl shadow p-6 mb-6">
-        <h2 className="text-lg font-bold text-green-700 mb-1">বড় ফিচার</h2>
-        <p className="text-xs text-gray-400 mb-3">
-          এই টগলগুলো ভবিষ্যতের ফিচারের জন্য প্রস্তুত রাখা — ফিচার তৈরি হওয়ার আগ পর্যন্ত
-          অন করলেও কোনো প্রভাব পড়বে না
-        </p>
-        <ToggleRow
-          label="Customer Review"
-          description="প্রোডাক্ট পেজে কাস্টমার রিভিউ/রেটিং দেখানো ও নেওয়া"
-          checked={settings.enableReviews}
-          onChange={(v) => updateField("enableReviews", v)}
-          disabled={savingField === "enableReviews"}
-          comingSoon
-        />
-        <ToggleRow
-          label="Payment Gateway"
-          description="SSLCommerz দিয়ে সরাসরি অনলাইন পেমেন্ট"
-          checked={settings.enablePaymentGateway}
-          onChange={(v) => updateField("enablePaymentGateway", v)}
-          disabled={savingField === "enablePaymentGateway"}
-          comingSoon
-        />
-        <ToggleRow
-          label="Courier API (Pathao)"
-          description="অর্ডার হলে স্বয়ংক্রিয়ভাবে Pathao-তে কুরিয়ার বুক হবে"
-          checked={!settings.disableLiveCourierAPI}
-          onChange={(v) => updateField("disableLiveCourierAPI", !v)}
-          disabled={savingField === "disableLiveCourierAPI"}
-          comingSoon
-        />
-        <ToggleRow
-          label="কুপন সিস্টেম"
-          description="ডিসকাউন্ট কুপন কোড ব্যবহার করার সুযোগ"
-          checked={settings.enableCoupons}
-          onChange={(v) => updateField("enableCoupons", v)}
-          disabled={savingField === "enableCoupons"}
-          comingSoon
-        />
-        <ToggleRow
-          label="উইশলিস্ট"
-          description="কাস্টমার পছন্দের প্রোডাক্ট সেভ করে রাখতে পারবে"
-          checked={settings.enableWishlist}
-          onChange={(v) => updateField("enableWishlist", v)}
-          disabled={savingField === "enableWishlist"}
-          comingSoon
-        />
-        <ToggleRow
-          label="বিনিয়োগ প্রোগ্রাম"
-          description="হোমপেজে 'বিনিয়োগ করুন' সেকশন দেখাবে কিনা — কাজ চলাকালীন বন্ধ রাখুন"
-          checked={settings.enableInvestmentProgram}
-          onChange={(v) => updateField("enableInvestmentProgram", v)}
-          disabled={savingField === "enableInvestmentProgram"}
-          comingSoon
-        />
-      </div>
-
-      {/* গ্রুপ ২ — অপারেশনাল সেটিংস */}
-      <div className="bg-white rounded-xl shadow p-6 mb-6">
-      <h2 className="text-lg font-bold text-green-700 mb-3">সাধারণ সেটিংস</h2>
+        <h2 className="text-lg font-bold text-green-700 mb-3">সাধারণ সেটিংস</h2>
         <ToggleRow
           label="অর্ডার নেওয়া চালু"
           description="ফেক অর্ডারের আক্রমণ হলে অফ করুন। অফ থাকলে সাইট খোলা থাকবে, কিন্তু কার্ট ও অর্ডার বাটন বন্ধ হবে এবং সার্ভারও নতুন অর্ডার নেবে না"
@@ -235,141 +178,43 @@ export default function AdminSystemSettingsPage() {
           disabled={savingField === "notifyAllOrdersTelegram"}
         />
         <ToggleRow
-          label="Guest Checkout-এ OTP বাধ্যতামূলক"
-          description="লগইন ছাড়া অর্ডার করলেও ফোন নম্বর OTP দিয়ে ভেরিফাই করতে হবে"
-          checked={settings.enableOtpForGuest}
-          onChange={(v) => updateField("enableOtpForGuest", v)}
-          disabled={savingField === "enableOtpForGuest"}
-        />
-        <ToggleRow
-          label="কাস্টমার ডেটা মাস্ক করা"
-          description="Admin panel-এ ফোন/ঠিকানা আংশিক লুকিয়ে দেখানো"
-          checked={settings.maskCustomerData}
-          onChange={(v) => updateField("maskCustomerData", v)}
-          disabled={savingField === "maskCustomerData"}
-        />
-        <ToggleRow
-          label="শুধু ফ্রি WhatsApp API"
-          description="পেইড WhatsApp API ব্যবহার না করে শুধু ফ্রি অপশন ব্যবহার হবে"
-          checked={settings.useFreeWhatsAppOnly}
-          onChange={(v) => updateField("useFreeWhatsAppOnly", v)}
-          disabled={savingField === "useFreeWhatsAppOnly"}
-        />
-        <ToggleRow
-          label="Google SMTP দিয়ে ইমেইল"
-          description="ইমেইল পাঠাতে Google SMTP ব্যবহার হবে"
-          checked={settings.useGoogleSMTP}
-          onChange={(v) => updateField("useGoogleSMTP", v)}
-          disabled={savingField === "useGoogleSMTP"}
-        />
-        <ToggleRow
-          label="Transaction ID কড়াভাবে ইউনিক চেক"
-          description="একই TrxID দুইবার ব্যবহার হলে অর্ডার আটকে দেওয়া হবে"
-          checked={settings.strictTxnUniqueCheck}
-          onChange={(v) => updateField("strictTxnUniqueCheck", v)}
-          disabled={savingField === "strictTxnUniqueCheck"}
-        />
-        <ToggleRow
-          label="দাম Auto-Adjust"
-          description="নির্দিষ্ট শর্তে প্রোডাক্টের দাম স্বয়ংক্রিয়ভাবে সমন্বয় হবে"
-          checked={settings.autoAdjustPrice}
-          onChange={(v) => updateField("autoAdjustPrice", v)}
-          disabled={savingField === "autoAdjustPrice"}
+          label="বিনিয়োগ প্রোগ্রাম"
+          description="হোমপেজ ও কাস্টমার ড্যাশবোর্ডে বিনিয়োগের অংশ দেখাবে কিনা"
+          checked={settings.enableInvestmentProgram}
+          onChange={(v) => updateField("enableInvestmentProgram", v)}
+          disabled={savingField === "enableInvestmentProgram"}
         />
       </div>
 
-      {/* গ্রুপ ৩ — টেক্সট/নাম্বার ভ্যালু */}
+      {/* গ্রুপ ২ — কোড রাখা আছে, আপাতত ম্যানুয়াল */}
+      <div className="bg-white rounded-xl shadow p-6 mb-6">
+        <h2 className="text-lg font-bold text-green-700 mb-1">পরে চালু হবে</h2>
+        <p className="text-xs text-gray-400 mb-3">
+          কাগজপত্র তৈরি হওয়ার আগ পর্যন্ত বন্ধ রাখুন। পেমেন্ট (Send Money + TrxID) ও কুরিয়ার এখন ম্যানুয়াল
+        </p>
+        <ToggleRow
+          label="Payment Gateway"
+          description="SSLCommerz দিয়ে সরাসরি অনলাইন পেমেন্ট (সাইটের পেজে এখনো যুক্ত করা হয়নি)"
+          checked={settings.enablePaymentGateway}
+          onChange={(v) => updateField("enablePaymentGateway", v)}
+          disabled={savingField === "enablePaymentGateway"}
+          comingSoon
+        />
+        <ToggleRow
+          label="Courier API (Pathao)"
+          description="অ্যাডমিনের অর্ডার পেজ থেকে বাটন চেপে Pathao-তে কুরিয়ার বুক করা"
+          checked={!settings.disableLiveCourierAPI}
+          onChange={(v) => updateField("disableLiveCourierAPI", !v)}
+          disabled={savingField === "disableLiveCourierAPI"}
+          comingSoon
+        />
+      </div>
+
+      {/* গ্রুপ ৩ — সোশ্যাল লিংক */}
       <div className="bg-white rounded-xl shadow p-6">
-        <h2 className="text-lg font-bold text-green-700 mb-4">অন্যান্য মান</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <h2 className="text-lg font-bold text-green-700 mb-4">সোশ্যাল লিংক</h2>
+        <div className="grid grid-cols-1 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-gray-500 mb-1">
-              ডিফল্ট ভাষা
-            </label>
-            <select
-              value={settings.defaultLanguage}
-              onChange={(e) => updateField("defaultLanguage", e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
-            >
-              <option value="BN">বাংলা (BN)</option>
-              <option value="EN">English (EN)</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-gray-500 mb-1">
-              ইনভয়েস প্রিন্ট সাইজ
-            </label>
-            <select
-              value={settings.paperSizeMode}
-              onChange={(e) => updateField("paperSizeMode", e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
-            >
-              <option value="POS">POS</option>
-              <option value="A4">A4</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-gray-500 mb-1">
-              ইনভয়েস প্রিফিক্স
-            </label>
-            <input
-              type="text"
-              value={settings.invoicePrefix}
-              onChange={(e) =>
-                setSettings({ ...settings, invoicePrefix: e.target.value })
-              }
-              onBlur={(e) => updateField("invoicePrefix", e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-gray-500 mb-1">
-              QR কোড ডেস্টিনেশন
-            </label>
-            <input
-              type="text"
-              value={settings.qrCodeDestination}
-              onChange={(e) =>
-                setSettings({ ...settings, qrCodeDestination: e.target.value })
-              }
-              onBlur={(e) => updateField("qrCodeDestination", e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-gray-500 mb-1">
-              পেইড SMS-এর ন্যূনতম অর্ডার মূল্য
-            </label>
-            <input
-              type="number"
-              value={settings.minAmountForPaidSMS}
-              onChange={(e) =>
-                setSettings({
-                  ...settings,
-                  minAmountForPaidSMS: Number(e.target.value),
-                })
-              }
-              onBlur={(e) =>
-                updateField("minAmountForPaidSMS", Number(e.target.value))
-              }
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
-            />
-          </div>
-          <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-gray-500 mb-1">
-              ডিফল্ট হিরো ইউটিউব URL
-            </label>
-            <input
-              type="text"
-              value={settings.heroYoutubeUrl}
-              onChange={(e) =>
-                setSettings({ ...settings, heroYoutubeUrl: e.target.value })
-              }
-              onBlur={(e) => updateField("heroYoutubeUrl", e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
-            />
-          </div>
-          <div className="md:col-span-2">
             <label className="block text-xs font-semibold text-gray-500 mb-1">
               YouTube চ্যানেল (Subscribe বাটন)
             </label>
@@ -380,11 +225,10 @@ export default function AdminSystemSettingsPage() {
                 setSettings({ ...settings, youtubeChannelUrl: e.target.value })
               }
               onBlur={(e) => updateField("youtubeChannelUrl", e.target.value)}
-              placeholder="https://www.youtube.com/@FarmerKamol"
               className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
             />
           </div>
-          <div className="md:col-span-2">
+          <div>
             <label className="block text-xs font-semibold text-gray-500 mb-1">
               Facebook পেজ (Follow বাটন)
             </label>
@@ -395,14 +239,12 @@ export default function AdminSystemSettingsPage() {
                 setSettings({ ...settings, facebookPageUrl: e.target.value })
               }
               onBlur={(e) => updateField("facebookPageUrl", e.target.value)}
-              placeholder="https://www.facebook.com/farmerkamol"
               className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-green-500"
             />
           </div>
         </div>
         <p className="text-xs text-gray-400 mt-3">
-          টেক্সট/নাম্বার ফিল্ড থেকে বাইরে ক্লিক করলেই (blur) স্বয়ংক্রিয়ভাবে সেভ হয়ে
-          যাবে
+          ফিল্ড থেকে বাইরে ক্লিক করলেই স্বয়ংক্রিয়ভাবে সেভ হয়ে যাবে
         </p>
       </div>
 

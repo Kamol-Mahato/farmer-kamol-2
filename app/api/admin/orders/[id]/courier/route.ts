@@ -1,10 +1,18 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyAdminOrAgent } from "@/lib/adminAuth";
-import { createPathaoOrder } from "@/lib/courier/pathao";
+import { createPathaoOrder, isCourierApiEnabled } from "@/lib/courier/pathao";
 
 // ⚠️ আপাতত sandbox demo store_id হার্ডকোড করা — production-এ যাওয়ার সময় নিজের store_id দিয়ে বদলাতে হবে
 const PATHAO_STORE_ID = Number(process.env.PATHAO_STORE_ID) || 150301;
+
+export async function GET() {
+  const admin = await verifyAdminOrAgent();
+  if (!admin) {
+    return NextResponse.json({ error: "অনুমতি নেই" }, { status: 401 });
+  }
+  return NextResponse.json({ enabled: await isCourierApiEnabled() });
+}
 
 export async function POST(
   request: Request,
@@ -16,6 +24,11 @@ export async function POST(
   }
 
   try {
+    // Courier API অফ থাকলে ম্যানুয়াল: বুকিং হবে না, শুধু কুরিয়ারের নাম সেভ হবে
+    if (!(await isCourierApiEnabled())) {
+      return NextResponse.json({ success: true, manual: true });
+    }
+
     const { id } = await params;
     const order = await prisma.order.findUnique({
       where: { id: Number(id) },
