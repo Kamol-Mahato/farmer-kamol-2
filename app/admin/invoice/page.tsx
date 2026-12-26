@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/lib/siteConfig";
 import { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams, usePathname } from "next/navigation";
 import QRCode from "qrcode";
@@ -36,7 +37,7 @@ function A4Invoice({ order, qrUrl }: { order: Order; qrUrl: string }) {
       <div className="flex items-center justify-between border-b-2 border-green-700 pb-4 mb-6">
         <div className="flex items-center gap-3">
           <img
-            src="/uploads/logo.png"
+            src={siteConfig.domain.logo}
             alt="Farmer Kamol"
             className="w-16 h-16 rounded-full object-cover border-2 border-green-700"
           />
@@ -47,7 +48,7 @@ function A4Invoice({ order, qrUrl }: { order: Order; qrUrl: string }) {
             <p className="text-xs text-yellow-600 font-semibold">
               খামার থেকে আপনার দরজায়
             </p>
-            <p className="text-xs text-gray-400">youtube.com/@FarmerKamol</p>
+            <p className="text-xs text-gray-400">{siteConfig.social.youtube.replace("https://", "")}</p>
           </div>
         </div>
         <div className="text-right">
@@ -154,7 +155,7 @@ function POSInvoice({ order, qrUrl }: { order: Order; qrUrl: string }) {
     >
       <div className="text-center mb-3">
         <img
-          src="/uploads/logo.png"
+          src={siteConfig.domain.logo}
           alt="logo"
           className="w-12 h-12 rounded-full mx-auto mb-1 object-cover"
         />
@@ -228,7 +229,7 @@ function StickerInvoice({ order }: { order: Order }) {
     >
       <div className="flex items-center gap-2 pb-1 mb-1 border-b border-dashed border-gray-400">
         <img
-          src="/uploads/logo.png"
+          src={siteConfig.domain.logo}
           alt="logo"
           className="w-6 h-6 rounded-full object-cover"
         />
@@ -288,7 +289,7 @@ function InvoicePage() {
       );
       setOrders(results.filter((o) => o && o.id));
       const qr = await QRCode.toDataURL(
-        "https://www.youtube.com/@FarmerKamol",
+        siteConfig.social.youtube,
         { width: 80, margin: 1 },
       );
       setQrUrl(qr);

@@ -14,7 +14,7 @@ export default function EnError({
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center px-4 text-center">
       <Image
-        src="/uploads/logo.png"
+        src={siteConfig.domain.logo}
         alt={siteConfig.brand.nameEn}
         width={80}
         height={80}

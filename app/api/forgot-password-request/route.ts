@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/siteConfig";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { checkRateLimit, recordFailedAttempt } from "@/lib/rateLimiter";
@@ -58,8 +59,8 @@ export async function POST(request: Request) {
       success: true,
       message: tr(
         locale,
-        "রিকোয়েস্ট গ্রহণ করা হয়েছে। অ্যাকাউন্ট থাকলে আমাদের টিম শীঘ্রই যোগাযোগ করবে। জরুরি হলে: 01737939688",
-        "Your request has been received. If an account exists, our team will contact you shortly. For urgent help: 01737939688",
+        "রিকোয়েস্ট গ্রহণ করা হয়েছে। অ্যাকাউন্ট থাকলে আমাদের টিম শীঘ্রই যোগাযোগ করবে। জরুরি হলে: " + siteConfig.contact.phoneDisplay,
+        "Your request has been received. If an account exists, our team will contact you shortly. For urgent help: " + siteConfig.contact.phoneDisplay,
       ),
     });
   } catch (error) {

@@ -109,6 +109,13 @@ export const siteConfig = {
     },
   },
 
+  // অ্যাডমিন ড্যাশবোর্ডের এডিটিং টুল
+  tools: {
+    imageEditor: "/tools/thumbnail-maker.html",
+    videoEditor: "https://farmer-kamol-video.streamlit.app",
+    audioEditor: "https://farmer-kamol-audio.streamlit.app",
+  },
+
   // অ্যানালিটিক্স
   analytics: {
     gaId: process.env.NEXT_PUBLIC_GA_ID || "",

@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/siteConfig";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
@@ -247,7 +248,7 @@ export default async function AdminDashboard() {
           </p>
         </a>
         <a
-          href="/tools/thumbnail-maker.html"
+          href={siteConfig.tools.imageEditor}
           target="_blank"
           rel="noopener noreferrer"
           className="block bg-teal-700 text-white rounded-xl p-6 hover:bg-teal-600 transition"
@@ -259,7 +260,7 @@ export default async function AdminDashboard() {
           </p>
         </a>
         <a
-          href="https://farmer-kamol-video.streamlit.app"
+          href={siteConfig.tools.videoEditor}
           target="_blank"
           rel="noopener noreferrer"
           className="block bg-indigo-700 text-white rounded-xl p-6 hover:bg-indigo-600 transition"
@@ -271,7 +272,7 @@ export default async function AdminDashboard() {
           </p>
         </a>
         <a
-          href="https://farmer-kamol-audio.streamlit.app"
+          href={siteConfig.tools.audioEditor}
           target="_blank"
           rel="noopener noreferrer"
           className="block bg-rose-700 text-white rounded-xl p-6 hover:bg-rose-600 transition"

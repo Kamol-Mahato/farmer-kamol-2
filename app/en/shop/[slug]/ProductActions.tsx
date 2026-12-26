@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/lib/siteConfig";
 import ProductButtons from "@/app/components/ProductButtons";
 import { useState } from "react";
 import { getSavePercent } from "@/lib/pricing";
@@ -65,7 +66,7 @@ function showCartToast(name: string) {
 }
 
 function buildWhatsAppLink(productName: string) {
-  const phone = "8801737939688";
+  const phone = siteConfig.contact.whatsapp;
   const message = `I would like to buy "${productName}"`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }

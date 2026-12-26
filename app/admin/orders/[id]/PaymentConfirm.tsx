@@ -1,9 +1,10 @@
 "use client";
+import { siteConfig } from "@/lib/siteConfig";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-const FACEBOOK_LINK = "https://www.facebook.com/farmerkamol";
-const YOUTUBE_LINK = "https://www.youtube.com/@FarmerKamol";
+const FACEBOOK_LINK = siteConfig.social.facebook;
+const YOUTUBE_LINK = siteConfig.social.youtube;
 
 interface PaymentConfirmProps {
   orderId: number;

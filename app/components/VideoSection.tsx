@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/siteConfig";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -17,8 +18,8 @@ function getYoutubeId(url: string) {
 
 export default function VideoSection({
   videos,
-  youtubeChannelUrl = "https://www.youtube.com/@FarmerKamol",
-  facebookPageUrl = "https://www.facebook.com/farmerkamol",
+  youtubeChannelUrl = siteConfig.social.youtube,
+  facebookPageUrl = siteConfig.social.facebook,
 }: {
   videos: Video[];
   youtubeChannelUrl?: string;

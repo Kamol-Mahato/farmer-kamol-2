@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/lib/siteConfig";
 import Link from "next/link";
 import Image from "next/image";
 import { useRef, useEffect, useState } from "react";
@@ -74,7 +75,7 @@ function showCartToast(name: string) {
 
 // 💬 Negotiable পণ্যের জন্য WhatsApp লিংক তৈরি করার ফাংশন
 function buildWhatsAppLink(productName: string) {
-  const phone = "8801737939688";
+  const phone = siteConfig.contact.whatsapp;
   const message = `আমি "${productName}" কিনতে চাই`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }

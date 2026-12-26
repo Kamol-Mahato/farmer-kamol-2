@@ -28,9 +28,9 @@ export default async function MediaVideoPage() {
   ]);
 
   const youtubeChannelUrl =
-    systemSettings?.youtubeChannelUrl || "https://www.youtube.com/@FarmerKamol";
+    systemSettings?.youtubeChannelUrl || siteConfig.social.youtube;
   const facebookPageUrl =
-    systemSettings?.facebookPageUrl || "https://www.facebook.com/farmerkamol";
+    systemSettings?.facebookPageUrl || siteConfig.social.facebook;
 
   return (
     <div>

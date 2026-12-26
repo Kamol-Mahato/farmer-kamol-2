@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/lib/siteConfig";
 import { useState } from "react";
 
 interface Video {
@@ -16,8 +17,8 @@ interface Video {
 
 export default function VideoGalleryClient({
   videos,
-  youtubeChannelUrl = "https://www.youtube.com/@FarmerKamol",
-  facebookPageUrl = "https://www.facebook.com/farmerkamol",
+  youtubeChannelUrl = siteConfig.social.youtube,
+  facebookPageUrl = siteConfig.social.facebook,
 }: {
   videos: Video[];
   youtubeChannelUrl?: string;

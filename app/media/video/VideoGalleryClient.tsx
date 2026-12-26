@@ -1,5 +1,6 @@
 "use client";
 
+import { siteConfig } from "@/lib/siteConfig";
 import { useState } from "react";
 
 interface Video {
@@ -18,8 +19,8 @@ const MOBILE_INITIAL = 6; // 2 columns x 3 rows
 
 export default function VideoGalleryClient({
   videos,
-  youtubeChannelUrl = "https://www.youtube.com/@FarmerKamol",
-  facebookPageUrl = "https://www.facebook.com/farmerkamol",
+  youtubeChannelUrl = siteConfig.social.youtube,
+  facebookPageUrl = siteConfig.social.facebook,
 }: {
   videos: Video[];
   youtubeChannelUrl?: string;

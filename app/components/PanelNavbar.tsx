@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/lib/siteConfig";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -45,7 +46,7 @@ export default function PanelNavbar({
           className="flex items-center gap-2 md:gap-3 shrink-0"
         >
           <Image
-            src="/uploads/logo.png"
+            src={siteConfig.domain.logo}
             alt="Farmer Kamol"
             width={36}
             height={36}
