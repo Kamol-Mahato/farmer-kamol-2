@@ -165,6 +165,7 @@ export async function POST(req: Request) {
     });
 
     // 🤖 প্রথম মেসেজের সাথে সাথে স্বয়ংক্রিয় বার্তা (শুধু নতুন কনভারসেশনে একবার)
+    let autoReplyMessage = null;
     if (isNewConversation) {
       try {
         const autoReply = await prisma.chatMessage.create({
@@ -180,6 +181,7 @@ export async function POST(req: Request) {
             isRead: false,
           },
         });
+        autoReplyMessage = autoReply;
         chatEvents.emitMessage({
           id: autoReply.id,
           conversationId: conversation.id,
@@ -201,7 +203,11 @@ export async function POST(req: Request) {
         `Admin: /admin/chat`,
     );
 
-    return json({ message: newMessage, conversationId: conversation.id });
+    return json({
+      message: newMessage,
+      autoReply: autoReplyMessage,
+      conversationId: conversation.id,
+    });
   } catch (error) {
     console.error("CHAT SEND ERROR:", error);
     return json({ error: "মেসেজ পাঠাতে সমস্যা হয়েছে" }, 500);

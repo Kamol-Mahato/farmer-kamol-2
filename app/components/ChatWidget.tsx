@@ -11,6 +11,7 @@ import { connectChatSocket } from "@/lib/chatSocket";
 import {
   CHAT_WELCOME_TEXT,
   CHAT_WELCOME_TEXT_EN,
+  buildAutoReplyText,
 } from "@/lib/chatWelcomeMessage";
 
 interface Message {
@@ -387,7 +388,6 @@ export default function ChatWidget() {
               (m) =>
                 !(
                   m.id > 1e12 &&
-                  m.senderType === "CUSTOMER" &&
                   m.text === msg.text
                 ),
             );
@@ -442,7 +442,23 @@ export default function ChatWidget() {
       text: userText,
       createdAt: new Date().toISOString(),
     };
-    setMessages((prev) => [...prev, tempMessage]);
+    // প্রথম মেসেজ হলে সার্ভারের অপেক্ষা না করে স্বয়ংক্রিয় বার্তা দেখানো
+    const tempReplyId = tempMessage.id + 1;
+    const isFirst = initialized && conversationIdRef.current === null;
+    const instantReply: Message = {
+      id: tempReplyId,
+      senderType: "SYSTEM",
+      text: buildAutoReplyText(
+        siteConfig.contact.whatsapp,
+        siteConfig.contact.phoneDisplay,
+        userText.trim(),
+        isEn,
+      ),
+      createdAt: tempMessage.createdAt,
+    };
+    setMessages((prev) =>
+      isFirst ? [...prev, tempMessage, instantReply] : [...prev, tempMessage],
+    );
     setLoading(true);
 
     try {
@@ -463,8 +479,17 @@ export default function ChatWidget() {
       if (data?.conversationId) {
         conversationIdRef.current = Number(data.conversationId);
       }
+      // অস্থায়ী বার্তা সরিয়ে সার্ভারের আসল বার্তা বসানো
+      setMessages((prev) => {
+        const rest = prev.filter((m) => m.id !== tempReplyId);
+        const real: Message | null = data?.autoReply ?? null;
+        return real && !rest.some((m) => m.id === real.id)
+          ? [...rest, real]
+          : rest;
+      });
     } catch (err) {
       console.error("Message send failed:", err);
+      setMessages((prev) => prev.filter((m) => m.id !== tempReplyId));
     } finally {
       setLoading(false);
     }
