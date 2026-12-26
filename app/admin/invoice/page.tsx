@@ -20,6 +20,7 @@ interface Order {
   finalCodAmount: number;
   totalProductPrice: number;
   deliveryCharge: number;
+  discountAmount?: number;
   orderStatus: string;
   paymentMethod: string;
   paymentAmountPaid: number;
@@ -112,6 +113,12 @@ function A4Invoice({ order, qrUrl }: { order: Order; qrUrl: string }) {
           <span>পণ্যের মূল্য</span>
           <span>৳ {order.totalProductPrice}</span>
         </div>
+        {!!order.discountAmount && (
+          <div className="flex justify-between text-sm text-gray-600 mt-1">
+            <span>কুপন ছাড়</span>
+            <span>- ৳ {order.discountAmount}</span>
+          </div>
+        )}
         <div className="flex justify-between text-sm text-gray-600 mt-1">
           <span>ডেলিভারি চার্জ</span>
           <span>৳ {order.deliveryCharge}</span>
@@ -161,6 +168,9 @@ function POSInvoice({ order, qrUrl }: { order: Order; qrUrl: string }) {
       <p className="text-xs text-gray-600">
         Delivery Charge: ৳ {order.deliveryCharge}
       </p>
+      {!!order.discountAmount && (
+        <p className="text-xs text-gray-600">কুপন ছাড়: - ৳ {order.discountAmount}</p>
+      )}
       <p className="text-xs text-gray-600">পেইড: ৳ {order.paymentAmountPaid}</p>
       <p className="text-xs font-bold text-red-600">
         বাকি: ৳ {order.finalCodAmount - order.paymentAmountPaid}

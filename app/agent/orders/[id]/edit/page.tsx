@@ -34,6 +34,7 @@ export default async function AgentEditOrderPage({
         upazila: order.upazila,
         customerNote: order.customerNote,
         deliveryCharge: order.deliveryCharge,
+        discountAmount: order.discountAmount,
         items: order.orderItems.map((i) => ({
           productId: i.productId,
           quantity: i.quantity,

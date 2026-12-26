@@ -81,6 +81,7 @@ export async function GET(request: Request) {
           finalCodAmount: true,
           totalProductPrice: true,
           deliveryCharge: true,
+          discountAmount: true,
           orderSource: true,
           courierTrackingId: true,
           orderStatus: true,
@@ -96,6 +97,7 @@ export async function GET(request: Request) {
           orderItems: {
             select: {
               quantity: true,
+              sizeLabel: true,
               product: { select: { name: true, unit: true } },
             },
           },

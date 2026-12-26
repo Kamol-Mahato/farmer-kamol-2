@@ -11,6 +11,7 @@ export type CsvOrder = {
   finalCodAmount: number;
   totalProductPrice?: number;
   deliveryCharge?: number;
+  discountAmount?: number;
   orderSource?: string;
   courierTrackingId?: string | null;
   paymentMethod: string;
@@ -34,7 +35,7 @@ export function downloadOrdersCsv(
   },
 ) {
   let csv =
-    "data:text/csv;charset=utf-8,\uFEFFOrder ID,Order Date,Customer Name,Phone,Full Address,District,Upazila,Customer Note,Products,Product Subtotal,Shipping Charge,Total Amount,Online Payment Received,Due Amount,Collected Amount,Collection Due,Courier Paid Amount,Payment Method,Payment Status,Status,Courier,Order Source,Created By,Courier Tracking ID\n";
+    "data:text/csv;charset=utf-8,\uFEFFOrder ID,Order Date,Customer Name,Phone,Full Address,District,Upazila,Customer Note,Products,Product Subtotal,Shipping Charge,Coupon Discount,Total Amount,Online Payment Received,Due Amount,Collected Amount,Collection Due,Courier Paid Amount,Payment Method,Payment Status,Status,Courier,Order Source,Created By,Courier Tracking ID\n";
 
   for (const order of orders) {
     const orderIdText = `"${generateCustomId(order.createdAt, order.dailySeq)}"`;
@@ -71,10 +72,11 @@ export function downloadOrdersCsv(
         : "-";
     const productSubtotal = order.totalProductPrice ?? 0;
     const shipping = order.deliveryCharge ?? 0;
+    const discount = order.discountAmount ?? 0;
     const orderSource = `"${order.orderSource || "-"}"`;
     const createdBy = `"${(order.creator?.name || order.creator?.phone || "-").toString().replace(/"/g, '""')}"`;
     const trackingId = `"${(order.courierTrackingId || "-").toString().replace(/"/g, '""')}"`;
-    csv += `${orderIdText},${orderDate},${name},${phone},${address},${district},${upazila},${note},${products},${productSubtotal},${shipping},${cod},${onlinePaid},${dueAmount},${collected},${collectionDueText},${courierPaid},${paymentMethod},${paymentStatus},${status},${courier},${orderSource},${createdBy},${trackingId}\n`;
+    csv += `${orderIdText},${orderDate},${name},${phone},${address},${district},${upazila},${note},${products},${productSubtotal},${shipping},${discount},${cod},${onlinePaid},${dueAmount},${collected},${collectionDueText},${courierPaid},${paymentMethod},${paymentStatus},${status},${courier},${orderSource},${createdBy},${trackingId}\n`;
   }
 
   const link = document.createElement("a");

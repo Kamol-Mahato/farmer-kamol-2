@@ -17,6 +17,7 @@ interface Order {
   id: number;
   createdAt: string;
   finalCodAmount: number;
+  discountAmount?: number;
   orderStatus: string;
   dailySeq: number;
   address?: string | null;
@@ -169,6 +170,12 @@ export default function CustomerOrderDetailPage() {
           </ul>
         </div>
 
+        {!!order.discountAmount && (
+          <div className="flex justify-between items-center text-sm text-green-700">
+            <span>Coupon discount</span>
+            <span>- ৳ {order.discountAmount}</span>
+          </div>
+        )}
         <div className="flex justify-between items-center pt-1 border-t border-gray-100">
           <span className="text-sm text-gray-600">Total Bill</span>
           <span className="text-lg font-bold text-green-700">৳ {order.finalCodAmount}</span>

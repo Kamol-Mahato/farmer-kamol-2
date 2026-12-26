@@ -33,6 +33,7 @@ export default async function AdminEditOrderPage({
         upazila: order.upazila,
         customerNote: order.customerNote,
         deliveryCharge: order.deliveryCharge,
+        discountAmount: order.discountAmount,
         items: order.orderItems.map((i) => ({
           productId: i.productId,
           quantity: i.quantity,

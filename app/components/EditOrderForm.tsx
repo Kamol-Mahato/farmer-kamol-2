@@ -24,6 +24,7 @@ interface Props {
     upazila: string | null;
     customerNote: string | null;
     deliveryCharge: number;
+  discountAmount?: number;
     items: { productId: number; quantity: number; price: number }[];
   };
   products: Product[];
@@ -102,7 +103,8 @@ export default function EditOrderForm({
 
   const totalProductPrice = items.reduce((sum, it) => sum + it.price, 0);
   const shippingNum = parseFloat(shipping) || 0;
-  const grandTotal = totalProductPrice + shippingNum;
+  const discount = initialData.discountAmount || 0;
+  const grandTotal = totalProductPrice + shippingNum - discount;
 
   async function handleSubmit() {
     setError("");
@@ -274,6 +276,7 @@ export default function EditOrderForm({
         <div className="pt-2 border-t space-y-1 text-sm font-bold text-gray-700">
           <p>পণ্যমূল্য: ৳ {totalProductPrice}</p>
           <p>শিপিং: ৳ {shippingNum}</p>
+          {discount > 0 && <p>কুপন ছাড়: - ৳ {discount}</p>}
           <p className="text-black">সর্বমোট: ৳ {grandTotal}</p>
         </div>
       </div>

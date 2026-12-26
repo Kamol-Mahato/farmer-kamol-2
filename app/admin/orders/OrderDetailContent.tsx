@@ -94,6 +94,7 @@ export interface OrderDetailData {
   customerNote: string | null;
   totalProductPrice: number;
   deliveryCharge: number;
+  discountAmount?: number;
   finalCodAmount: number;
   courierTrackingId: string | null;
   courierProvider: string | null;
@@ -733,6 +734,12 @@ export default function OrderDetailContent({
                     <span className="text-black">পণ্যমূল্য</span>
                     <span>৳ {order.totalProductPrice}</span>
                   </div>
+                  {!!order.discountAmount && (
+                    <div className="flex justify-between mt-1 text-green-700">
+                      <span>কুপন ছাড়</span>
+                      <span>- ৳ {order.discountAmount}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between mt-1">
                     <span className="text-black">ডেলিভারি চার্জ</span>
                     <span>৳ {order.deliveryCharge}</span>
