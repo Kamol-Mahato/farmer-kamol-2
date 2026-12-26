@@ -184,6 +184,13 @@ export default function AdminSystemSettingsPage() {
           onChange={(v) => updateField("enableInvestmentProgram", v)}
           disabled={savingField === "enableInvestmentProgram"}
         />
+        <ToggleRow
+          label="কুপন সিস্টেম"
+          description="অর্ডারে ডিসকাউন্ট কুপন কোড ব্যবহার করা যাবে"
+          checked={settings.enableCoupons}
+          onChange={(v) => updateField("enableCoupons", v)}
+          disabled={savingField === "enableCoupons"}
+        />
       </div>
 
       {/* গ্রুপ ২ — কোড রাখা আছে, আপাতত ম্যানুয়াল */}

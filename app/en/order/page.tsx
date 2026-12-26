@@ -1,4 +1,5 @@
 "use client";
+import CouponBox, { type AppliedCoupon } from "@/app/components/CouponBox";
 import LoginNotice from "@/app/components/LoginNotice";
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -201,6 +202,8 @@ function OrderForm() {
   const [copied, setCopied] = useState(false);
   const [orderIdCopied, setOrderIdCopied] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+  const discount = coupon?.discount ?? 0;
   const [deliverySettings, setDeliverySettings] = useState({
     dhakaBaseCharge: 75,
     dhakaExtraPerUnit: 20,
@@ -453,6 +456,7 @@ function OrderForm() {
           gatewayName:
             form.paymentMethod === "GATEWAY" ? form.gatewayName : null,
           trxId: form.paymentMethod === "GATEWAY" ? form.trxId.trim() : null,
+          couponCode: coupon?.code,
         }),
       });
       const data = await res.json();
@@ -516,8 +520,11 @@ function OrderForm() {
             <p className="text-gray-500 text-xs">
               Delivery: ৳ {deliveryCharge}
             </p>
+            {discount > 0 && (
+              <p className="text-green-700 text-xs">Coupon discount: - ৳ {discount}</p>
+            )}
             <p className="font-bold text-green-700 mt-2">
-              Total: ৳ {totalPrice + deliveryCharge}
+              Total: ৳ {totalPrice - discount + deliveryCharge}
             </p>
           </div>
           <PasswordSetSection phone={form.phone} />
@@ -813,6 +820,12 @@ function OrderForm() {
             </div>
           </div>
         )}
+        <CouponBox
+          en
+          items={[{ productId: Number(productId), quantity: Number(form.quantity) || 1, sizeId: sizeId ? Number(sizeId) : null }]}
+          phone={form.phone}
+          onChange={setCoupon}
+        />
         <div className="bg-gray-50 rounded-lg p-3 text-sm">
           <div className="flex justify-between">
             <span className="text-gray-500">Product + Delivery</span>
@@ -820,10 +833,16 @@ function OrderForm() {
               ৳ {totalPrice} + ৳ {deliveryCharge}
             </span>
           </div>
+          {discount > 0 && (
+            <div className="flex justify-between text-green-700">
+              <span>Coupon discount</span>
+              <span className="font-medium">- ৳ {discount}</span>
+            </div>
+          )}
           <div className="flex justify-between border-t pt-1 mt-1">
             <span className="font-bold text-gray-800">Total</span>
             <span className="font-bold text-green-700">
-              ৳ {totalPrice + deliveryCharge}
+              ৳ {totalPrice - discount + deliveryCharge}
             </span>
           </div>
         </div>

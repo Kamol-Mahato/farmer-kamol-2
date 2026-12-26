@@ -1,6 +1,7 @@
 import { priceOrderLines } from "@/lib/orderGate";
 import { refreshIfSoldOut } from "@/lib/orderGate";
 import { prisma } from "@/lib/prisma";
+import { checkCoupon, usedByPhone } from "@/lib/coupon";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { verifySession } from "@/lib/session";
@@ -54,6 +55,7 @@ export async function POST(request: Request) {
       paymentMethod,
       gatewayName,
       trxId,
+      couponCode,
     } = body;
 
     if (
@@ -216,7 +218,20 @@ export async function POST(request: Request) {
     const stockDeduction = line.deductKg;
     const totalProductPrice = line.lineTotal;
     const deliveryCharge = await calculateDeliveryCharge(districtId, quantity);
-    const finalCodAmount = totalProductPrice + deliveryCharge;
+    let discountAmount = 0;
+    let coupon = null;
+    if (couponCode) {
+      const checked = await checkCoupon(couponCode, totalProductPrice, phone);
+      if (checked.error) {
+        return NextResponse.json(
+          { error: tr(locale, checked.error.bn, checked.error.en) },
+          { status: 400 },
+        );
+      }
+      coupon = checked.coupon;
+      discountAmount = checked.discount;
+    }
+    const finalCodAmount = totalProductPrice - discountAmount + deliveryCharge;
 
     const agentId = await resolveAgentId();
 
@@ -241,6 +256,23 @@ export async function POST(request: Request) {
       });
       const dailySeq = todayCount + 1;
 
+      // একসাথে অনেকে অর্ডার করলেও ব্যবহার সীমা যেন না পেরোয়
+      if (coupon) {
+        const claimed = await tx.coupon.updateMany({
+          where: {
+            id: coupon.id,
+            isActive: true,
+            ...(coupon.usageLimit !== null
+              ? { usedCount: { lt: coupon.usageLimit } }
+              : {}),
+          },
+          data: { usedCount: { increment: 1 } },
+        });
+        if (claimed.count === 0) throw new Error("COUPON_USED_UP");
+        if (await tx.order.count({ where: usedByPhone(coupon.id, phone) }))
+          throw new Error("COUPON_PHONE_USED");
+      }
+
       const order = await tx.order.create({
         data: {
           customerId: customer.id,
@@ -250,6 +282,8 @@ export async function POST(request: Request) {
           customerNote: finalNote,
           totalProductPrice,
           deliveryCharge,
+          discountAmount,
+          couponId: coupon?.id ?? null,
           finalCodAmount,
           orderStatus: "PENDING",
           paymentMethod,
@@ -337,6 +371,30 @@ export async function POST(request: Request) {
       customId: generateCustomId(result.createdAt, result.dailySeq),
     });
   } catch (error: any) {
+    if (error?.message === "COUPON_PHONE_USED") {
+      return NextResponse.json(
+        {
+          error: tr(
+            locale,
+            "এই নম্বরে কুপনটি আগে ব্যবহার হয়েছে",
+            "This coupon has already been used with this number",
+          ),
+        },
+        { status: 409 },
+      );
+    }
+    if (error?.message === "COUPON_USED_UP") {
+      return NextResponse.json(
+        {
+          error: tr(
+            locale,
+            "কুপনের ব্যবহার সীমা শেষ",
+            "This coupon has been fully used",
+          ),
+        },
+        { status: 409 },
+      );
+    }
     // ✅ Race condition এ একই সময়ে দুজন একই TrxID দিলে DB unique constraint ধরবে
     if (
       error?.code === "P2002" &&

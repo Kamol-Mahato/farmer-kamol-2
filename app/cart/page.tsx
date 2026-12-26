@@ -1,4 +1,5 @@
 "use client";
+import CouponBox, { type AppliedCoupon } from "@/app/components/CouponBox";
 import LoginNotice from "@/app/components/LoginNotice";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -32,6 +33,8 @@ export default function CartPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+  const discount = coupon?.discount ?? 0;
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -203,6 +206,7 @@ export default function CartPage() {
           gatewayName:
             form.paymentMethod === "GATEWAY" ? form.gatewayName : null,
           trxId: form.paymentMethod === "GATEWAY" ? form.trxId.trim() : null,
+          couponCode: coupon?.code,
         }),
       });
       const data = await res.json();
@@ -534,6 +538,11 @@ export default function CartPage() {
           </div>
         )}
         {error && <p className="text-red-500 text-sm">{error}</p>}
+        <CouponBox
+          items={cart.map((i) => ({ productId: i.id, quantity: i.quantity, sizeId: i.sizeId ?? null }))}
+          phone={form.phone}
+          onChange={setCoupon}
+        />
         <div className="bg-gray-50 rounded-lg p-3 text-sm">
           <div className="flex justify-between">
             <span className="text-gray-500">পণ্য মূল্য</span>
@@ -543,10 +552,16 @@ export default function CartPage() {
             <span className="text-gray-500">ডেলিভারি চার্জ</span>
             <span className="font-medium">৳ {deliveryCharge}</span>
           </div>
+          {discount > 0 && (
+            <div className="flex justify-between text-green-700">
+              <span>কুপন ছাড়</span>
+              <span className="font-medium">- ৳ {discount}</span>
+            </div>
+          )}
           <div className="flex justify-between border-t pt-1 mt-1">
             <span className="font-bold text-gray-800">মোট</span>
             <span className="font-bold text-green-700">
-              ৳ {totalProductPrice + deliveryCharge}
+              ৳ {totalProductPrice - discount + deliveryCharge}
             </span>
           </div>
         </div>
