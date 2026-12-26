@@ -74,6 +74,7 @@ const navItems = [
     agentVisible: false,
   },
   { label: "রিভিউ ম্যানেজমেন্ট", href: "/admin/reviews", agentVisible: false },
+  { label: "কুপন", href: "/admin/coupons", agentVisible: false },
   {
     label: "সিস্টেম কন্ট্রোল সেন্টার",
     href: "/admin/settings",
