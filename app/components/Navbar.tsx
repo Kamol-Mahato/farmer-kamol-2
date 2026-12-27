@@ -677,7 +677,7 @@ export default function Navbar() {
                 <button
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
                   aria-label="অ্যাকাউন্ট মেনু"
-                  className="bg-white text-green-900 hover:bg-yellow-400 transition p-0.5 rounded-full flex items-center justify-center w-7 h-7 overflow-hidden border border-white/30"
+                  className="bg-white/85 text-green-900 hover:bg-yellow-400 transition p-0.5 rounded-full flex items-center justify-center w-7 h-7 overflow-hidden border border-white/30"
                 >
                   {avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -693,7 +693,7 @@ export default function Navbar() {
                       viewBox="0 0 24 24"
                       strokeWidth="2.5"
                       stroke="currentColor"
-                      className="w-3.5 h-3.5"
+                      className="w-5 h-5"
                     >
                       <path
                         strokeLinecap="round"
