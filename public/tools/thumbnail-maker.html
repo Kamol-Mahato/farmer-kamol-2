@@ -9250,14 +9250,14 @@ ${el.shape === "rect" ? `<div class="mob-row"><span class="mob-lbl">Radius</span
         const banglaYear = startYear - 593;
 
         // বাংলাদেশের সংশোধিত বাংলা ক্যালেন্ডার:
-        // প্রথম পাঁচ মাস ৩১ দিন, পরের মাসগুলো ৩০ দিন।
-        // ফাল্গুনে সংশ্লিষ্ট বাংলা বছরের ফেব্রুয়ারি লিপ-ডে পড়লে ৩১ দিন।
+        // বৈশাখ–আশ্বিন ৩১ দিন, কার্তিক–মাঘ ৩০ দিন, চৈত্র ৩০ দিন।
+        // ফাল্গুন ২৯ দিন, লিপ ইয়ারে ৩০ দিন।
         const leapYearInBanglaYear =
           new Date(Date.UTC(startYear + 1, 1, 29)).getUTCDate() === 29;
 
         const lengths = [
-          31, 31, 31, 31, 31, 30, 30, 30, 30, 30,
-          leapYearInBanglaYear ? 31 : 30, 30
+          31, 31, 31, 31, 31, 31, 30, 30, 30, 30,
+          leapYearInBanglaYear ? 30 : 29, 30
         ];
 
         let monthIndex = 0;
@@ -9846,56 +9846,17 @@ ${el.shape === "rect" ? `<div class="mob-row"><span class="mob-lbl">Radius</span
 
         let hijri = "হিজরি তারিখ অনুপলব্ধ";
         try {
-          // প্রথমে ইংরেজি লোকেলে islamic নিয়ে নিরাপদ পার্টস নেই
-          const parts = new Intl.DateTimeFormat(
-            "en-u-ca-islamic-umalqura", {
-              timeZone: "UTC",
-              day: "numeric", month: "long", year: "numeric"
-            }
-          ).formatToParts(adjusted);
-
-          let hDay = "", hMonthEn = "", hYear = "";
-          parts.forEach(p => {
-            if (p.type === "day") hDay = p.value;
-            if (p.type === "month") hMonthEn = p.value;
-            if (p.type === "year") hYear = p.value;
-          });
-
-          // ইংরেজি হিজরি মাস → বাংলা
-          const hijriMonthMap = {
-            "Muharram": "মুহাররম", "Safar": "সফর",
-            "Rabiʻ I": "রবিউল আউয়াল", "Rabiʻ al-Awwal": "রবিউল আউয়াল",
-            "Rabiʻ II": "রবিউস সানি", "Rabiʻ al-Thani": "রবিউস সানি",
-            "Jumada I": "জমাদিউল আউয়াল", "Jumada al-Awwal": "জমাদিউল আউয়াল",
-            "Jumada II": "জমাদিউস সানি", "Jumada al-Thani": "জমাদিউস সানি",
-            "Rajab": "রজব", "Shaʻban": "শাবান", "Shaaban": "শাবান",
-            "Ramadan": "রমজান", "Shawwal": "শাওয়াল",
-            "Dhuʻl-Qiʻdah": "জিলকদ", "Dhu al-Qadah": "জিলকদ",
-            "Dhuʻl-Hijjah": "জিলহজ", "Dhu al-Hijjah": "জিলহজ"
-          };
-
-          let hMonth = hijriMonthMap[hMonthEn] || hMonthEn;
-          // যদি মাস নামে ইংরেজি গ্রেগরিয়ান মাস চলে আসে (বাগ), তাহলে ফেলে দাও
-          const gregMonths = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-          if (gregMonths.includes(hMonthEn) || /জানু|ফেব্রু|মার্চ|এপ্রিল|মে|জুন|জুলা|আগস্ট|সেপ্ট|অক্টো|নভে|ডিসে/.test(hMonth)) {
-            throw new Error("Gregorian month leaked into Hijri");
+          // ফোনে মাসের নামের ডেটা না থাকতে পারে, তাই শুধু নম্বর নেওয়া হচ্ছে
+          const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+            timeZone: "UTC", day: "numeric", month: "numeric", year: "numeric"
+          }).formatToParts(adjusted);
+          const get = t => parseInt((parts.find(p => p.type === t) || {}).value, 10);
+          const hMonth = ["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জমাদিউল আউয়াল","জমাদিউস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"][get("month") - 1];
+          if (hMonth && get("year") < 1600) {
+            hijri = `${dpOrdinal(get("day"))} ${hMonth}, ${toBnDigits(get("year"))} হিজরি`;
           }
+        } catch (_) {}
 
-          const hNum = parseInt(hDay, 10) || 1;
-          const hYearNum = parseInt(hYear, 10) || 0;
-          hijri = `${dpOrdinal(hNum)} ${hMonth}, ${toBnDigits(hYearNum)} হিজরি`;
-        } catch (_) {
-          try {
-            const raw = new Intl.DateTimeFormat(
-              "en-u-ca-islamic", {
-                timeZone: "UTC",
-                day: "numeric", month: "long", year: "numeric"
-              }
-            ).format(adjusted);
-            // সহজ fallback
-            hijri = toBnDigits(raw) + " হিজরি";
-          } catch (_) {}
-        }
 
         dpDates = {
           bn: bnStr,

@@ -121,9 +121,9 @@
       try {
         const off = Number(S.st.hjOff || 0);
         const dd = new Date(now.getTime() + off * 86400000);
-        const parts = new Intl.DateTimeFormat("bn-BD-u-ca-islamic", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric" }).formatToParts(dd);
+        const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { timeZone: "Asia/Dhaka", day: "numeric", month: "numeric", year: "numeric" }).formatToParts(dd);
         const dayNum = Number(enDigits((parts.find((p) => p.type === "day") || {}).value || 0));
-        const mon = (parts.find((p) => p.type === "month") || {}).value || "";
+        const mon = ["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জমাদিউল আউয়াল","জমাদিউস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"][parseInt((parts.find((p) => p.type === "month") || {}).value, 10) - 1] || "";
         const yr = (parts.find((p) => p.type === "year") || {}).value || "";
         hj = getDayOrdinal(dayNum) + " " + mon + ", " + bnDigits(enDigits(yr)) + " হিজরি";
       } catch (_) {}

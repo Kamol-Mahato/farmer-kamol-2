@@ -187,11 +187,10 @@
         try {
           const offset = Number(S.st.hijriOffset || 0);
           const d = new Date(now.getTime() + offset * 86400000);
-          const parts = new Intl.DateTimeFormat("bn-BD-u-ca-islamic", {
-            timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric"
+          const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { timeZone: "Asia/Dhaka", day: "numeric", month: "numeric", year: "numeric"
           }).formatToParts(d);
           const dayNum = Number(enDigits((parts.find(p => p.type === "day") || {}).value || 0));
-          const monthName = (parts.find(p => p.type === "month") || {}).value || "";
+          const monthName = ["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জমাদিউল আউয়াল","জমাদিউস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"][parseInt((parts.find(p => p.type === "month") || {}).value, 10) - 1] || "";
           const yearNum = (parts.find(p => p.type === "year") || {}).value || "";
           hijri = getDayOrdinal(dayNum) + " " + monthName + ", " + bnDigits(yearNum) + " হিজরি";
         } catch (_) { hijri = ""; }
