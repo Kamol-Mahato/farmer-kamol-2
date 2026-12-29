@@ -63,6 +63,7 @@ export default function FloatingWhatsAppButton() {
     <>
     {isInvest && (
       <div className="fixed right-4 bottom-20 z-[60] md:hidden">
+        {menuOpen && <style>{".fk-top-btn{display:none !important}"}</style>}
         <MobileContactMenu isEn={locale === "en"} open={menuOpen} setOpen={setMenuOpen} />
       </div>
     )}

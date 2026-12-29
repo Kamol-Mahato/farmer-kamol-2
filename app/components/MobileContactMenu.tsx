@@ -13,8 +13,8 @@ type Props = {
   unread?: number;
 };
 
-const item = "flex items-center justify-end gap-2";
-const label = "whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-bold text-gray-800 shadow-lg";
+const item = "fk-pop flex items-center justify-end gap-2";
+const label = "fk-label whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-bold text-gray-800 shadow-lg";
 const circle = "flex h-12 w-12 items-center justify-center rounded-full text-xl text-white shadow-xl mr-1.5";
 
 export default function MobileContactMenu({ isEn, open, setOpen, chatOpen, onChat, onCloseChat, unread = 0 }: Props) {
@@ -34,16 +34,25 @@ export default function MobileContactMenu({ isEn, open, setOpen, chatOpen, onCha
 
   return (
     <div ref={ref} className="relative md:hidden">
+      <style>{`
+        @keyframes fkPop { from { opacity: 0; transform: translateY(24px) scale(.5) } to { opacity: 1; transform: none } }
+        @keyframes fkLabel { from { opacity: 0; transform: translateX(18px) } to { opacity: 1; transform: none } }
+        @keyframes fkTurn { from { opacity: 0; transform: rotate(-120deg) scale(.5) } to { opacity: 1; transform: none } }
+        .fk-pop { animation: fkPop .38s cubic-bezier(.34,1.56,.64,1) both; transform-origin: right center }
+        .fk-label { animation: fkLabel .3s ease-out both; animation-delay: inherit }
+        .fk-turn { display: inline-block; animation: fkTurn .3s ease-out both }
+        @media (prefers-reduced-motion: reduce) { .fk-pop, .fk-label, .fk-turn { animation: none } }
+      `}</style>
       {open && (
         <div className="absolute bottom-full right-0 mb-3 flex flex-col items-end gap-3">
-          <a href={"tel:" + siteConfig.contact.phone} className={item} onClick={() => {
+          <a href={"tel:" + siteConfig.contact.phone} style={{ animationDelay: onChat ? "140ms" : "70ms" }} className={item} onClick={() => {
             sendGAEvent({ event: "phone_click", value: "floating_menu" });
             setOpen(false);
           }}>
             <span className={label}>{siteConfig.contact.phoneDisplay}</span>
             <span className={circle + " bg-blue-600"}>📞</span>
           </a>
-          <a href={"https://wa.me/" + siteConfig.contact.whatsapp} target="_blank" rel="noopener noreferrer" className={item} onClick={() => {
+          <a href={"https://wa.me/" + siteConfig.contact.whatsapp} target="_blank" rel="noopener noreferrer" style={{ animationDelay: onChat ? "70ms" : "0ms" }} className={item} onClick={() => {
             sendGAEvent({ event: "whatsapp_click", value: "floating_button" });
             setOpen(false);
           }}>
@@ -71,7 +80,7 @@ export default function MobileContactMenu({ isEn, open, setOpen, chatOpen, onCha
         aria-label={isEn ? "Contact us" : "যোগাযোগ করুন"}
         className="relative -right-3 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#055a36] text-2xl text-white shadow-xl active:scale-95 transition-transform"
       >
-        {showX ? "✕" : "💬"}
+        <span key={showX ? "x" : "chat"} className="fk-turn">{showX ? "✕" : "💬"}</span>
         {!showX && unread > 0 && (
           <span className="absolute -top-1 -left-1 flex h-5 min-w-[20px] items-center justify-center rounded-full border-2 border-white bg-red-500 px-1 text-[11px] font-bold">
             {unread > 99 ? "99+" : unread}
