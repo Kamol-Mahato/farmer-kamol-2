@@ -57,7 +57,7 @@ app.prepare().then(async () => {
     const isWrite = ["POST", "PUT", "PATCH", "DELETE"].includes(req.method || "");
     const changesContent =
       /^\/api\/(admin|blog)(\/|$)/.test(path) &&
-      !/^\/api\/admin\/(login|logout|chat|notifications|purge-cache|forgot-password|verify-otp|reset-password)/.test(path);
+      !/^\/api\/admin\/(login|logout|chat|notifications|orders|customers|invoice|purge-cache|forgot-password|verify-otp|reset-password)/.test(path);
     if (isWrite && changesContent) {
       res.on("finish", () => {
         if (res.statusCode < 400) schedulePurge();
